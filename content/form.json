@@ -1,6 +1,27 @@
 {
   "form_items": [
     {
+      "item_label": "ご依頼の区分",
+      "input_type": "radio",
+      "is_required": false,
+      "placeholder": "",
+      "help": "",
+      "half": false,
+      "choices": [
+        "個人のお客様",
+        "法人・店舗のお客様"
+      ]
+    },
+    {
+      "item_label": "会社名・店舗名",
+      "input_type": "text",
+      "is_required": false,
+      "placeholder": "例）株式会社〇〇　〇〇ホテル",
+      "help": "法人・店舗のお客様はご記入ください。",
+      "half": false,
+      "choices": []
+    },
+    {
       "item_label": "姓",
       "input_type": "text",
       "is_required": true,
@@ -71,8 +92,20 @@
         "縦型洗濯機",
         "ドラム式洗濯機",
         "水回りクリーニング（キッチン・換気扇・トイレ・浴室・洗面所）",
+        "業務用エアコン",
+        "空室清掃",
+        "店舗清掃（厨房・換気扇・グリストラップなど）",
         "その他"
       ]
+    },
+    {
+      "item_label": "台数・部屋数",
+      "input_type": "text",
+      "is_required": false,
+      "placeholder": "例）エアコン10台／2LDK 3室",
+      "help": "わかる範囲でご記入ください。",
+      "half": false,
+      "choices": []
     },
     {
       "item_label": "内容",

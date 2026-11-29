@@ -166,6 +166,20 @@
              読み込みに失敗した場合は、下の初期状態のまま表示されるので、フォームが空になることはない -->
         <div id="cf-fields">
 
+        <!-- ご依頼の区分（任意・ラジオ） -->
+        <div class="cf-field">
+          <label class="cf-label">ご依頼の区分</label>
+          <label class="cf-choice"><input type="radio" name="ご依頼の区分" value="個人のお客様">個人のお客様</label>
+          <label class="cf-choice"><input type="radio" name="ご依頼の区分" value="法人・店舗のお客様">法人・店舗のお客様</label>
+        </div>
+
+        <!-- 会社名・店舗名（任意） -->
+        <div class="cf-field">
+          <label class="cf-label" for="cf-company">会社名・店舗名</label>
+          <input id="cf-company" type="text" name="会社名・店舗名" class="cf-input" placeholder="例）株式会社〇〇　〇〇ホテル">
+          <p class="cf-help">法人・店舗のお客様はご記入ください。</p>
+        </div>
+
         <!-- 姓・名（2カラム） -->
         <div class="cf-field grid grid-cols-2 gap-4">
           <div>
@@ -212,7 +226,17 @@
           <label class="cf-choice"><input type="checkbox" name="お問い合わせの種類" value="縦型洗濯機">縦型洗濯機</label>
           <label class="cf-choice"><input type="checkbox" name="お問い合わせの種類" value="ドラム式洗濯機">ドラム式洗濯機</label>
           <label class="cf-choice"><input type="checkbox" name="お問い合わせの種類" value="水回りクリーニング（キッチン・換気扇・トイレ・浴室・洗面所）">水回りクリーニング（キッチン・換気扇・トイレ・浴室・洗面所）</label>
+          <label class="cf-choice"><input type="checkbox" name="お問い合わせの種類" value="業務用エアコン">業務用エアコン</label>
+          <label class="cf-choice"><input type="checkbox" name="お問い合わせの種類" value="空室清掃">空室清掃</label>
+          <label class="cf-choice"><input type="checkbox" name="お問い合わせの種類" value="店舗清掃（厨房・換気扇・グリストラップなど）">店舗清掃（厨房・換気扇・グリストラップなど）</label>
           <label class="cf-choice"><input type="checkbox" name="お問い合わせの種類" value="その他">その他</label>
+        </div>
+
+        <!-- 台数・部屋数（任意） -->
+        <div class="cf-field">
+          <label class="cf-label" for="cf-count">台数・部屋数</label>
+          <input id="cf-count" type="text" name="台数・部屋数" class="cf-input" placeholder="例）エアコン10台／2LDK 3室">
+          <p class="cf-help">わかる範囲でご記入ください。</p>
         </div>
 
         <!-- 内容 -->
