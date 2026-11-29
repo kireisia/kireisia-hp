@@ -1201,7 +1201,6 @@ def render_case_page(article):
         </tbody>
       </table>
     </div>
-    <p class="text-xs text-text-light mt-2">※台数・日数はサンプルの数値です。本番では実際の内容を記載します。</p>
   </section>"""
 
     # JSON-LD（Article + Breadcrumb。施工事例にFAQがあれば追加）
