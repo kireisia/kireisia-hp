@@ -46,6 +46,7 @@ MAIN_PAGES = [
     ("aircon-cleaning.html", "monthly", "0.8"),  # エアコンクリーニング（サービス別ページ）
     ("washing-machine-cleaning.html", "monthly", "0.8"),  # 洗濯機クリーニング（サービス別ページ）
     ("water-cleaning.html", "monthly", "0.8"),  # 水回りクリーニング（サービス別ページ）
+    ("business-cleaning.html", "monthly", "0.8"),  # 法人・店舗向けクリーニング
     ("aircon-cleaning-higashiosaka.html", "monthly", "0.8"),  # 東大阪市のエアコンクリーニング（LP）
     ("about.html", "monthly", "0.8"),  # 企業理念
     ("company.html", "monthly", "0.8"),  # 会社概要
