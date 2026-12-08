@@ -231,7 +231,8 @@
       Object.keys(modalDataByKey).forEach(function (key) {
         const modalData = modalDataByKey[key];
         if (modalData && typeof modalData === 'object' && modalData.card && typeof modalData.card === 'object') {
-          merged[key] = modalData.card;
+          // 編集画面で「ページに表示する」をオフにしたサービスは、印を付けて渡す（apply でカードとリンクを外す）
+          merged[key] = modalData.published === false ? Object.assign({}, modalData.card, { published: false }) : modalData.card;
         }
       });
     }
@@ -566,9 +567,18 @@
     const cardByKey = {};
     const modalIdByKey = {};
     const entries = [];
+    const hiddenModalIds = [];
     Array.prototype.slice.call(grid.querySelectorAll(':scope > .service-card')).forEach(function (card) {
       const key = keyOfCard(card);
       if (!key || cardByKey[key]) return;
+      const hiddenSetting = data[key];
+      if (hiddenSetting && typeof hiddenSetting === 'object' && hiddenSetting.published === false) {
+        // 「ページに表示する」がオフ：カードを外し、フッターのリンクも後で外す
+        const hiddenButton = card.querySelector('[data-modal]');
+        if (hiddenButton) hiddenModalIds.push(hiddenButton.getAttribute('data-modal'));
+        card.remove();
+        return;
+      }
       card.setAttribute('data-service-key', key);
       cardByKey[key] = card;
       const button = card.querySelector('[data-modal]');
@@ -606,6 +616,9 @@
     const linkByModal = {};
     Array.prototype.slice.call(nav.querySelectorAll(':scope > a[data-modal]')).forEach(function (link) {
       linkByModal[link.getAttribute('data-modal')] = link;
+    });
+    hiddenModalIds.forEach(function (modalId) {
+      if (linkByModal[modalId]) linkByModal[modalId].remove();
     });
     extras.forEach(function (extra) {
       if (!extra.hasDetail) return;

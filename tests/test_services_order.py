@@ -213,6 +213,14 @@ def test_services_jsonが読めなくても集められる():
     assert merged == {"aircon": {"title": "A"}}
 
 
+
+def test_表示オフのサービスには印が付き元のデータは変えない():
+    card = {"title": "家事代行", "order": 12}
+    merged = call2("mergeCards", None, {"housekeeping": {"published": False, "card": card}, "aircon": {"card": {"title": "A"}}})
+    assert merged["housekeeping"]["published"] is False
+    assert merged["housekeeping"]["title"] == "家事代行"
+    assert "published" not in merged["aircon"]
+
 # ---- 本番データとの整合 ----
 
 KEYS = ["aircon", "washer", "water", "sofa", "mattress", "wall", "vacant",
