@@ -147,7 +147,6 @@ content:
             path: content/modals/aircon.json
             format: json
             fields:
-              - {name: published, label: ページに表示する（オフにするとサービス一覧に出しません）, type: boolean, default: true}
               - name: card
                 label: カード（サービス一覧に並ぶ枠）
                 type: object
@@ -157,6 +156,7 @@ content:
                   - {name: description, label: 説明文, type: text}
                   - {name: price, label: 価格表示, type: string}
                   - {name: order, label: 表示順（1が一番前・2、3…の順に並びます。入れ替える時は番号を付け替えてください。空なら一番後ろ）, type: number}
+              - {name: published, label: ページに表示する（オフにするとサービス一覧に出しません）, type: boolean, default: true}
               - {name: title, label: 詳細画面の見出し, type: string}
               - {name: badge_1_line1, label: バッジ1上段（全機種対応）, type: string}
               - {name: badge_2_line1, label: バッジ2上段, type: string}
@@ -271,7 +271,6 @@ content:
             path: content/modals/washer.json
             format: json
             fields:
-              - {name: published, label: ページに表示する（オフにするとサービス一覧に出しません）, type: boolean, default: true}
               - name: card
                 label: カード（サービス一覧に並ぶ枠）
                 type: object
@@ -281,6 +280,7 @@ content:
                   - {name: description, label: 説明文, type: text}
                   - {name: price, label: 価格表示, type: string}
                   - {name: order, label: 表示順（1が一番前・2、3…の順に並びます。入れ替える時は番号を付け替えてください。空なら一番後ろ）, type: number}
+              - {name: published, label: ページに表示する（オフにするとサービス一覧に出しません）, type: boolean, default: true}
               - {name: title, label: 詳細画面の見出し, type: string}
               - {name: badge_1, label: バッジ1上段, type: string}
               - {name: badge_1_strong, label: バッジ1強調, type: string}
@@ -388,7 +388,6 @@ content:
             path: content/modals/water.json
             format: json
             fields:
-              - {name: published, label: ページに表示する（オフにするとサービス一覧に出しません）, type: boolean, default: true}
               - name: card
                 label: カード（サービス一覧に並ぶ枠）
                 type: object
@@ -398,6 +397,7 @@ content:
                   - {name: description, label: 説明文, type: text}
                   - {name: price, label: 価格表示, type: string}
                   - {name: order, label: 表示順（1が一番前・2、3…の順に並びます。入れ替える時は番号を付け替えてください。空なら一番後ろ）, type: number}
+              - {name: published, label: ページに表示する（オフにするとサービス一覧に出しません）, type: boolean, default: true}
               - {name: title, label: 詳細画面の見出し, type: string}
               - {name: concerns_title, label: お悩みリスト 見出し, type: string}
               - name: concerns_list
@@ -449,7 +449,6 @@ content:
             path: content/modals/sofa.json
             format: json
             fields:
-              - {name: published, label: ページに表示する（オフにするとサービス一覧に出しません）, type: boolean, default: true}
               - name: card
                 label: カード（サービス一覧に並ぶ枠）
                 type: object
@@ -459,6 +458,7 @@ content:
                   - {name: description, label: 説明文, type: text}
                   - {name: price, label: 価格表示, type: string}
                   - {name: order, label: 表示順（1が一番前・2、3…の順に並びます。入れ替える時は番号を付け替えてください。空なら一番後ろ）, type: number}
+              - {name: published, label: ページに表示する（オフにするとサービス一覧に出しません）, type: boolean, default: true}
               - {name: title, label: 詳細画面の見出し, type: string}
               - {name: concerns_title, label: お悩みリスト 見出し, type: string}
               - name: concerns_list
@@ -545,7 +545,6 @@ content:
             path: content/modals/mattress.json
             format: json
             fields:
-              - {name: published, label: ページに表示する（オフにするとサービス一覧に出しません）, type: boolean, default: true}
               - name: card
                 label: カード（サービス一覧に並ぶ枠）
                 type: object
@@ -555,6 +554,7 @@ content:
                   - {name: description, label: 説明文, type: text}
                   - {name: price, label: 価格表示, type: string}
                   - {name: order, label: 表示順（1が一番前・2、3…の順に並びます。入れ替える時は番号を付け替えてください。空なら一番後ろ）, type: number}
+              - {name: published, label: ページに表示する（オフにするとサービス一覧に出しません）, type: boolean, default: true}
               - {name: title, label: 詳細画面の見出し, type: string}
               - {name: price_one_side_title, label: 片面仕上げ 見出し, type: string}
               - {name: price_one_side_note, label: 片面仕上げ 注記, type: string}
@@ -652,7 +652,6 @@ content:
             path: content/modals/wall.json
             format: json
             fields:
-              - {name: published, label: ページに表示する（オフにするとサービス一覧に出しません）, type: boolean, default: true}
               - name: card
                 label: カード（サービス一覧に並ぶ枠）
                 type: object
@@ -662,6 +661,7 @@ content:
                   - {name: description, label: 説明文, type: text}
                   - {name: price, label: 価格表示, type: string}
                   - {name: order, label: 表示順（1が一番前・2、3…の順に並びます。入れ替える時は番号を付け替えてください。空なら一番後ろ）, type: number}
+              - {name: published, label: ページに表示する（オフにするとサービス一覧に出しません）, type: boolean, default: true}
               - {name: title, label: 詳細画面の見出し, type: string}
               - {name: concept_title, label: コンセプト 見出し, type: string}
               - {name: concept_text, label: コンセプト 本文, type: text}
@@ -752,7 +752,6 @@ content:
             path: content/modals/vacant.json
             format: json
             fields:
-              - {name: published, label: ページに表示する（オフにするとサービス一覧に出しません）, type: boolean, default: true}
               - name: card
                 label: カード（サービス一覧に並ぶ枠）
                 type: object
@@ -762,6 +761,7 @@ content:
                   - {name: description, label: 説明文, type: text}
                   - {name: price, label: 価格表示, type: string}
                   - {name: order, label: 表示順（1が一番前・2、3…の順に並びます。入れ替える時は番号を付け替えてください。空なら一番後ろ）, type: number}
+              - {name: published, label: ページに表示する（オフにするとサービス一覧に出しません）, type: boolean, default: true}
               - {name: title, label: 詳細画面の見出し, type: string}
               - {name: intro, label: 紹介文, type: text}
               - {name: price_section_title, label: 料金表 見出し, type: string}
@@ -810,7 +810,6 @@ content:
             path: content/modals/aircon_install.json
             format: json
             fields:
-              - {name: published, label: ページに表示する（オフにするとサービス一覧に出しません）, type: boolean, default: true}
               - name: card
                 label: カード（サービス一覧に並ぶ枠）
                 type: object
@@ -820,6 +819,7 @@ content:
                   - {name: description, label: 説明文, type: text}
                   - {name: price, label: 価格表示, type: string}
                   - {name: order, label: 表示順（1が一番前・2、3…の順に並びます。入れ替える時は番号を付け替えてください。空なら一番後ろ）, type: number}
+              - {name: published, label: ページに表示する（オフにするとサービス一覧に出しません）, type: boolean, default: true}
               - {name: title, label: 詳細画面の見出し, type: string}
               - {name: badge_1, label: バッジ1, type: string}
               - {name: badge_1_strong, label: バッジ1強調, type: string}
@@ -877,7 +877,6 @@ content:
             path: content/modals/shop.json
             format: json
             fields:
-              - {name: published, label: ページに表示する（オフにするとサービス一覧に出しません）, type: boolean, default: true}
               - name: card
                 label: カード（サービス一覧に並ぶ枠）
                 type: object
@@ -887,6 +886,7 @@ content:
                   - {name: description, label: 説明文, type: text}
                   - {name: price, label: 価格表示, type: string}
                   - {name: order, label: 表示順（1が一番前・2、3…の順に並びます。入れ替える時は番号を付け替えてください。空なら一番後ろ）, type: number}
+              - {name: published, label: ページに表示する（オフにするとサービス一覧に出しません）, type: boolean, default: true}
               - {name: title, label: 詳細画面の見出し, type: string}
               - {name: intro, label: 紹介文, type: text}
               - {name: menu_title, label: メニュー 見出し, type: string}
@@ -953,7 +953,6 @@ content:
             path: content/modals/handyman.json
             format: json
             fields:
-              - {name: published, label: ページに表示する（オフにするとサービス一覧に出しません）, type: boolean, default: true}
               - name: card
                 label: カード（サービス一覧に並ぶ枠）
                 type: object
@@ -963,6 +962,7 @@ content:
                   - {name: description, label: 説明文, type: text}
                   - {name: price, label: 価格表示, type: string}
                   - {name: order, label: 表示順（1が一番前・2、3…の順に並びます。入れ替える時は番号を付け替えてください。空なら一番後ろ）, type: number}
+              - {name: published, label: ページに表示する（オフにするとサービス一覧に出しません）, type: boolean, default: true}
               - {name: title, label: 詳細画面の見出し, type: string}
               - {name: intro_strong, label: 紹介文 強調, type: string}
               - {name: intro_text, label: 紹介文 本文, type: text}
@@ -1032,7 +1032,6 @@ content:
             path: content/modals/drain.json
             format: json
             fields:
-              - {name: published, label: ページに表示する（オフにするとサービス一覧に出しません）, type: boolean, default: true}
               - name: card
                 label: カード（サービス一覧に並ぶ枠）
                 type: object
@@ -1042,6 +1041,7 @@ content:
                   - {name: description, label: 説明文, type: text}
                   - {name: price, label: 価格表示, type: string}
                   - {name: order, label: 表示順（1が一番前・2、3…の順に並びます。入れ替える時は番号を付け替えてください。空なら一番後ろ）, type: number}
+              - {name: published, label: ページに表示する（オフにするとサービス一覧に出しません）, type: boolean, default: true}
               - {name: title, label: 詳細画面の見出し, type: string}
               - {name: intro, label: 紹介文, type: text}
               - {name: price_note, label: 料金注記, type: text}
@@ -1052,7 +1052,6 @@ content:
             path: content/modals/housekeeping.json
             format: json
             fields:
-              - {name: published, label: ページに表示する（オフにするとサービス一覧に出しません）, type: boolean, default: true}
               - name: card
                 label: カード（サービス一覧に並ぶ枠）
                 type: object
@@ -1062,6 +1061,7 @@ content:
                   - {name: description, label: 説明文, type: text}
                   - {name: price, label: 価格表示, type: string}
                   - {name: order, label: 表示順（1が一番前・2、3…の順に並びます。入れ替える時は番号を付け替えてください。空なら一番後ろ）, type: number}
+              - {name: published, label: ページに表示する（オフにするとサービス一覧に出しません）, type: boolean, default: true}
               - {name: title, label: 詳細画面の見出し, type: string}
               - {name: badge_1, label: バッジ1, type: string}
               - {name: badge_1_strong, label: バッジ1強調, type: string}
@@ -1093,7 +1093,6 @@ content:
             path: content/modals/ousama.json
             format: json
             fields:
-              - {name: published, label: ページに表示する（オフにするとサービス一覧に出しません）, type: boolean, default: true}
               - name: card
                 label: カード（サービス一覧に並ぶ枠）
                 type: object
@@ -1103,6 +1102,7 @@ content:
                   - {name: description, label: 説明文, type: text}
                   - {name: price, label: 価格表示, type: string}
                   - {name: order, label: 表示順（1が一番前・2、3…の順に並びます。入れ替える時は番号を付け替えてください。空なら一番後ろ）, type: number}
+              - {name: published, label: ページに表示する（オフにするとサービス一覧に出しません）, type: boolean, default: true}
               - {name: title, label: 詳細画面の見出し, type: string}
               - {name: image, label: 商品画像, type: image}
               - {name: catch, label: キャッチコピー, type: string}
