@@ -122,6 +122,9 @@
         });
       // ＋項目追加（項目名と記述）：どちらかが入っていれば出す
       const customSections = cleanRows(item.custom_sections, ['heading', 'body']);
+      // 詳しいページへのリンク：このサイトの中のページ（英小文字・数字・ハイフンの .html）だけ受け付ける
+      const pageLinkText = cleanText(item.page_link);
+      const pageLink = /^[a-z0-9-]+\.html$/.test(pageLinkText) ? pageLinkText : '';
       const extra = {
         key: 'extra-' + (result.length + 1),
         title: title,
@@ -155,6 +158,7 @@
         cancellationList: cancellations,
         cancellationNote: cleanText(item.cancellation_note),
         customSections: customSections,
+        pageLink: pageLink,
       };
       // 見出し・締めの一文・リード文だけ入っていても中身が空なら「詳細」ボタンは出さない
       extra.hasDetail = Boolean(lead || priceRows.length || notes.length || concerns.length ||
@@ -186,6 +190,7 @@
       description: card.description,
       price: card.price,
       order: card.order,
+      page_link: pick('page_link'),
       detail_lead: pick('detail_lead'),
       detail_price_title: pick('detail_price_title'),
       detail_price_note: pick('detail_price_note'),
@@ -437,6 +442,12 @@
     panel.appendChild(header);
 
     const content = el('div', 'p-6 sm:p-8');
+    if (extra.pageLink) {
+      const pageButton = el('a', 'mb-6 flex items-center justify-center gap-2 bg-primary hover:bg-primary-dark text-white font-bold text-sm px-5 py-3 rounded-full transition-colors', extra.title + 'の詳しいページを見る');
+      pageButton.href = extra.pageLink;
+      pageButton.appendChild(arrowIcon());
+      content.appendChild(pageButton);
+    }
     if (extra.image) {
       const img = el('img', 'w-full rounded-xl mb-6 object-cover');
       img.src = extra.image;

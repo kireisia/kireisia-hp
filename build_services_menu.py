@@ -51,6 +51,7 @@ FIELDS_YAML = f"""              - {{name: published, label: ページに表示�
                 label: 詳細画面（カードの「詳細」を押すと開く画面。【1】〜【12】は実際の画面の上からの順番です。空の欄は表示されません。全部空なら「詳細」ボタンは出ません）
                 type: object
                 fields:
+                  - {{name: page_link, label: 【0】詳しいページの住所（例：carpet-cleaning.html。入れると詳細画面の一番上に「詳しいページを見る」ボタンが出ます。空なら出しません）, type: string}}
                   - {{name: concerns_title, label: 【1】お悩みリスト 見出し（空なら「こんなお悩みございませんか？」）, type: string}}
                   - name: concerns_list
                     label: 【1】お悩みリスト 項目（1行ずつ）

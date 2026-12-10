@@ -324,6 +324,14 @@ def test_追加サービスのファイルをカードの形に直す():
     assert call("normalizeExtras", [item])[0]["hasDetail"] is True
 
 
+def test_詳しいページのリンクはサイトの中のページだけ():
+    ok = call("normalizeExtras", [call("fromExtraFile", {"card": {"title": "窓"}, "detail": {"page_link": " window-balcony-cleaning.html ", "detail_lead": "a"}})])[0]
+    assert ok["pageLink"] == "window-balcony-cleaning.html"
+    for bad in ["https://example.com/a.html", "javascript:alert(1)", "../a.html", "a.htm", ""]:
+        item = call("normalizeExtras", [{"title": "窓", "page_link": bad}])[0]
+        assert item["pageLink"] == "", bad
+
+
 def test_下書きはページに出さない():
     assert call("fromExtraFile", {"title": "窓掃除", "published": False}) is None
     assert call("fromExtraFile", None) is None

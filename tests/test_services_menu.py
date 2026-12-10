@@ -210,6 +210,7 @@ def test_追加サービスの入力欄は共通の型():
     assert "カード" in top_by_name["card"]["label"] and "詳細画面" in top_by_name["detail"]["label"]
     fields = [f["name"] for f in top_by_name["detail"]["fields"]]
     assert fields == [
+        "page_link",  # 2026-12-10 担当者依頼：詳細画面の一番上に「詳しいページを見る」ボタン
         "concerns_title", "concerns_list", "concerns_outro",
         "detail_lead",  # 実際の画面と同じ順（お悩みリストの次に紹介文）
         "detail_price_title", "detail_price_note", "detail_price_list",
@@ -259,6 +260,7 @@ def test_詳細画面の欄は実際の画面の上からの順に番号が付�
     new = menu.replace_block(sample_yml(), menu.build_block([]))
     detail = {f["name"]: f for f in menu_items(new)[-1]["fields"]}["detail"]
     numbers = {
+        "page_link": 0,
         "concerns_title": 1, "concerns_list": 1, "concerns_outro": 1, "detail_lead": 2,
         "detail_price_title": 3, "detail_price_note": 3, "detail_price_list": 3,
         "options_title": 4, "options_list": 4,
