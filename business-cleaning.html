@@ -279,7 +279,8 @@
       <div class="rounded-2xl overflow-hidden ring-1 ring-border">
       <dl class="divide-y divide-border text-sm sm:text-base bg-white">
         <div class="flex justify-between gap-4 px-5 py-3.5"><dt class="text-text-main font-medium">空室清掃（1R・1K）</dt><dd class="font-bold text-primary-dark whitespace-nowrap"><span data-sp-text="price_list.0.price" data-sp-yen>18,000</span>円〜</dd></div>
-        <div class="flex justify-between gap-4 px-5 py-3.5"><dt class="text-text-main font-medium">店舗清掃（グリストラップ・業務用換気扇・床ポリッシャー）</dt><dd class="font-bold text-primary-dark whitespace-nowrap">お見積り</dd></div>
+        <div class="flex justify-between gap-4 px-5 py-3.5"><dt class="text-text-main font-medium">業務用換気扇（厨房）</dt><dd class="font-bold text-primary-dark whitespace-nowrap">25,000円〜</dd></div>
+        <div class="flex justify-between gap-4 px-5 py-3.5"><dt class="text-text-main font-medium">店舗清掃（グリストラップ・床ポリッシャー）</dt><dd class="font-bold text-primary-dark whitespace-nowrap">お見積り</dd></div>
         <div class="flex justify-between gap-4 px-5 py-3.5"><dt class="text-text-main font-medium">排水管洗浄</dt><dd class="font-bold text-primary-dark whitespace-nowrap">お見積り</dd></div>
       </dl>
       </div>
@@ -513,7 +514,7 @@
     const r = await fetch('content/modals/shop.json', {cache: 'no-cache'});
     if (!r.ok) return;
     const d = await r.json();
-    const yen = p => /^[¥￥]/.test(p) ? p.replace(/^[¥￥]/, '') + '円' : p;
+    const yen = p => /^[¥￥]/.test(p) ? p.replace(/^[¥￥]/, '').replace(/〜$/, '') + '円' + (/〜$/.test(p) ? '〜' : '') : p;
     const num = p => parseInt(String(p).replace(/[^0-9]/g, ''), 10);
     const get = path => path.split('.').reduce((o, k) => (o == null ? o : o[k]), d);
     document.querySelectorAll('[data-sp-list]').forEach(dl => {
@@ -545,7 +546,7 @@
     const r = await fetch('content/modals/vacant.json', {cache: 'no-cache'});
     if (!r.ok) return;
     const d = await r.json();
-    const yen = p => /^[¥￥]/.test(p) ? p.replace(/^[¥￥]/, '') + '円' : p;
+    const yen = p => /^[¥￥]/.test(p) ? p.replace(/^[¥￥]/, '').replace(/〜$/, '') + '円' + (/〜$/.test(p) ? '〜' : '') : p;
     const num = p => parseInt(String(p).replace(/[^0-9]/g, ''), 10);
     const get = path => path.split('.').reduce((o, k) => (o == null ? o : o[k]), d);
     document.querySelectorAll('[data-sp-list]').forEach(dl => {

@@ -535,7 +535,7 @@
     const r = await fetch('content/modals/washer.json', {cache: 'no-cache'});
     if (!r.ok) return;
     const d = await r.json();
-    const yen = p => /^[¥￥]/.test(p) ? p.replace(/^[¥￥]/, '') + '円' : p;
+    const yen = p => /^[¥￥]/.test(p) ? p.replace(/^[¥￥]/, '').replace(/〜$/, '') + '円' + (/〜$/.test(p) ? '〜' : '') : p;
     const num = p => parseInt(String(p).replace(/[^0-9]/g, ''), 10);
     const get = path => path.split('.').reduce((o, k) => (o == null ? o : o[k]), d);
     document.querySelectorAll('[data-sp-list]').forEach(dl => {
