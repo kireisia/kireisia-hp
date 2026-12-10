@@ -53,6 +53,7 @@ MAIN_PAGES = [
     ("photocatalyst-coating.html", "monthly", "0.8"),  # 光触媒コーティング
     ("carpet-cleaning.html", "monthly", "0.8"),  # カーペット洗浄
     ("window-balcony-cleaning.html", "monthly", "0.8"),  # 窓・サッシ・ベランダ清掃
+    ("building-maintenance.html", "monthly", "0.8"),  # ビルメンテナンス
     ("aircon-cleaning-higashiosaka.html", "monthly", "0.8"),  # 東大阪市のエアコンクリーニング（LP）
     ("about.html", "monthly", "0.8"),  # 企業理念
     ("company.html", "monthly", "0.8"),  # 会社概要
@@ -810,6 +811,7 @@ def common_footer():
           <li><a href="{root}photocatalyst-coating.html" class="hover:text-primary transition-colors">光触媒コーティング</a></li>
           <li><a href="{root}carpet-cleaning.html" class="hover:text-primary transition-colors">カーペット洗浄</a></li>
           <li><a href="{root}window-balcony-cleaning.html" class="hover:text-primary transition-colors">窓・サッシ・ベランダ清掃</a></li>
+          <li><a href="{root}building-maintenance.html" class="hover:text-primary transition-colors">ビルメンテナンス</a></li>
           <li><a href="{root}business-cleaning.html" class="hover:text-primary transition-colors">法人・店舗のお客様へ</a></li>
           <li><a href="{root}aircon-cleaning-higashiosaka.html" class="hover:text-primary transition-colors">東大阪市のエアコンクリーニング</a></li>
         </ul>
