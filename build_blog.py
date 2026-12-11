@@ -48,6 +48,7 @@ MAIN_PAGES = [
     ("water-cleaning.html", "monthly", "0.8"),  # 水回りクリーニング（サービス別ページ）
     ("sofa-cleaning.html", "monthly", "0.8"),  # ソファクリーニング
     ("mattress-cleaning.html", "monthly", "0.8"),  # マットレスクリーニング
+    ("wall-coating.html", "monthly", "0.8"),  # 壁紙再生コーティング
     ("business-cleaning.html", "monthly", "0.8"),  # 法人・店舗向けクリーニング
     ("business-aircon-cleaning.html", "monthly", "0.8"),  # 業務用エアコンクリーニング
     ("vacant-cleaning.html", "monthly", "0.8"),  # 空室清掃
@@ -811,6 +812,7 @@ def common_footer():
           <li><a href="{root}water-cleaning.html" class="hover:text-primary transition-colors">水回りクリーニング</a></li>
           <li><a href="{root}sofa-cleaning.html" class="hover:text-primary transition-colors">ソファクリーニング</a></li>
           <li><a href="{root}mattress-cleaning.html" class="hover:text-primary transition-colors">マットレスクリーニング</a></li>
+          <li><a href="{root}wall-coating.html" class="hover:text-primary transition-colors">壁紙再生コーティング</a></li>
           <li><a href="{root}vacant-cleaning.html" class="hover:text-primary transition-colors">空室清掃</a></li>
           <li><a href="{root}shop-cleaning.html" class="hover:text-primary transition-colors">店舗清掃</a></li>
           <li><a href="{root}photocatalyst-coating.html" class="hover:text-primary transition-colors">光触媒コーティング</a></li>

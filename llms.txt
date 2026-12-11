@@ -30,6 +30,7 @@
 - 法人・店舗向けクリーニング（ホテル・飲食店・オフィス・管理会社向け。業務用エアコン料金・請求書払い・インボイス対応・見積書と作業報告書・実績）: https://www.kireisia.co.jp/business-cleaning.html
 - 業務用エアコンクリーニング（壁掛け・天井埋め込み・天吊り・床置きの料金・オプション・実績・よくある質問）: https://www.kireisia.co.jp/business-aircon-cleaning.html
 - 空室清掃（間取りごとの料金・お客様へのお願い・キャンセル料・よくある質問）: https://www.kireisia.co.jp/vacant-cleaning.html
+- 壁紙再生コーティング（張り替えずに壁紙を塗り直す。広さごとの料金・空室清掃と一緒のご依頼・よくある質問）: https://www.kireisia.co.jp/wall-coating.html
 - 店舗清掃（グリストラップ・業務用換気扇・床・排水管・業務用エアコン・定期清掃）: https://www.kireisia.co.jp/shop-cleaning.html
 - 光触媒コーティング（料金・施工する場所・よくある質問）: https://www.kireisia.co.jp/photocatalyst-coating.html
 - カーペット洗浄（ご家庭・オフィス・ホテル）: https://www.kireisia.co.jp/carpet-cleaning.html
