@@ -61,6 +61,18 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.kireisia.co.jp/hotel-cleaning.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kireisia.co.jp/care-facility-cleaning.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.kireisia.co.jp/vacant-cleaning.html</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>

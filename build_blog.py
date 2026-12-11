@@ -51,6 +51,8 @@ MAIN_PAGES = [
     ("wall-coating.html", "monthly", "0.8"),  # 壁紙再生コーティング
     ("business-cleaning.html", "monthly", "0.8"),  # 法人・店舗向けクリーニング
     ("business-aircon-cleaning.html", "monthly", "0.8"),  # 業務用エアコンクリーニング
+    ("hotel-cleaning.html", "monthly", "0.8"),  # ホテル・宿泊施設の清掃
+    ("care-facility-cleaning.html", "monthly", "0.8"),  # 介護施設の清掃
     ("vacant-cleaning.html", "monthly", "0.8"),  # 空室清掃
     ("shop-cleaning.html", "monthly", "0.8"),  # 店舗清掃
     ("photocatalyst-coating.html", "monthly", "0.8"),  # 光触媒コーティング
@@ -821,6 +823,8 @@ def common_footer():
           <li><a href="{root}building-maintenance.html" class="hover:text-primary transition-colors">ビルメンテナンス</a></li>
           <li><a href="{root}handyman.html" class="hover:text-primary transition-colors">便利屋（家具の組み立てなど）</a></li>
           <li><a href="{root}business-cleaning.html" class="hover:text-primary transition-colors">法人・店舗のお客様へ</a></li>
+          <li><a href="{root}hotel-cleaning.html" class="hover:text-primary transition-colors">ホテル・宿泊施設の清掃</a></li>
+          <li><a href="{root}care-facility-cleaning.html" class="hover:text-primary transition-colors">介護施設の清掃</a></li>
           <li><a href="{root}aircon-cleaning-higashiosaka.html" class="hover:text-primary transition-colors">東大阪市のエアコンクリーニング</a></li>
         </ul>
       </div>
