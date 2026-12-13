@@ -1,0 +1,29 @@
+/* 見た目の元ファイル。これを元に python3 build_css.py で home.css を作る（home.css は直接直さない） */
+@import "tailwindcss" source(none);
+@source "../*.html";
+@source "../blog/*.html";
+@source "../js/services-order.js";
+@source "../build_blog.py";
+@source "../build_services_menu.py";
+
+@theme {
+      --color-primary: #1E3A8A;
+      --color-primary-dark: #152D6B;
+      --color-primary-light: #E8EDF8;
+      --color-primary-50: #F0F2FA;
+      --color-accent: #06C755;
+      --color-accent-dark: #05A847;
+      --color-warm: #F5A623;
+      --color-warm-dark: #8b5d10;
+      --color-warm-light: #FFF8EC;
+      --color-emphasis: #D64545;
+      --color-surface: #FAFCFE;
+      --color-card: #FFFFFF;
+      --color-text-main: #2D3748;
+      --color-text-sub: #5A6677;
+      --color-text-light: #8896A6;
+      --color-border: #E2EAF0;
+      --font-sans: "Zen Kaku Gothic New", "Noto Sans JP", system-ui, sans-serif;
+      --font-display: "Noto Sans JP", sans-serif;
+      --font-mincho: "Noto Serif JP", "Yu Mincho", serif;
+    }

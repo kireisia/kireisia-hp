@@ -107,7 +107,7 @@ Claude Code は作業前にこのファイルを読むこと。編集のルー�
 | Google Search Console | 検索での表示状況 | 所有確認ファイル `googleed253135e72c7780.html`・`sitemap.xml` を登録済み | ファイルを消さない |
 
 - ⚠️ `content/settings.json` の営業時間の欄は、2026-11-23 時点でどのページにも表示されていない（電話番号だけ読まれている）。営業時間を変える時は、各ページのフッターなどを直接直す。
-- 表示用の部品：Tailwind CSS（CDN から読込）・BudouX（日本語の改行を整える・`js/budoux-ja.min.js`）。
+- 表示用の部品：Tailwind CSS（2026-12-13 から、`build_css.py` であらかじめ作った `css/site.css`・`css/home.css` を読込。元は `css/*.src.css`。表示を速くするため、ページを開くたびに組み立てる CDN 版はやめた）・BudouX（日本語の改行を整える・`js/budoux-ja.min.js`）。
 - GitHub Pages の仕様で、サーバー側のセキュリティ設定（セキュリティヘッダー）は付けられない。
 
 ---

@@ -680,8 +680,16 @@ def convert_markdown(body, root):
 # ============================================================
 
 
+def css_version():
+    """見た目のファイル（css/site.css）の中身から作る目印。変わると、ブラウザが古い表示を使わずに読み直す"""
+    import hashlib
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "css", "site.css")
+    with open(path, encoding="utf-8") as f:
+        return hashlib.md5(f.read().replace("\r\n", "\n").encode("utf-8")).hexdigest()[:10]
+
+
 def common_head_styles():
-    """全ページ共通の<head>内スタイル（@theme・フォント・CSP）を返す"""
+    """全ページ共通の<head>内スタイル（見た目のファイル・フォント・CSP）を返す"""
     return """  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.google.com; base-uri 'self';">
@@ -694,27 +702,7 @@ def common_head_styles():
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-  <style type="text/tailwindcss">
-    @theme {{
-      --color-primary: #5BBEE5;
-      --color-primary-dark: #3A9FCA;
-      --color-primary-light: #E8F4FD;
-      --color-primary-50: #F0F9FF;
-      --color-accent: #06C755;
-      --color-accent-dark: #05A847;
-      --color-warm: #F5A623;
-      --color-warm-light: #FFF8EC;
-      --color-surface: #FAFCFE;
-      --color-card: #FFFFFF;
-      --color-text-main: #2D3748;
-      --color-text-sub: #5A6677;
-      --color-text-light: #8896A6;
-      --color-border: #E2EAF0;
-      --font-sans: "Zen Kaku Gothic New", "Noto Sans JP", system-ui, sans-serif;
-      --font-display: "Noto Sans JP", sans-serif;
-    }}
-  </style>
+  <link rel="stylesheet" href="{root}css/site.css?v=""" + css_version() + """">
   <style>
     .line-btn{{transition:all .3s cubic-bezier(.25,.46,.45,.94)}}
     .line-btn:hover{{transform:translateY(-2px);box-shadow:0 8px 24px rgba(6,199,85,.3)}}

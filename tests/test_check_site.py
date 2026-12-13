@@ -494,3 +494,52 @@ def test_browser_candidates_without_localappdata(monkeypatch):
     candidates = cs.browser_candidates()
     assert "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" in candidates
     assert all(candidates)
+
+
+# ---------- 見た目のファイル（2026-12-13 に css/site.css を読み込む形へ変えた） ----------
+
+
+def test_tailwind_runtime_left_in_page_is_ng(tmp_path):
+    """開くたびに見た目を組み立てる古い作りが残ったページは止める"""
+    old = page("index.html").replace(
+        "</head>", '<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script></head>'
+    )
+    root = make_site(tmp_path, {"index.html": old})
+    assert "CSS" in codes(cs.run_checks(root, changed=[]), cs.NG)
+
+
+def fake_css_builder(root, stale):
+    """build_css.py の代わり（--check の結果だけ返す）"""
+    if stale:
+        body = 'print("[build_css] 作り直しが必要です: css/site.css"); raise SystemExit(1)'
+    else:
+        body = 'print("[build_css] 見た目のファイルは最新です")'
+    write(root, "build_css.py", body + "\n")
+
+
+def test_stale_css_is_ng(tmp_path):
+    root = make_site(tmp_path)
+    fake_css_builder(root, stale=True)
+    assert "CSS" in codes(cs.run_checks(root, changed=["index.html"]), cs.NG)
+
+
+def test_fresh_css_passes(tmp_path):
+    root = make_site(tmp_path)
+    fake_css_builder(root, stale=False)
+    assert "CSS" not in codes(cs.run_checks(root, changed=["index.html"]))
+
+
+def test_css_not_checked_when_only_images_change(tmp_path):
+    """見た目に関わらない変更では、作り直しの確認（時間がかかる）をしない"""
+    root = make_site(tmp_path)
+    fake_css_builder(root, stale=True)
+    assert "CSS" not in codes(cs.run_checks(root, changed=["images/a.jpg"]))
+
+
+def test_css_builder_failure_is_confirm(tmp_path):
+    """node が無いなどで確かめられない時は、止めずに「要確認」"""
+    root = make_site(tmp_path)
+    write(root, "build_css.py", 'print("npm が見つかりません"); raise SystemExit(2)\n')
+    results = cs.run_checks(root, changed=["index.html"])
+    assert "CSS" in codes(results, cs.CONFIRM)
+    assert "CSS" not in codes(results, cs.NG)

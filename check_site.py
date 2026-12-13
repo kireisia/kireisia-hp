@@ -68,6 +68,9 @@ PROTECTED_FILES = {
     "build_services_menu.py",
     "check_site.py",
     "js/services-order.js",
+    "build_css.py",
+    "css/site.src.css",
+    "css/home.src.css",
     "googleed253135e72c7780.html",
     "robots.txt",
     ".gitattributes",
@@ -82,6 +85,12 @@ GENERATED_SOURCES = (
     "content/extra-services/",
     "build_blog.py",
 )
+
+# 見た目のファイル（build_css.py で作る）と、作り直しが要るかもしれない変更
+CSS_BUILD_SCRIPT = "build_css.py"
+CSS_SOURCE_EXTENSIONS = (".html", ".js", ".css", ".py")
+# ページを開くたびに見た目を組み立てる古い作り（遅い）。css/site.css を読み込む形にする
+TAILWIND_RUNTIME = "@tailwindcss/browser"
 
 # 点検のプログラムとそのテスト（鍵・表現の「見本」が書いてあるので、文字の点検から外す）
 SELF_FILES = {"check_site.py", "tests/test_check_site.py"}
@@ -674,10 +683,74 @@ def run_checks(
             results += check_head(rel_page, parser, rel_page in new_files)
             root_pages.append((rel_page, parser))
     results += check_sitemap(root, root_pages)
+    results += check_css(
+        root,
+        [rel for rel in list_html_pages(root) if not is_verification_file(root, rel)],
+        changed,
+    )
 
     results += check_changed_files(root, changed, confirmed_protected)
     results += check_alt(root, changed)
     results += check_added_text(root, changed, added_lines, removed_lines)
+    return results
+
+
+def check_css(root, rel_pages, changed):
+    """見た目のファイル（css/site.css・css/home.css）が、ページの中身に合っているか"""
+    results = []
+    for rel_page in rel_pages:
+        text = read_text(os.path.join(root, rel_page))
+        if text and TAILWIND_RUNTIME in text:
+            results.append(
+                Result(
+                    NG,
+                    "CSS",
+                    f"{rel_page}: 開くたびに見た目を組み立てる古い作り（{TAILWIND_RUNTIME}）が残っています。"
+                    "ほかのページと同じように css/site.css を読み込む形にしてください",
+                )
+            )
+    script = os.path.join(root, CSS_BUILD_SCRIPT)
+    if not os.path.exists(script):
+        return results
+    if not any(rel.endswith(CSS_SOURCE_EXTENSIONS) for rel in changed):
+        return results  # 見た目に関わるファイルを変えていない
+    try:
+        done = subprocess.run(
+            [sys.executable, script, "--check"],
+            cwd=root,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=300,
+        )
+    except (OSError, subprocess.TimeoutExpired) as error:
+        return results + [
+            Result(
+                CONFIRM,
+                "CSS",
+                f"見た目のファイルが最新か確かめられませんでした（{error}）",
+            )
+        ]
+    if done.returncode == 1 and "作り直しが必要" in done.stdout:
+        results.append(
+            Result(
+                NG,
+                "CSS",
+                "見た目のファイルが古いままです。python3 build_css.py を実行して、"
+                "作り直された css/ とページも一緒に反映してください",
+            )
+        )
+    elif done.returncode != 0:
+        detail = (done.stdout + done.stderr).strip().splitlines()[-1:] or ["不明"]
+        results.append(
+            Result(
+                CONFIRM,
+                "CSS",
+                f"見た目のファイルが最新か確かめられませんでした（{detail[0]}）。"
+                "node（npm）が入っているか確かめてください",
+            )
+        )
     return results
 
 
