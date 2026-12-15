@@ -696,6 +696,7 @@ def common_head_styles():
   <meta name="robots" content="index, follow">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZFKLS69SQD"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-ZFKLS69SQD');</script>
+  <script src="{root}js/track.js" defer></script>
   <link rel="icon" type="image/x-icon" href="{root}images/favicon.ico">
   <link rel="icon" type="image/png" sizes="192x192" href="{root}images/favicon-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="{root}images/favicon-180.png">
