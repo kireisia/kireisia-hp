@@ -13,6 +13,48 @@
       ]
     },
     {
+      "item_label": "お問い合わせの種類",
+      "input_type": "checkbox",
+      "is_required": false,
+      "placeholder": "",
+      "help": "あてはまるものを選んでください（いくつでも）。",
+      "half": false,
+      "choices": [
+        "通常エアコン",
+        "お掃除機能付きエアコン",
+        "業務用エアコン",
+        "縦型洗濯機",
+        "ドラム式洗濯機",
+        "水回りクリーニング（キッチン・換気扇・トイレ・浴室・洗面所）",
+        "ソファ・マットレス",
+        "カーペット洗浄",
+        "窓・サッシ・ベランダ",
+        "壁紙再生コーティング",
+        "光触媒コーティング",
+        "空室清掃",
+        "店舗清掃（厨房・換気扇・グリストラップなど）",
+        "その他"
+      ]
+    },
+    {
+      "item_label": "台数・部屋数",
+      "input_type": "text",
+      "is_required": false,
+      "placeholder": "例）エアコン2台／2LDK",
+      "help": "わかる範囲でご記入ください。",
+      "half": false,
+      "choices": []
+    },
+    {
+      "item_label": "お名前",
+      "input_type": "text",
+      "is_required": true,
+      "placeholder": "例）お掃除 太郎",
+      "help": "",
+      "half": false,
+      "choices": []
+    },
+    {
       "item_label": "会社名・店舗名",
       "input_type": "text",
       "is_required": false,
@@ -22,29 +64,11 @@
       "choices": []
     },
     {
-      "item_label": "姓",
-      "input_type": "text",
-      "is_required": true,
-      "placeholder": "お掃除",
-      "help": "",
-      "half": true,
-      "choices": []
-    },
-    {
-      "item_label": "名",
-      "input_type": "text",
-      "is_required": true,
-      "placeholder": "太郎",
-      "help": "",
-      "half": true,
-      "choices": []
-    },
-    {
       "item_label": "メールアドレス",
       "input_type": "email",
       "is_required": true,
       "placeholder": "例）yamada@example.com",
-      "help": "",
+      "help": "お見積りのご返信をお送りします。",
       "half": false,
       "choices": []
     },
@@ -52,17 +76,26 @@
       "item_label": "電話番号",
       "input_type": "tel",
       "is_required": false,
-      "placeholder": "0674930993",
-      "help": "",
+      "placeholder": "例）09012345678",
+      "help": "お電話でのご連絡をご希望の方はご記入ください。",
       "half": false,
       "choices": []
     },
     {
-      "item_label": "住所",
+      "item_label": "ご住所",
       "input_type": "text",
-      "is_required": true,
-      "placeholder": "大阪府大阪市城東区東中浜7丁目2-21",
-      "help": "",
+      "is_required": false,
+      "placeholder": "例）大阪市城東区",
+      "help": "市区町村まででも大丈夫です。伺えるエリアかの確認に使います。",
+      "half": false,
+      "choices": []
+    },
+    {
+      "item_label": "ご希望の日時",
+      "input_type": "text",
+      "is_required": false,
+      "placeholder": "例）12月20日以降の平日の午前",
+      "help": "決まっていなければ空いたままで大丈夫です。",
       "half": false,
       "choices": []
     },
@@ -76,43 +109,16 @@
       "choices": [
         "あり（有料）",
         "あり（無料）",
-        "なし"
+        "なし",
+        "わからない"
       ]
     },
     {
-      "item_label": "お問い合わせの種類",
-      "input_type": "checkbox",
-      "is_required": false,
-      "placeholder": "",
-      "help": "",
-      "half": false,
-      "choices": [
-        "通常エアコン",
-        "お掃除機能付きエアコン",
-        "縦型洗濯機",
-        "ドラム式洗濯機",
-        "水回りクリーニング（キッチン・換気扇・トイレ・浴室・洗面所）",
-        "業務用エアコン",
-        "空室清掃",
-        "店舗清掃（厨房・換気扇・グリストラップなど）",
-        "その他"
-      ]
-    },
-    {
-      "item_label": "台数・部屋数",
-      "input_type": "text",
-      "is_required": false,
-      "placeholder": "例）エアコン10台／2LDK 3室",
-      "help": "わかる範囲でご記入ください。",
-      "half": false,
-      "choices": []
-    },
-    {
-      "item_label": "内容",
+      "item_label": "ご質問・ご要望",
       "input_type": "textarea",
-      "is_required": true,
-      "placeholder": "ご質問、ご要望のみのお問い合せでも大歓迎です。 具体的にご依頼を検討されているお客様は、電話番号、ご住所（市町村まででも結構です）も内容欄に記載いただけると助かります。",
-      "help": "ご希望の数量やオプションを詳しく記載いただけますとスムーズに対応させていただけます。",
+      "is_required": false,
+      "placeholder": "例）エアコンからカビのようなニオイがします。完全分解の料金も知りたいです。",
+      "help": "型番や汚れの写真がある方は、LINEで送っていただくとお見積りがスムーズです。",
       "half": false,
       "choices": []
     }

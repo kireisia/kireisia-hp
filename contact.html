@@ -146,84 +146,84 @@
              読み込みに失敗した場合は、下の初期状態のまま表示されるので、フォームが空になることはない -->
         <div id="cf-fields">
 
-        <!-- ご依頼の区分（任意・ラジオ） -->
         <div class="cf-field">
           <label class="cf-label">ご依頼の区分</label>
           <label class="cf-choice"><input type="radio" name="ご依頼の区分" value="個人のお客様">個人のお客様</label>
           <label class="cf-choice"><input type="radio" name="ご依頼の区分" value="法人・店舗のお客様">法人・店舗のお客様</label>
         </div>
 
-        <!-- 会社名・店舗名（任意） -->
         <div class="cf-field">
-          <label class="cf-label" for="cf-company">会社名・店舗名</label>
-          <input id="cf-company" type="text" name="会社名・店舗名" class="cf-input" placeholder="例）株式会社〇〇　〇〇ホテル">
+          <label class="cf-label">お問い合わせの種類</label>
+          <label class="cf-choice"><input type="checkbox" name="お問い合わせの種類" value="通常エアコン">通常エアコン</label>
+          <label class="cf-choice"><input type="checkbox" name="お問い合わせの種類" value="お掃除機能付きエアコン">お掃除機能付きエアコン</label>
+          <label class="cf-choice"><input type="checkbox" name="お問い合わせの種類" value="業務用エアコン">業務用エアコン</label>
+          <label class="cf-choice"><input type="checkbox" name="お問い合わせの種類" value="縦型洗濯機">縦型洗濯機</label>
+          <label class="cf-choice"><input type="checkbox" name="お問い合わせの種類" value="ドラム式洗濯機">ドラム式洗濯機</label>
+          <label class="cf-choice"><input type="checkbox" name="お問い合わせの種類" value="水回りクリーニング（キッチン・換気扇・トイレ・浴室・洗面所）">水回りクリーニング（キッチン・換気扇・トイレ・浴室・洗面所）</label>
+          <label class="cf-choice"><input type="checkbox" name="お問い合わせの種類" value="ソファ・マットレス">ソファ・マットレス</label>
+          <label class="cf-choice"><input type="checkbox" name="お問い合わせの種類" value="カーペット洗浄">カーペット洗浄</label>
+          <label class="cf-choice"><input type="checkbox" name="お問い合わせの種類" value="窓・サッシ・ベランダ">窓・サッシ・ベランダ</label>
+          <label class="cf-choice"><input type="checkbox" name="お問い合わせの種類" value="壁紙再生コーティング">壁紙再生コーティング</label>
+          <label class="cf-choice"><input type="checkbox" name="お問い合わせの種類" value="光触媒コーティング">光触媒コーティング</label>
+          <label class="cf-choice"><input type="checkbox" name="お問い合わせの種類" value="空室清掃">空室清掃</label>
+          <label class="cf-choice"><input type="checkbox" name="お問い合わせの種類" value="店舗清掃（厨房・換気扇・グリストラップなど）">店舗清掃（厨房・換気扇・グリストラップなど）</label>
+          <label class="cf-choice"><input type="checkbox" name="お問い合わせの種類" value="その他">その他</label>
+          <p class="cf-help">あてはまるものを選んでください（いくつでも）。</p>
+        </div>
+
+        <div class="cf-field">
+          <label class="cf-label" for="cf-field-2">台数・部屋数</label>
+          <input id="cf-field-2" type="text" name="台数・部屋数" class="cf-input" placeholder="例）エアコン2台／2LDK">
+          <p class="cf-help">わかる範囲でご記入ください。</p>
+        </div>
+
+        <div class="cf-field">
+          <label class="cf-label" for="cf-field-3">お名前<span class="cf-required">必須</span></label>
+          <input id="cf-field-3" type="text" name="お名前" class="cf-input" placeholder="例）お掃除 太郎" required>
+        </div>
+
+        <div class="cf-field">
+          <label class="cf-label" for="cf-field-4">会社名・店舗名</label>
+          <input id="cf-field-4" type="text" name="会社名・店舗名" class="cf-input" placeholder="例）株式会社〇〇　〇〇ホテル">
           <p class="cf-help">法人・店舗のお客様はご記入ください。</p>
         </div>
 
-        <!-- 姓・名（2カラム） -->
-        <div class="cf-field grid grid-cols-2 gap-4">
-          <div>
-            <label class="cf-label" for="cf-sei">姓<span class="cf-required">必須</span></label>
-            <input id="cf-sei" type="text" name="姓" class="cf-input" placeholder="お掃除" required>
-          </div>
-          <div>
-            <label class="cf-label" for="cf-mei">名<span class="cf-required">必須</span></label>
-            <input id="cf-mei" type="text" name="名" class="cf-input" placeholder="太郎" required>
-          </div>
-        </div>
-
-        <!-- メールアドレス -->
         <div class="cf-field">
-          <label class="cf-label" for="cf-email">メールアドレス<span class="cf-required">必須</span></label>
-          <input id="cf-email" type="email" name="メールアドレス" class="cf-input" placeholder="例）yamada@example.com" required>
+          <label class="cf-label" for="cf-field-5">メールアドレス<span class="cf-required">必須</span></label>
+          <input id="cf-field-5" type="email" name="メールアドレス" class="cf-input" placeholder="例）yamada@example.com" required>
+          <p class="cf-help">お見積りのご返信をお送りします。</p>
         </div>
 
-        <!-- 電話番号（任意） -->
         <div class="cf-field">
-          <label class="cf-label" for="cf-tel">電話番号</label>
-          <input id="cf-tel" type="tel" name="電話番号" class="cf-input" placeholder="0674930993">
+          <label class="cf-label" for="cf-field-6">電話番号</label>
+          <input id="cf-field-6" type="tel" name="電話番号" class="cf-input" placeholder="例）09012345678">
+          <p class="cf-help">お電話でのご連絡をご希望の方はご記入ください。</p>
         </div>
 
-        <!-- 住所 -->
         <div class="cf-field">
-          <label class="cf-label" for="cf-address">住所<span class="cf-required">必須</span></label>
-          <input id="cf-address" type="text" name="住所" class="cf-input" placeholder="大阪府大阪市城東区東中浜7丁目2-21" required>
+          <label class="cf-label" for="cf-field-7">ご住所</label>
+          <input id="cf-field-7" type="text" name="ご住所" class="cf-input" placeholder="例）大阪市城東区">
+          <p class="cf-help">市区町村まででも大丈夫です。伺えるエリアかの確認に使います。</p>
         </div>
 
-        <!-- 駐車スペース（任意・ラジオ） -->
+        <div class="cf-field">
+          <label class="cf-label" for="cf-field-8">ご希望の日時</label>
+          <input id="cf-field-8" type="text" name="ご希望の日時" class="cf-input" placeholder="例）12月20日以降の平日の午前">
+          <p class="cf-help">決まっていなければ空いたままで大丈夫です。</p>
+        </div>
+
         <div class="cf-field">
           <label class="cf-label">駐車スペース</label>
           <label class="cf-choice"><input type="radio" name="駐車スペース" value="あり（有料）">あり（有料）</label>
           <label class="cf-choice"><input type="radio" name="駐車スペース" value="あり（無料）">あり（無料）</label>
           <label class="cf-choice"><input type="radio" name="駐車スペース" value="なし">なし</label>
+          <label class="cf-choice"><input type="radio" name="駐車スペース" value="わからない">わからない</label>
         </div>
 
-        <!-- お問い合わせの種類（任意・チェックボックス） -->
         <div class="cf-field">
-          <label class="cf-label">お問い合わせの種類</label>
-          <label class="cf-choice"><input type="checkbox" name="お問い合わせの種類" value="通常エアコン">通常エアコン</label>
-          <label class="cf-choice"><input type="checkbox" name="お問い合わせの種類" value="お掃除機能付きエアコン">お掃除機能付きエアコン</label>
-          <label class="cf-choice"><input type="checkbox" name="お問い合わせの種類" value="縦型洗濯機">縦型洗濯機</label>
-          <label class="cf-choice"><input type="checkbox" name="お問い合わせの種類" value="ドラム式洗濯機">ドラム式洗濯機</label>
-          <label class="cf-choice"><input type="checkbox" name="お問い合わせの種類" value="水回りクリーニング（キッチン・換気扇・トイレ・浴室・洗面所）">水回りクリーニング（キッチン・換気扇・トイレ・浴室・洗面所）</label>
-          <label class="cf-choice"><input type="checkbox" name="お問い合わせの種類" value="業務用エアコン">業務用エアコン</label>
-          <label class="cf-choice"><input type="checkbox" name="お問い合わせの種類" value="空室清掃">空室清掃</label>
-          <label class="cf-choice"><input type="checkbox" name="お問い合わせの種類" value="店舗清掃（厨房・換気扇・グリストラップなど）">店舗清掃（厨房・換気扇・グリストラップなど）</label>
-          <label class="cf-choice"><input type="checkbox" name="お問い合わせの種類" value="その他">その他</label>
-        </div>
-
-        <!-- 台数・部屋数（任意） -->
-        <div class="cf-field">
-          <label class="cf-label" for="cf-count">台数・部屋数</label>
-          <input id="cf-count" type="text" name="台数・部屋数" class="cf-input" placeholder="例）エアコン10台／2LDK 3室">
-          <p class="cf-help">わかる範囲でご記入ください。</p>
-        </div>
-
-        <!-- 内容 -->
-        <div class="cf-field">
-          <label class="cf-label" for="cf-message">内容<span class="cf-required">必須</span></label>
-          <textarea id="cf-message" name="内容" class="cf-textarea" placeholder="ご質問、ご要望のみのお問い合せでも大歓迎です。 具体的にご依頼を検討されているお客様は、電話番号、ご住所（市町村まででも結構です）も内容欄に記載いただけると助かります。" required></textarea>
-          <p class="cf-help">ご希望の数量やオプションを詳しく記載いただけますとスムーズに対応させていただけます。</p>
+          <label class="cf-label" for="cf-field-10">ご質問・ご要望</label>
+          <textarea id="cf-field-10" name="ご質問・ご要望" class="cf-textarea" placeholder="例）エアコンからカビのようなニオイがします。完全分解の料金も知りたいです。"></textarea>
+          <p class="cf-help">型番や汚れの写真がある方は、LINEで送っていただくとお見積りがスムーズです。</p>
         </div>
 
         </div>
@@ -337,7 +337,7 @@
   // ============================================================
 
   // 必ず残す項目（CMSから消されても自動で補う）。これが無いと問い合わせに返信できない
-  const REQUIRED_FIELD_LABELS = ['メールアドレス', '内容'];
+  const REQUIRED_FIELD_LABELS = ['メールアドレス', 'ご質問・ご要望'];
 
   // 項目タイプ → HTMLのinput type の対応表
   const INPUT_TYPE_MAP = {
