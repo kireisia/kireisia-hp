@@ -1,3 +1,5 @@
 id,category,company_name,prefecture,city,contact_email,contact_page_url,source_url,status,notes,date_added,date_contacted
-1,hotel,(サンプル)大阪シティホテル京橋,大阪府,大阪市城東区,,https://osaka-city-hotel.com/contact/,https://osaka-city-hotel.com/,example,フォーマット確認用のサンプル行。実データではありません。,2026-10-01,
+1,hotel,大阪シティホテル京橋,大阪府,大阪市（京橋駅前）,,https://osaka-city-hotel.com/contact/,https://osaka-city-hotel.com/,new,"Web検索で発見。電話06-6353-1111。このセッションはサンドボックスのネットワーク制限により該当サイトへ直接アクセスできず、検索結果の情報のみで未訪問。送信前に自分の目で公式サイトの問い合わせ先を確認すること。",2026-12-15,
 2,nursing_care,(サンプル)○○介護サービス,大阪府,大阪市,info@example.com,,https://example.com/,example,フォーマット確認用のサンプル行。実データではありません。,2026-10-01,
+3,hotel,ホテル真法院大阪,大阪府,大阪市（四天王寺・桃谷周辺）,,,https://hotelshinpoin.com/,new,"Web検索で発見。電話06-6711-0009。問い合わせページの有無・URLは未確認（トップページの存在のみ検索結果で確認）。サイト直接アクセス不可のため未訪問。送信前に要確認。",2026-12-15,
+4,hotel,都シティ大阪天王寺,大阪府,大阪市阿倍野区（天王寺駅直結）,,https://www.miyakohotels.ne.jp/tennoji/contact/,https://www.miyakohotels.ne.jp/tennoji/,new,"近鉄グループ系の大型チェーンホテル。問い合わせフォームURLは検索結果で確認済みだが未訪問。チェーン系は清掃業者選定が本部主導の場合が多く、個別提案への反応は期待しづらい点に留意。",2026-12-15,
