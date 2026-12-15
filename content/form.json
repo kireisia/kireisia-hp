@@ -84,7 +84,7 @@
     {
       "item_label": "ご住所",
       "input_type": "text",
-      "is_required": false,
+      "is_required": true,
       "placeholder": "例）大阪市城東区",
       "help": "市区町村まででも大丈夫です。伺えるエリアかの確認に使います。",
       "half": false,
