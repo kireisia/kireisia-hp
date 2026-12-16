@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Noto+Serif+JP:wght@500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/site.css?v=648638cb89">
+  <link rel="stylesheet" href="css/site.css?v=c85b22e3a3">
   <style>
     .font-mincho{font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif}
     .line-btn{transition:all .3s cubic-bezier(.25,.46,.45,.94)}
@@ -97,71 +97,139 @@
 <main>
 
 <!-- ページヘッダー -->
-<section class="pt-28 sm:pt-32 pb-10 sm:pb-12 bg-gradient-to-b from-primary-50 to-white">
-  <div class="max-w-4xl mx-auto px-6 sm:px-10 lg:px-16 text-center">
-    <span class="inline-block text-primary text-sm font-bold tracking-widest uppercase mb-3">COMPANY PROFILE</span>
-    <h1 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl tracking-tight text-text-main">会社概要</h1>
-    <p class="mt-5 text-sm sm:text-base text-text-sub leading-relaxed">大阪市城東区を拠点に、大阪・京都・兵庫・奈良エリアでハウスクリーニングを行う株式会社キレイシアの会社概要です。</p>
+<section class="pt-28 sm:pt-36 pb-4 sm:pb-6 bg-white">
+  <div class="max-w-4xl mx-auto px-6 sm:px-10 lg:px-16">
+    <div class="mb-10 sm:mb-14 text-center">
+      <p class="text-primary text-xs sm:text-sm font-bold tracking-[0.25em] uppercase">Company Profile</p>
+      <h1 class="mt-3 font-mincho font-bold text-2xl sm:text-4xl tracking-wide text-text-main">会社概要</h1>
+      <div class="mt-5 h-px w-12 bg-primary mx-auto"></div>
+    </div>
+    <p class="-mt-4 text-sm sm:text-base text-text-sub leading-relaxed text-center">大阪市城東区を拠点に、大阪・京都・兵庫・奈良エリアで、ご家庭と法人のお客様のクリーニングを行っています。</p>
   </div>
 </section>
 
 <!-- 会社概要テーブル -->
-<section class="py-12 sm:py-16 bg-white">
+<section class="pt-10 sm:pt-14 pb-16 sm:pb-24 bg-white">
   <div class="max-w-4xl mx-auto px-6 sm:px-10 lg:px-16">
-    <div class="bg-surface rounded-2xl overflow-hidden ring-1 ring-border">
-      <dl class="divide-y divide-border">
-        <div class="flex flex-col sm:flex-row p-6 sm:p-7">
-          <dt class="sm:w-40 font-bold text-text-main mb-1 sm:mb-0">会社名</dt>
-          <dd class="text-text-sub">株式会社キレイシア</dd>
+    <dl class="border-t-2 border-primary">
+        <div class="grid grid-cols-1 sm:grid-cols-[200px_1fr] border-b border-border">
+          <dt class="bg-surface px-5 sm:px-7 py-3 sm:py-6 font-bold text-sm sm:text-base text-text-main">会社名</dt>
+          <dd class="px-5 sm:px-7 py-4 sm:py-6 text-sm sm:text-base text-text-sub leading-relaxed">株式会社キレイシア</dd>
         </div>
-        <div class="flex flex-col sm:flex-row p-6 sm:p-7">
-          <dt class="sm:w-40 font-bold text-text-main mb-1 sm:mb-0">代表取締役</dt>
-          <dd class="text-text-sub">出口 綱基</dd>
+        <div class="grid grid-cols-1 sm:grid-cols-[200px_1fr] border-b border-border">
+          <dt class="bg-surface px-5 sm:px-7 py-3 sm:py-6 font-bold text-sm sm:text-base text-text-main">代表者</dt>
+          <dd class="px-5 sm:px-7 py-4 sm:py-6 text-sm sm:text-base text-text-sub leading-relaxed">代表取締役　出口 綱基</dd>
         </div>
-        <div class="flex flex-col sm:flex-row p-6 sm:p-7">
-          <dt class="sm:w-40 font-bold text-text-main mb-1 sm:mb-0">所在地</dt>
-          <dd class="text-text-sub">〒536-0023<br>大阪府大阪市城東区東中浜七丁目2-21<br><a href="https://maps.app.goo.gl/xN81typyXSvLdm8i8" target="_blank" rel="noopener" class="mt-3 inline-flex items-center gap-1.5 bg-primary-50 hover:bg-primary-light text-primary-dark font-bold text-sm px-4 py-2 rounded-full ring-1 ring-primary/30 transition-colors"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>Googleマップで見る</a></dd>
+        <div class="grid grid-cols-1 sm:grid-cols-[200px_1fr] border-b border-border">
+          <dt class="bg-surface px-5 sm:px-7 py-3 sm:py-6 font-bold text-sm sm:text-base text-text-main">所在地</dt>
+          <dd class="px-5 sm:px-7 py-4 sm:py-6 text-sm sm:text-base text-text-sub leading-relaxed">〒536-0023<br>大阪府大阪市城東区東中浜七丁目2-21<br><a href="https://maps.app.goo.gl/xN81typyXSvLdm8i8" target="_blank" rel="noopener" class="mt-2 inline-block text-sm text-primary-dark underline underline-offset-2 hover:text-primary">Googleマップで見る</a></dd>
         </div>
-        <div class="flex flex-col sm:flex-row p-6 sm:p-7">
-          <dt class="sm:w-40 font-bold text-text-main mb-1 sm:mb-0">電話番号</dt>
-          <dd class="text-text-sub"><a href="tel:06-7493-0993" class="hover:text-primary transition-colors">06-7493-0993</a></dd>
+        <div class="grid grid-cols-1 sm:grid-cols-[200px_1fr] border-b border-border">
+          <dt class="bg-surface px-5 sm:px-7 py-3 sm:py-6 font-bold text-sm sm:text-base text-text-main">電話番号</dt>
+          <dd class="px-5 sm:px-7 py-4 sm:py-6 text-sm sm:text-base text-text-sub leading-relaxed"><a href="tel:06-7493-0993" class="hover:text-primary transition-colors">06-7493-0993</a></dd>
         </div>
-        <div class="flex flex-col sm:flex-row p-6 sm:p-7">
-          <dt class="sm:w-40 font-bold text-text-main mb-1 sm:mb-0">営業時間</dt>
-          <dd class="text-text-sub">9:00〜20:00</dd>
+        <div class="grid grid-cols-1 sm:grid-cols-[200px_1fr] border-b border-border">
+          <dt class="bg-surface px-5 sm:px-7 py-3 sm:py-6 font-bold text-sm sm:text-base text-text-main">営業時間</dt>
+          <dd class="px-5 sm:px-7 py-4 sm:py-6 text-sm sm:text-base text-text-sub leading-relaxed">9:00〜20:00</dd>
         </div>
-        <div class="flex flex-col sm:flex-row p-6 sm:p-7">
-          <dt class="sm:w-40 font-bold text-text-main mb-1 sm:mb-0">定休日</dt>
-          <dd class="text-text-sub">不定休（土日祝も営業しています）</dd>
+        <div class="grid grid-cols-1 sm:grid-cols-[200px_1fr] border-b border-border">
+          <dt class="bg-surface px-5 sm:px-7 py-3 sm:py-6 font-bold text-sm sm:text-base text-text-main">定休日</dt>
+          <dd class="px-5 sm:px-7 py-4 sm:py-6 text-sm sm:text-base text-text-sub leading-relaxed">不定休（土日祝も営業しています）</dd>
         </div>
-        <div class="flex flex-col sm:flex-row p-6 sm:p-7">
-          <dt class="sm:w-40 font-bold text-text-main mb-1 sm:mb-0">事業内容</dt>
-          <dd class="text-text-sub">
-            エアコンクリーニング・エアコン取付<br>
-            洗濯機クリーニング<br>
-            水回りクリーニング<br>
-            ソファクリーニング<br>
-            マットレスクリーニング<br>
-            壁紙再生コーティング<br>
-            空室清掃・店舗清掃・便利屋<br>
-            光触媒コーティング・カーペット洗浄・窓・サッシ清掃・ベランダ清掃
-          </dd>
+        <div class="grid grid-cols-1 sm:grid-cols-[200px_1fr] border-b border-border">
+          <dt class="bg-surface px-5 sm:px-7 py-3 sm:py-6 font-bold text-sm sm:text-base text-text-main">事業内容</dt>
+          <dd class="px-5 sm:px-7 py-4 sm:py-6 text-sm sm:text-base text-text-sub leading-relaxed"><ul class="space-y-1">
+              <li>ハウスクリーニング事業（エアコン・洗濯機・水回り・ソファ・マットレス・カーペット・窓・サッシ・ベランダ ほか）</li>
+              <li>エアコン取付</li>
+              <li>壁紙再生コーティング・光触媒コーティング</li>
+              <li>法人向け清掃事業（業務用エアコン・店舗・空室・ホテル・介護施設・ビルメンテナンス）</li>
+              <li>便利屋事業</li>
+            </ul></dd>
         </div>
-        <div class="flex flex-col sm:flex-row p-6 sm:p-7">
-          <dt class="sm:w-40 font-bold text-text-main mb-1 sm:mb-0">対応エリア</dt>
-          <dd class="text-text-sub">大阪府・京都府・兵庫県・奈良県</dd>
+        <div class="grid grid-cols-1 sm:grid-cols-[200px_1fr] border-b border-border">
+          <dt class="bg-surface px-5 sm:px-7 py-3 sm:py-6 font-bold text-sm sm:text-base text-text-main">対応エリア</dt>
+          <dd class="px-5 sm:px-7 py-4 sm:py-6 text-sm sm:text-base text-text-sub leading-relaxed">大阪府・京都府・兵庫県・奈良県</dd>
         </div>
-      </dl>
-    </div>
+        <div class="grid grid-cols-1 sm:grid-cols-[200px_1fr] border-b border-border">
+          <dt class="bg-surface px-5 sm:px-7 py-3 sm:py-6 font-bold text-sm sm:text-base text-text-main">加入保険</dt>
+          <dd class="px-5 sm:px-7 py-4 sm:py-6 text-sm sm:text-base text-text-sub leading-relaxed">損害保険に加入しています</dd>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-[200px_1fr] border-b border-border">
+          <dt class="bg-surface px-5 sm:px-7 py-3 sm:py-6 font-bold text-sm sm:text-base text-text-main">お支払い方法</dt>
+          <dd class="px-5 sm:px-7 py-4 sm:py-6 text-sm sm:text-base text-text-sub leading-relaxed">現金・クレジットカード・PayPay・銀行振込<br>法人のお客様は、請求書払い（インボイス対応）もご利用いただけます</dd>
+        </div>
+    </dl>
+  </div>
+</section>
 
-    <!-- 企業理念ページへの案内 -->
-    <div class="mt-12 text-center">
-      <p class="text-sm text-text-sub mb-4">私たちの想いや代表メッセージは、企業理念ページをご覧ください。</p>
-      <a href="about.html" class="inline-flex items-center gap-2 bg-primary hover:bg-primary-dark text-white font-bold px-8 py-3 rounded-full text-sm sm:text-base transition">
-        企業理念ページを見る
-        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-      </a>
+<!-- 事業紹介 -->
+<section class="py-16 sm:py-24 bg-surface">
+  <div class="max-w-5xl mx-auto px-6 sm:px-10 lg:px-16">
+    <div class="mb-10 sm:mb-14 text-center">
+      <p class="text-primary text-xs sm:text-sm font-bold tracking-[0.25em] uppercase">Our Business</p>
+      <h2 class="mt-3 font-mincho font-bold text-2xl sm:text-4xl tracking-wide text-text-main">事業紹介</h2>
+      <div class="mt-5 h-px w-12 bg-primary mx-auto"></div>
     </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+      <div class="bg-white ring-1 ring-border p-6 sm:p-8">
+        <p class="font-display font-bold text-primary text-xs tracking-[0.2em] uppercase">For Home</p>
+        <h3 class="mt-1 font-mincho font-bold text-xl text-text-main">ご家庭のお客様へ</h3>
+        <p class="mt-3 text-sm text-text-sub leading-relaxed">エアコンや水回りなど、ご自分では落としにくい汚れを、分解・洗浄してきれいにします。</p>
+        <ul class="mt-5 border-t border-border divide-y divide-border">
+          <li><a href="aircon-cleaning.html" class="flex items-center justify-between gap-3 py-3 text-sm sm:text-base text-text-main hover:text-primary-dark transition-colors">エアコンクリーニング<svg class="w-4 h-4 text-primary flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
+          <li><a href="washing-machine-cleaning.html" class="flex items-center justify-between gap-3 py-3 text-sm sm:text-base text-text-main hover:text-primary-dark transition-colors">洗濯機クリーニング<svg class="w-4 h-4 text-primary flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
+          <li><a href="water-cleaning.html" class="flex items-center justify-between gap-3 py-3 text-sm sm:text-base text-text-main hover:text-primary-dark transition-colors">水回りクリーニング<svg class="w-4 h-4 text-primary flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
+          <li><a href="sofa-cleaning.html" class="flex items-center justify-between gap-3 py-3 text-sm sm:text-base text-text-main hover:text-primary-dark transition-colors">ソファクリーニング<svg class="w-4 h-4 text-primary flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
+          <li><a href="mattress-cleaning.html" class="flex items-center justify-between gap-3 py-3 text-sm sm:text-base text-text-main hover:text-primary-dark transition-colors">マットレスクリーニング<svg class="w-4 h-4 text-primary flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
+          <li><a href="carpet-cleaning.html" class="flex items-center justify-between gap-3 py-3 text-sm sm:text-base text-text-main hover:text-primary-dark transition-colors">カーペット洗浄<svg class="w-4 h-4 text-primary flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
+          <li><a href="window-balcony-cleaning.html" class="flex items-center justify-between gap-3 py-3 text-sm sm:text-base text-text-main hover:text-primary-dark transition-colors">窓・サッシ・ベランダ清掃<svg class="w-4 h-4 text-primary flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
+          <li><a href="wall-coating.html" class="flex items-center justify-between gap-3 py-3 text-sm sm:text-base text-text-main hover:text-primary-dark transition-colors">壁紙再生コーティング<svg class="w-4 h-4 text-primary flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
+          <li><a href="photocatalyst-coating.html" class="flex items-center justify-between gap-3 py-3 text-sm sm:text-base text-text-main hover:text-primary-dark transition-colors">光触媒コーティング<svg class="w-4 h-4 text-primary flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
+          <li><a href="handyman.html" class="flex items-center justify-between gap-3 py-3 text-sm sm:text-base text-text-main hover:text-primary-dark transition-colors">便利屋<svg class="w-4 h-4 text-primary flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
+        </ul>
+      </div>
+      <div class="bg-white ring-1 ring-border p-6 sm:p-8">
+        <p class="font-display font-bold text-primary text-xs tracking-[0.2em] uppercase">For Business</p>
+        <h3 class="mt-1 font-mincho font-bold text-xl text-text-main">法人のお客様へ</h3>
+        <p class="mt-3 text-sm text-text-sub leading-relaxed">店舗・オフィス・賃貸物件・宿泊施設などの清掃を、営業時間外の作業や定期清掃にも対応して承ります。</p>
+        <ul class="mt-5 border-t border-border divide-y divide-border">
+          <li><a href="business-cleaning.html" class="flex items-center justify-between gap-3 py-3 text-sm sm:text-base text-text-main hover:text-primary-dark transition-colors">法人向けクリーニング<svg class="w-4 h-4 text-primary flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
+          <li><a href="business-aircon-cleaning.html" class="flex items-center justify-between gap-3 py-3 text-sm sm:text-base text-text-main hover:text-primary-dark transition-colors">業務用エアコンクリーニング<svg class="w-4 h-4 text-primary flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
+          <li><a href="shop-cleaning.html" class="flex items-center justify-between gap-3 py-3 text-sm sm:text-base text-text-main hover:text-primary-dark transition-colors">店舗清掃<svg class="w-4 h-4 text-primary flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
+          <li><a href="vacant-cleaning.html" class="flex items-center justify-between gap-3 py-3 text-sm sm:text-base text-text-main hover:text-primary-dark transition-colors">空室清掃<svg class="w-4 h-4 text-primary flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
+          <li><a href="hotel-cleaning.html" class="flex items-center justify-between gap-3 py-3 text-sm sm:text-base text-text-main hover:text-primary-dark transition-colors">ホテル清掃<svg class="w-4 h-4 text-primary flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
+          <li><a href="care-facility-cleaning.html" class="flex items-center justify-between gap-3 py-3 text-sm sm:text-base text-text-main hover:text-primary-dark transition-colors">介護施設の清掃<svg class="w-4 h-4 text-primary flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
+          <li><a href="building-maintenance.html" class="flex items-center justify-between gap-3 py-3 text-sm sm:text-base text-text-main hover:text-primary-dark transition-colors">ビルメンテナンス<svg class="w-4 h-4 text-primary flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- アクセス -->
+<section class="py-16 sm:py-24 bg-white">
+  <div class="max-w-4xl mx-auto px-6 sm:px-10 lg:px-16">
+    <div class="mb-10 sm:mb-14 text-center">
+      <p class="text-primary text-xs sm:text-sm font-bold tracking-[0.25em] uppercase">Access</p>
+      <h2 class="mt-3 font-mincho font-bold text-2xl sm:text-4xl tracking-wide text-text-main">アクセス</h2>
+      <div class="mt-5 h-px w-12 bg-primary mx-auto"></div>
+    </div>
+    <div class="bg-surface ring-1 ring-border p-6 sm:p-8 text-center">
+      <p class="font-mincho font-bold text-lg text-text-main">株式会社キレイシア</p>
+      <p class="mt-2 text-sm sm:text-base text-text-sub leading-relaxed">〒536-0023<br>大阪府大阪市城東区東中浜七丁目2-21</p>
+      <a href="https://maps.app.goo.gl/xN81typyXSvLdm8i8" target="_blank" rel="noopener" class="mt-5 inline-flex items-center gap-2 bg-white hover:bg-primary-50 text-primary-dark font-bold text-sm px-6 py-3 rounded-full ring-1 ring-primary/30 transition-colors"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>Googleマップで見る</a>
+    </div>
+  </div>
+</section>
+
+<!-- 企業理念ページへの案内 -->
+<section class="py-12 sm:py-16 bg-surface border-t border-border">
+  <div class="max-w-4xl mx-auto px-6 sm:px-10 lg:px-16 text-center">
+    <p class="text-sm sm:text-base text-text-sub mb-5">私たちの想いや行動指針は、企業理念のページをご覧ください。</p>
+    <a href="about.html" class="inline-flex items-center gap-2 bg-primary hover:bg-primary-dark text-white font-bold px-8 py-3 rounded-full text-sm sm:text-base transition">
+      企業理念を見る
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
   </div>
 </section>
 
