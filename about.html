@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Noto+Serif+JP:wght@500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/site.css?v=b1c3b55b03">
+  <link rel="stylesheet" href="css/site.css?v=648638cb89">
   <style>
     /* 明朝体（代表名・企業理念タイトル用） */
     .font-mincho{font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif}
@@ -101,163 +101,115 @@
 
 <main>
 
-<!-- 代表メッセージ（写真＋肩書＋企業理念本文） -->
-<section class="pt-28 sm:pt-32 pb-16 sm:pb-24 bg-white">
-  <div class="max-w-5xl mx-auto px-6 sm:px-10 lg:px-16">
-    <!-- 代表写真と肩書（スマホ・PC共通：左 写真 / 右 名前） -->
-    <div class="flex flex-row items-center justify-center gap-4 sm:gap-10 mb-16 sm:mb-24">
-      <img src="images/about-ceo.jpg" alt="代表取締役 出口 綱基" class="w-32 sm:w-52 h-auto rounded-md shadow-md ring-1 ring-border flex-shrink-0" loading="lazy">
-      <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-8 font-mincho">
-        <span class="font-bold text-xs sm:text-base text-text-main">代表取締役</span>
-        <span class="font-bold text-lg sm:text-3xl tracking-[0.2em] sm:tracking-[0.3em] text-text-main">出口　綱基</span>
+<!-- 企業理念 -->
+<section class="pt-28 sm:pt-36 pb-16 sm:pb-24 bg-white">
+  <div class="max-w-4xl mx-auto px-6 sm:px-10 lg:px-16">
+    <div class="mb-10 sm:mb-14 text-center">
+      <p class="text-primary text-xs sm:text-sm font-bold tracking-[0.25em] uppercase">Company Philosophy</p>
+      <h1 class="mt-3 font-mincho font-bold text-2xl sm:text-4xl tracking-wide text-text-main">企業理念</h1>
+      <div class="mt-5 h-px w-12 bg-primary mx-auto"></div>
+    </div>
+    <p class="font-mincho font-bold text-xl sm:text-3xl leading-relaxed sm:leading-relaxed text-text-main text-center" style="text-wrap:balance">“綺麗”と“幸せ”を原点に、<br>すべての人々と企業に、<br class="sm:hidden">心地よい空間と笑顔をお届けします。</p>
+    <div class="mt-12 sm:mt-16 border-t border-b border-border divide-y divide-border">
+      <div class="grid grid-cols-1 sm:grid-cols-[180px_1fr] gap-2 sm:gap-10 py-7 sm:py-9">
+        <p class="font-mincho font-bold text-lg sm:text-xl text-text-main"><span class="font-display text-primary text-sm tracking-widest mr-3">01</span>お客様へ</p>
+        <p class="text-sm sm:text-base text-text-sub leading-loose">私たちは、空間を清潔で美しく整えることで、お客様に安心と満足を提供し、その先に広がる豊かな生活や快適なビジネス環境を実現します。</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-[180px_1fr] gap-2 sm:gap-10 py-7 sm:py-9">
+        <p class="font-mincho font-bold text-lg sm:text-xl text-text-main"><span class="font-display text-primary text-sm tracking-widest mr-3">02</span>社員へ</p>
+        <p class="text-sm sm:text-base text-text-sub leading-loose">お客様第一の精神を大切にするとともに、私たちの原動力であるスタッフ一人ひとりが成長し、誇りを持って働ける環境を築きます。社員の成長こそが、より高品質で感動を生むサービスの提供につながると信じています。そのため、教育・研修を充実させ、挑戦と自己実現の機会を全社員に提供します。</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-[180px_1fr] gap-2 sm:gap-10 py-7 sm:py-9">
+        <p class="font-mincho font-bold text-lg sm:text-xl text-text-main"><span class="font-display text-primary text-sm tracking-widest mr-3">03</span>社会へ</p>
+        <p class="text-sm sm:text-base text-text-sub leading-loose">地域社会や地球環境との調和を重んじ、誠実で持続可能な企業活動を展開します。お客様、社員、そして社会全体がともに笑顔で過ごせる未来を目指し、キレイシアは日々進化を続けます。</p>
       </div>
     </div>
-
-    <!-- 企業理念タイトル -->
-    <div class="text-center mb-10">
-      <span class="inline-block text-primary text-sm font-bold tracking-widest uppercase mb-3">COMPANY PHILOSOPHY</span>
-      <h1 class="font-mincho font-bold text-3xl sm:text-4xl lg:text-5xl tracking-tight text-text-main">企業理念</h1>
-    </div>
-
-    <!-- 企業理念本文（中央寄せ：短い行は中央、長い行は両端まで自然に揃う） -->
-    <div class="max-w-2xl mx-auto px-6 sm:px-0 space-y-6 text-base sm:text-lg leading-loose text-text-main text-center">
-      <p>
-        私たち株式会社キレイシアは、<br>
-        <span class="text-primary font-bold">"綺麗"</span>と<span class="text-primary font-bold">"幸せ"</span>を原点に、すべての人々と企業に<br class="sm:hidden">心地よい空間と笑顔をお届けします。<br>
-        私たちは、空間を清潔で美しく整えることで、<br class="sm:hidden">お客様に安心と満足を提供し、その先に広がる豊かな生活や快適なビジネス環境を実現します。
-      </p>
-      <p>
-        お客様第一の精神を大切にするとともに、<br class="sm:hidden">私たちの原動力であるスタッフ一人ひとりが成長し、誇りを持って働ける環境を築きます。<br class="sm:hidden">社員の成長こそが、より高品質で感動を生むサービスの提供につながると信じています。<br class="sm:hidden">そのため、教育・研修を充実させ、挑戦と自己実現の機会を全社員に提供します。
-      </p>
-      <p>
-        さらに、地域社会や地球環境との調和を重んじ、<br class="sm:hidden">誠実で持続可能な企業活動を展開します。<br class="sm:hidden">お客様、社員、そして社会全体がともに笑顔で過ごせる未来を目指し、<br>
-        キレイシアは日々進化を続けます。
-      </p>
+    <div class="mt-12 sm:mt-16 flex items-center justify-end gap-5 sm:gap-7">
+      <div class="text-right font-mincho">
+        <p class="text-xs sm:text-sm text-text-sub">株式会社キレイシア　代表取締役</p>
+        <p class="mt-1 font-bold text-xl sm:text-2xl tracking-[0.3em] text-text-main">出口 綱基</p>
+      </div>
+      <img src="images/about-ceo.jpg" alt="代表取締役 出口 綱基" width="334" height="342" class="w-20 h-20 sm:w-28 sm:h-28 rounded-full object-cover ring-1 ring-border flex-shrink-0" loading="lazy" decoding="async">
     </div>
   </div>
 </section>
 
-<!-- 4つの行動指針 -->
+<!-- 行動指針 -->
 <section class="py-16 sm:py-24 bg-surface">
   <div class="max-w-6xl mx-auto px-6 sm:px-10 lg:px-16">
-    <div class="text-center mb-12">
-      <span class="inline-block text-primary text-sm font-bold tracking-widest uppercase mb-3">OUR VALUES</span>
-      <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight text-text-main mb-4">私たちの行動指針</h2>
+    <div class="mb-10 sm:mb-14 text-center">
+      <p class="text-primary text-xs sm:text-sm font-bold tracking-[0.25em] uppercase">Our Values</p>
+      <h2 class="mt-3 font-mincho font-bold text-2xl sm:text-4xl tracking-wide text-text-main">行動指針</h2>
+      <div class="mt-5 h-px w-12 bg-primary mx-auto"></div>
     </div>
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-3 lg:gap-4">
-      <!-- プロとしてのプライド（水色） -->
-      <div class="value-card overflow-hidden shadow-sm bg-white flex flex-col">
-        <div class="aspect-square overflow-hidden flex-shrink-0">
-          <img src="images/home-team.jpg?v=3" alt="プロとしてのプライド：キレイシアスタッフ集合写真" class="w-full h-full object-cover" loading="lazy">
-        </div>
-        <div class="bg-primary text-white p-4 sm:p-5 lg:p-6 text-center flex-grow">
-          <h3 class="font-display font-bold text-base sm:text-base lg:text-lg tracking-tight mb-3 leading-tight">プロとしてのプライド</h3>
-          <div class="border-t border-dashed border-white/60 mb-1.5 sm:mb-3"></div>
-          <p class="text-xs sm:text-xs lg:text-sm leading-relaxed">清掃業者のプロとしてのプライドを持ち、お客様の笑顔で「よかった」と言っていただけるように日々業務に取り組んでおります。</p>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+      <div class="bg-white ring-1 ring-border flex flex-col">
+        <div class="aspect-[4/3] overflow-hidden bg-surface"><img src="images/home-team.jpg?v=3" alt="キレイシアのスタッフ" class="w-full h-full object-cover" loading="lazy" decoding="async"></div>
+        <div class="p-5 sm:p-6 flex-grow">
+          <p class="font-display font-bold text-primary text-sm tracking-widest">01</p>
+          <h3 class="mt-1 font-mincho font-bold text-lg text-text-main">プロとしてのプライド</h3>
+          <p class="mt-3 text-sm text-text-sub leading-relaxed">清掃のプロとしての誇りを持ち、お客様に「頼んでよかった」と言っていただけるよう、日々の業務に取り組んでいます。</p>
         </div>
       </div>
-      <!-- 真心込めて（黄緑） -->
-      <div class="value-card overflow-hidden shadow-sm bg-white flex flex-col">
-        <div class="aspect-square overflow-hidden flex-shrink-0">
-          <img src="images/about-value-heart-new.jpg" alt="真心込めて" class="w-full h-full object-cover" loading="lazy">
-        </div>
-        <div class="bg-fresh text-white p-4 sm:p-5 lg:p-6 text-center flex-grow">
-          <h3 class="font-display font-bold text-base sm:text-base lg:text-lg tracking-tight mb-3 leading-tight">真心込めて</h3>
-          <div class="border-t border-dashed border-white/60 mb-1.5 sm:mb-3"></div>
-          <p class="text-xs sm:text-xs lg:text-sm leading-relaxed">一つ一つの作業を丁寧に、日々使われるお客様になったつもりで、真心込めて作業いたします。</p>
+      <div class="bg-white ring-1 ring-border flex flex-col">
+        <div class="aspect-[4/3] overflow-hidden bg-surface"><img src="images/about-value-heart-new.jpg" alt="エアコンを丁寧に作業するスタッフ" class="w-full h-full object-cover" loading="lazy" decoding="async"></div>
+        <div class="p-5 sm:p-6 flex-grow">
+          <p class="font-display font-bold text-primary text-sm tracking-widest">02</p>
+          <h3 class="mt-1 font-mincho font-bold text-lg text-text-main">真心を込めて</h3>
+          <p class="mt-3 text-sm text-text-sub leading-relaxed">一つひとつの作業を丁寧に。毎日その場所を使うお客様の立場になって、真心を込めて作業します。</p>
         </div>
       </div>
-      <!-- 細部までこだわる（水色） -->
-      <div class="value-card overflow-hidden shadow-sm bg-white flex flex-col">
-        <div class="aspect-square overflow-hidden flex-shrink-0">
-          <img src="images/about-value-heart.jpg" alt="細部までこだわる" class="w-full h-full object-cover" loading="lazy">
-        </div>
-        <div class="bg-primary text-white p-4 sm:p-5 lg:p-6 text-center flex-grow">
-          <h3 class="font-display font-bold text-base sm:text-base lg:text-lg tracking-tight mb-3 leading-tight">細部までこだわる</h3>
-          <div class="border-t border-dashed border-white/60 mb-1.5 sm:mb-3"></div>
-          <p class="text-xs sm:text-xs lg:text-sm leading-relaxed">「チリも積もれば山となる」細部まで目を行き届かせ、快適空間をより長く維持できるようにいたします。</p>
+      <div class="bg-white ring-1 ring-border flex flex-col">
+        <div class="aspect-[4/3] overflow-hidden bg-surface"><img src="images/about-value-heart.jpg" alt="細部までこだわる" class="w-full h-full object-cover" loading="lazy" decoding="async"></div>
+        <div class="p-5 sm:p-6 flex-grow">
+          <p class="font-display font-bold text-primary text-sm tracking-widest">03</p>
+          <h3 class="mt-1 font-mincho font-bold text-lg text-text-main">細部までこだわる</h3>
+          <p class="mt-3 text-sm text-text-sub leading-relaxed">「塵も積もれば山となる」。細かな所まで目を行き届かせ、きれいで快適な状態をより長く保てるように仕上げます。</p>
         </div>
       </div>
-      <!-- 丁寧に迅速に（黄緑） -->
-      <div class="value-card overflow-hidden shadow-sm bg-white flex flex-col">
-        <div class="aspect-square overflow-hidden flex-shrink-0">
-          <img src="images/about-value-detail.jpg" alt="丁寧に迅速に" class="w-full h-full object-cover" loading="lazy">
-        </div>
-        <div class="bg-fresh text-white p-4 sm:p-5 lg:p-6 text-center flex-grow">
-          <h3 class="font-display font-bold text-base sm:text-base lg:text-lg tracking-tight mb-3 leading-tight">丁寧に迅速に</h3>
-          <div class="border-t border-dashed border-white/60 mb-1.5 sm:mb-3"></div>
-          <p class="text-xs sm:text-xs lg:text-sm leading-relaxed">お客様のプライベート空間にお邪魔しての作業となります。ご迷惑をおかけしないように、迅速に且つ丁寧な作業を心がけております。</p>
+      <div class="bg-white ring-1 ring-border flex flex-col">
+        <div class="aspect-[4/3] overflow-hidden bg-surface"><img src="images/about-value-detail.jpg" alt="丁寧に迅速に" class="w-full h-full object-cover" loading="lazy" decoding="async"></div>
+        <div class="p-5 sm:p-6 flex-grow">
+          <p class="font-display font-bold text-primary text-sm tracking-widest">04</p>
+          <h3 class="mt-1 font-mincho font-bold text-lg text-text-main">丁寧に、迅速に</h3>
+          <p class="mt-3 text-sm text-text-sub leading-relaxed">お客様の大切な空間にお邪魔しての作業です。ご負担をおかけしないよう、丁寧さと手際のよさを両立します。</p>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ハウスクリーニングについて -->
+<!-- 仕事への姿勢 -->
 <section class="py-16 sm:py-24 bg-white">
   <div class="max-w-5xl mx-auto px-6 sm:px-10 lg:px-16">
-    <div class="bg-gradient-to-br from-primary-50 to-white rounded-3xl p-4 sm:p-10 ring-1 ring-primary/10">
-      <div class="grid grid-cols-[88px_1fr] sm:grid-cols-[200px_1fr] gap-3 sm:gap-8 items-start">
-        <div class="flex justify-center md:justify-start">
-          <img src="images/about-housecleaning.png" alt="ハウスクリーニングについて" class="w-20 sm:w-48 h-20 sm:h-48 rounded-full object-cover ring-4 ring-white shadow-md" loading="lazy">
-        </div>
-        <div>
-          <h2 class="font-display font-bold text-base sm:text-2xl text-primary mb-3 sm:mb-4">ハウスクリーニングについて</h2>
-          <p class="text-sm sm:text-base text-text-main leading-relaxed" style="text-wrap:pretty">
-            ハウスクリーニングとは、汚れをキレイに落とし、徹底的にきれいに仕上げる専門サービス。
-            パーフェクトな美しさをご提供することこそが最も重要なのは言うまでもありません。
-            初めてのお客さまにもご安心いただくために、笑顔、分かりやすく頼もしい説明、思いやり・配慮ある行動を意識し、その上で、プロらしい効率的でスピーディーな作業、礼儀正しい行動に努めております。
-          </p>
-        </div>
-      </div>
+    <div class="mb-10 sm:mb-14 text-center">
+      <p class="text-primary text-xs sm:text-sm font-bold tracking-[0.25em] uppercase">Our Stance</p>
+      <h2 class="mt-3 font-mincho font-bold text-2xl sm:text-4xl tracking-wide text-text-main">仕事への姿勢</h2>
+      <div class="mt-5 h-px w-12 bg-primary mx-auto"></div>
     </div>
-  </div>
-</section>
-
-<!-- キレイシアのこだわり -->
-<section class="py-16 sm:py-24 bg-primary-50">
-  <div class="max-w-6xl mx-auto px-6 sm:px-10 lg:px-16">
-    <div class="text-center mb-12">
-      <span class="inline-block text-primary text-sm font-bold tracking-widest uppercase mb-3">OUR CARE</span>
-      <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight text-primary mb-4">キレイシアのこだわり</h2>
-    </div>
-    <div class="grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-8 lg:gap-10">
-      <!-- 笑顔でサービス -->
-      <div class="care-card text-center">
-        <div class="w-32 h-32 sm:w-40 sm:h-40 lg:w-56 lg:h-56 mx-auto mb-4 sm:mb-6 rounded-full overflow-hidden ring-4 ring-primary bg-white">
-          <img src="images/about-smile.png" alt="笑顔でサービス" class="w-full h-full object-cover" loading="lazy">
-        </div>
-        <h3 class="font-display font-bold text-base sm:text-lg lg:text-xl tracking-tight text-text-main mb-3 sm:mb-4 leading-tight">笑顔でサービス</h3>
-        <p class="text-sm sm:text-sm lg:text-base text-text-sub leading-relaxed max-w-md mx-auto" style="text-wrap:balance">
-          笑顔を忘れずに、<br class="sm:hidden">自分自身がお客様の立場になった気持ちで、<br class="sm:hidden">丁寧なサービスをご提供いたします。
-        </p>
-      </div>
-      <!-- コロナ対策万全 -->
-      <div class="care-card text-center">
-        <div class="w-32 h-32 sm:w-40 sm:h-40 lg:w-56 lg:h-56 mx-auto mb-4 sm:mb-6 rounded-full overflow-hidden ring-4 ring-primary bg-white">
-          <img src="images/about-corona.png" alt="コロナ対策万全" class="w-full h-full object-cover" loading="lazy">
-        </div>
-        <h3 class="font-display font-bold text-base sm:text-lg lg:text-xl tracking-tight text-text-main mb-3 sm:mb-4 leading-tight">コロナ対策万全</h3>
-        <p class="text-sm sm:text-sm lg:text-base text-text-sub leading-relaxed max-w-md mx-auto" style="text-wrap:balance">
-          新型コロナウイルス感染症対策を徹底しております。<br class="sm:hidden">出勤前・ご自宅へ伺う直前に必ず体温を測り、<br class="sm:hidden">手指消毒は作業開始・終了前に行なっております。
-        </p>
-      </div>
-      <!-- 高いホスピタリティ -->
-      <div class="care-card text-center">
-        <div class="w-32 h-32 sm:w-40 sm:h-40 lg:w-56 lg:h-56 mx-auto mb-4 sm:mb-6 rounded-full overflow-hidden ring-4 ring-primary bg-white">
-          <img src="images/about-hospitality.png" alt="高いホスピタリティ" class="w-full h-full object-cover" loading="lazy">
-        </div>
-        <h3 class="font-display font-bold text-base sm:text-lg lg:text-xl tracking-tight text-text-main mb-3 sm:mb-4 leading-tight">高いホスピタリティ</h3>
-        <p class="text-sm sm:text-sm lg:text-base text-text-sub leading-relaxed max-w-md mx-auto" style="text-wrap:balance">
-          ハウスクリーニングはお客様のプライベート空間にお邪魔しての作業となります。<br class="sm:hidden">どのお客さまにもご満足いただけるよう、<br class="sm:hidden">スタッフ全員が向上心とプロとしての意識を持ち、誠実に丁寧に作業させて頂きます。
-        </p>
-      </div>
-    </div>
+    <p class="max-w-3xl mx-auto text-sm sm:text-base text-text-sub leading-loose">ハウスクリーニングは、汚れを落とし、すみずみまできれいに仕上げる専門のサービスです。仕上がりの美しさはもちろん、お客様に安心してお任せいただけることを大切にしています。プロとして効率よく、手際のよい作業を行うとともに、思いやりと配慮のある行動に努めています。</p>
+    <ul class="mt-10 sm:mt-12 grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+      <li class="bg-white ring-1 ring-border p-6 sm:p-7">
+        <p class="font-display font-bold text-primary text-sm tracking-widest">01</p>
+        <h3 class="mt-1 font-mincho font-bold text-lg text-text-main">笑顔と、わかりやすい説明</h3>
+        <p class="mt-3 text-sm sm:text-base text-text-sub leading-relaxed">笑顔を忘れず、お客様の立場に立って作業の内容をわかりやすくご説明します。初めてのお客様にも安心してお任せいただけるよう心がけています。</p>
+      </li>
+      <li class="bg-white ring-1 ring-border p-6 sm:p-7">
+        <p class="font-display font-bold text-primary text-sm tracking-widest">02</p>
+        <h3 class="mt-1 font-mincho font-bold text-lg text-text-main">衛生への配慮</h3>
+        <p class="mt-3 text-sm sm:text-base text-text-sub leading-relaxed">感染症対策として、出勤前とご自宅へ伺う直前に体温を測り、作業の開始時と終了時に手指を消毒しています。</p>
+      </li>
+      <li class="bg-white ring-1 ring-border p-6 sm:p-7">
+        <p class="font-display font-bold text-primary text-sm tracking-widest">03</p>
+        <h3 class="mt-1 font-mincho font-bold text-lg text-text-main">誠実なおもてなし</h3>
+        <p class="mt-3 text-sm sm:text-base text-text-sub leading-relaxed">どのお客様にもご満足いただけるよう、スタッフ全員が向上心とプロとしての意識を持ち、礼儀正しく、誠実に作業します。</p>
+      </li>
+    </ul>
   </div>
 </section>
 
 <!-- 会社概要への誘導 -->
-<section class="py-12 sm:py-16 bg-white">
+<section class="py-12 sm:py-16 bg-surface border-t border-border">
   <div class="max-w-4xl mx-auto px-6 sm:px-10 lg:px-16 text-center">
     <p class="text-sm sm:text-base text-text-sub mb-5">会社の所在地・電話番号・事業内容など、基本情報は会社概要ページをご覧ください。</p>
     <a href="company.html" class="inline-flex items-center gap-2 bg-primary hover:bg-primary-dark text-white font-bold px-8 py-3 rounded-full text-sm sm:text-base transition">
