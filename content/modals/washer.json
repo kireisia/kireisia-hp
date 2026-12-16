@@ -3,7 +3,7 @@
     "image": "images/washer-top.jpg",
     "title": "洗濯機クリーニング",
     "description": "分解洗浄で洗濯槽の裏側まで徹底洗浄。頑固なカビもスッキリ除去。",
-    "price": "¥15,000〜（税込）",
+    "price": "¥16,000〜（税込）",
     "order": 2
   },
   "title": "洗濯機クリーニング",
@@ -47,7 +47,7 @@
   "price_subgroup_2b_items": [
     {
       "name": "乾燥機能なし",
-      "price": "¥15,000"
+      "price": "¥16,000"
     },
     {
       "name": "乾燥機能付き",
