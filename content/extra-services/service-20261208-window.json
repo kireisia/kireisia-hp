@@ -4,7 +4,7 @@
     "image": "images/service-window.jpg?v=2",
     "title": "窓・サッシ清掃",
     "description": "窓ガラスの水アカやくもり、サッシのレールにたまった砂ぼこりやカビを落とします。",
-    "price": "¥3,300〜（税込）",
+    "price": "¥3,500〜（税込）",
     "order": 16
   },
   "detail": {
@@ -23,11 +23,11 @@
     "detail_price_list": [
       {
         "name": "小窓",
-        "price": "¥3,300"
+        "price": "¥3,500"
       },
       {
         "name": "腰高窓",
-        "price": "¥4,400"
+        "price": "¥4,500"
       },
       {
         "name": "掃き出し窓",
