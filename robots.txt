@@ -30,14 +30,15 @@ Allow: /
 User-agent: Google-Agent
 Allow: /
 
+# Gemini（Geminiアプリでの紹介に必要。学習と紹介を分けられない仕組みのため許可）
+User-agent: Google-Extended
+Allow: /
+
 # ---- AI学習bot: ブロック（無断学習拒否） ----
 User-agent: GPTBot
 Disallow: /
 
 User-agent: ClaudeBot
-Disallow: /
-
-User-agent: Google-Extended
 Disallow: /
 
 User-agent: Meta-ExternalAgent
