@@ -53,6 +53,7 @@ URL: https://www.kireisia.co.jp/
 利用方針: 検索結果での引用・表示OK / 訓練データとしての利用はNG
 
 # ブログ記事一覧（自動更新）
+- マットレスのカビの原因と対策は？冬に増える理由と予防のコツ: https://www.kireisia.co.jp/blog/mattress-mold-prevention-winter.html
 - 窓の結露でサッシにカビ？掃除の方法と冬にできる予防のコツ: https://www.kireisia.co.jp/blog/window-condensation-sash-mold-cleaning.html
 - エアコンの暖房が効かない原因は？自分でできる対処法と掃除のコツ: https://www.kireisia.co.jp/blog/aircon-heating-not-working.html
 - 換気扇（レンジフード）掃除の方法は？油汚れを落とす手順とコツ: https://www.kireisia.co.jp/blog/rangehood-fan-cleaning-guide.html
