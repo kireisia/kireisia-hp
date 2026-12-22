@@ -7,8 +7,8 @@
     "order": 2
   },
   "title": "洗濯機クリーニング",
-  "badge_1": "出張費（一部エリア除く）・追加料金",
-  "badge_1_strong": "0円",
+  "badge_1": "出張費0円",
+  "badge_1_strong": "追加料金なし",
   "badge_2": "保険加入済み",
   "badge_3": "作業外注",
   "badge_3_strong": "一切なし",
@@ -22,7 +22,7 @@
   ],
   "concerns_outro": "プロの洗濯機分解洗浄でお悩み解決いたします",
   "price_section_title": "価格表",
-  "price_section_note": "※すべて税込価格です　※時期によって金額が変動いたします",
+  "price_section_note": "※すべて税込価格です　※時期によって金額が変動いたします　※出張費0円は一部エリアを除きます",
   "price_group_1_name": "ドラム式洗濯機",
   "price_group_1_items": [
     {
