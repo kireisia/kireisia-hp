@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Noto+Serif+JP:wght@500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/site.css?v=ab1b3b1de1">
+  <link rel="stylesheet" href="css/site.css?v=284aa3c1a5">
   <style>
     /* 明朝体（営業情報用：可愛さを抑えた落ち着いた印象に） */
     .font-mincho{font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif}
@@ -122,6 +122,41 @@
       <p class="text-text-sub" data-cms-field="contact.page_subtitle">お見積り・ご相談はお気軽にどうぞ。</p>
     </div>
 
+    <!-- LINEで送ってほしい内容 -->
+    <div class="max-w-3xl mx-auto rounded-3xl bg-surface ring-1 ring-border p-6 sm:p-8">
+      <p class="font-display font-bold text-lg text-text-main">LINEなら、写真を送ってそのまま相談できます</p>
+      <p class="mt-2 text-sm text-text-sub leading-relaxed">LINEは24時間受け付けています。次の内容を送っていただくと、お見積りがスムーズです（分かる所だけで大丈夫です）。</p>
+      <ul class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1 text-sm text-text-main list-disc pl-5">
+        <li>お住まいの市区町村</li>
+        <li>ご希望のクリーニング</li>
+        <li>エアコンの台数</li>
+        <li>メーカー・型番（本体のシール）</li>
+        <li>エアコン全体と周りの写真</li>
+        <li>ご希望の日時</li>
+      </ul>
+      <div class="mt-5 flex flex-col sm:flex-row gap-3">
+        <button type="button" id="line-template-copy" class="inline-flex items-center justify-center gap-2 bg-white ring-1 ring-border hover:ring-primary text-text-main text-sm font-bold px-5 py-3 rounded-full transition-colors">送る内容のひな形をコピー</button>
+        <a href="https://page.line.me/?accountId=235yilws" class="line-btn inline-flex items-center justify-center gap-2 bg-accent hover:bg-accent-dark text-white text-sm font-bold px-5 py-3 rounded-full"><img src="images/line-brand-icon.png" alt="LINE" class="w-6 h-6 rounded">LINEを開く</a>
+      </div>
+      <p id="line-template-status" class="mt-2 text-xs text-text-sub" aria-live="polite"></p>
+    </div>
+    <script>
+    (function () {
+      var btn = document.getElementById('line-template-copy');
+      var status = document.getElementById('line-template-status');
+      if (!btn) return;
+      var text = '【お見積りの相談】\nお住まいの市区町村：\nご希望のクリーニング：\nエアコンの台数：\nメーカー・型番：\nご希望の日時：\n（エアコンの写真もあわせて送ります）';
+      btn.addEventListener('click', function () {
+        if (!navigator.clipboard) { status.textContent = 'この端末ではコピーできませんでした。上の内容をLINEでお送りください。'; return; }
+        navigator.clipboard.writeText(text).then(function () {
+          status.textContent = 'コピーしました。LINEを開いて、メッセージ欄に貼り付けてください。';
+        }, function () {
+          status.textContent = 'コピーできませんでした。上の内容をLINEでお送りください。';
+        });
+      });
+    })();
+    </script>
+
   </div>
 </section>
 
@@ -157,6 +192,8 @@
           <label class="cf-label">お問い合わせの種類</label>
           <label class="cf-choice"><input type="checkbox" name="お問い合わせの種類" value="通常エアコン">通常エアコン</label>
           <label class="cf-choice"><input type="checkbox" name="お問い合わせの種類" value="お掃除機能付きエアコン">お掃除機能付きエアコン</label>
+          <label class="cf-choice"><input type="checkbox" name="お問い合わせの種類" value="窓用エアコン">窓用エアコン</label>
+          <label class="cf-choice"><input type="checkbox" name="お問い合わせの種類" value="エアコンの種類が分からない">エアコンの種類が分からない</label>
           <label class="cf-choice"><input type="checkbox" name="お問い合わせの種類" value="業務用エアコン">業務用エアコン</label>
           <label class="cf-choice"><input type="checkbox" name="お問い合わせの種類" value="縦型洗濯機">縦型洗濯機</label>
           <label class="cf-choice"><input type="checkbox" name="お問い合わせの種類" value="ドラム式洗濯機">ドラム式洗濯機</label>
@@ -169,7 +206,7 @@
           <label class="cf-choice"><input type="checkbox" name="お問い合わせの種類" value="空室清掃">空室清掃</label>
           <label class="cf-choice"><input type="checkbox" name="お問い合わせの種類" value="店舗清掃（厨房・換気扇・グリストラップなど）">店舗清掃（厨房・換気扇・グリストラップなど）</label>
           <label class="cf-choice"><input type="checkbox" name="お問い合わせの種類" value="その他">その他</label>
-          <p class="cf-help">あてはまるものを選んでください（いくつでも）。</p>
+          <p class="cf-help">あてはまるものを選んでください（いくつでも）。エアコンの種類が分からなくても大丈夫です。メーカー名や型番から当社で確認いたします。</p>
         </div>
 
         <div class="cf-field">
@@ -179,38 +216,63 @@
         </div>
 
         <div class="cf-field">
-          <label class="cf-label" for="cf-field-3">お名前<span class="cf-required">必須</span></label>
-          <input id="cf-field-3" type="text" name="お名前" class="cf-input" placeholder="例）お掃除 太郎" required>
+          <label class="cf-label">ご相談の内容</label>
+          <label class="cf-choice"><input type="checkbox" name="ご相談の内容" value="予約したい">予約したい</label>
+          <label class="cf-choice"><input type="checkbox" name="ご相談の内容" value="見積もりだけ知りたい">見積もりだけ知りたい</label>
+          <label class="cf-choice"><input type="checkbox" name="ご相談の内容" value="完全分解洗浄を希望">完全分解洗浄を希望</label>
+          <label class="cf-choice"><input type="checkbox" name="ご相談の内容" value="完全分解が必要か相談したい">完全分解が必要か相談したい</label>
+          <label class="cf-choice"><input type="checkbox" name="ご相談の内容" value="複数台の見積もりを希望">複数台の見積もりを希望</label>
+          <label class="cf-choice"><input type="checkbox" name="ご相談の内容" value="クリーニングと修理のどちらが必要か相談したい">クリーニングと修理のどちらが必要か相談したい</label>
+          <p class="cf-help">あてはまるものがあれば選んでください（いくつでも）。</p>
         </div>
 
         <div class="cf-field">
-          <label class="cf-label" for="cf-field-4">会社名・店舗名</label>
-          <input id="cf-field-4" type="text" name="会社名・店舗名" class="cf-input" placeholder="例）株式会社〇〇　〇〇ホテル">
+          <label class="cf-label" for="cf-field-4">エアコンのメーカー・型番</label>
+          <input id="cf-field-4" type="text" name="エアコンのメーカー・型番" class="cf-input" placeholder="例）ダイキン">
+          <p class="cf-help">分かる範囲で大丈夫です。型番は本体の横や下のシールに書いてあります。</p>
+        </div>
+
+        <div class="cf-field">
+          <label class="cf-label" for="cf-field-5">お名前<span class="cf-required">必須</span></label>
+          <input id="cf-field-5" type="text" name="お名前" class="cf-input" placeholder="例）お掃除 太郎" required>
+        </div>
+
+        <div class="cf-field">
+          <label class="cf-label" for="cf-field-6">会社名・店舗名</label>
+          <input id="cf-field-6" type="text" name="会社名・店舗名" class="cf-input" placeholder="例）株式会社〇〇　〇〇ホテル">
           <p class="cf-help">法人・店舗のお客様はご記入ください。</p>
         </div>
 
         <div class="cf-field">
-          <label class="cf-label" for="cf-field-5">メールアドレス<span class="cf-required">必須</span></label>
-          <input id="cf-field-5" type="email" name="メールアドレス" class="cf-input" placeholder="例）yamada@example.com" required>
+          <label class="cf-label" for="cf-field-7">メールアドレス<span class="cf-required">必須</span></label>
+          <input id="cf-field-7" type="email" name="メールアドレス" class="cf-input" placeholder="例）yamada@example.com" required>
           <p class="cf-help">お見積りのご返信をお送りします。</p>
         </div>
 
         <div class="cf-field">
-          <label class="cf-label" for="cf-field-6">電話番号</label>
-          <input id="cf-field-6" type="tel" name="電話番号" class="cf-input" placeholder="例）09012345678">
+          <label class="cf-label" for="cf-field-8">電話番号</label>
+          <input id="cf-field-8" type="tel" name="電話番号" class="cf-input" placeholder="例）09012345678">
           <p class="cf-help">お電話でのご連絡をご希望の方はご記入ください。</p>
         </div>
 
         <div class="cf-field">
-          <label class="cf-label" for="cf-field-7">ご住所<span class="cf-required">必須</span></label>
-          <input id="cf-field-7" type="text" name="ご住所" class="cf-input" placeholder="例）大阪市城東区" required>
+          <label class="cf-label">ご希望の連絡方法</label>
+          <label class="cf-choice"><input type="radio" name="ご希望の連絡方法" value="メール">メール</label>
+          <label class="cf-choice"><input type="radio" name="ご希望の連絡方法" value="電話">電話</label>
+          <label class="cf-choice"><input type="radio" name="ご希望の連絡方法" value="どちらでもよい">どちらでもよい</label>
+          <p class="cf-help">お電話の場合、つながりやすい時間帯があれば「ご質問・ご要望」にお書きください。</p>
+        </div>
+
+        <div class="cf-field">
+          <label class="cf-label" for="cf-field-10">ご住所<span class="cf-required">必須</span></label>
+          <input id="cf-field-10" type="text" name="ご住所" class="cf-input" placeholder="例）大阪市城東区" required>
           <p class="cf-help">市区町村まででも大丈夫です。伺えるエリアかの確認に使います。</p>
         </div>
 
         <div class="cf-field">
-          <label class="cf-label" for="cf-field-8">ご希望の日時</label>
-          <input id="cf-field-8" type="text" name="ご希望の日時" class="cf-input" placeholder="例）12月20日以降の平日の午前">
-          <p class="cf-help">決まっていなければ空いたままで大丈夫です。</p>
+          <label class="cf-label" for="cf-field-11">ご希望の日時</label>
+          <input id="cf-field-11" type="text" name="ご希望の日時" class="cf-input" placeholder="例）第1希望 1月10日の午前／第2希望 1月12日の午後">
+          <p class="cf-help">第3希望まであると日程を合わせやすくなります。決まっていなければ空いたままで大丈夫です。</p>
         </div>
 
         <div class="cf-field">
@@ -222,13 +284,25 @@
         </div>
 
         <div class="cf-field">
-          <label class="cf-label" for="cf-field-10">ご質問・ご要望</label>
-          <textarea id="cf-field-10" name="ご質問・ご要望" class="cf-textarea" placeholder="例）エアコンからカビのようなニオイがします。完全分解の料金も知りたいです。"></textarea>
+          <label class="cf-label" for="cf-field-13">ご質問・ご要望</label>
+          <textarea id="cf-field-13" name="ご質問・ご要望" class="cf-textarea" placeholder="例）エアコンからカビのようなニオイがします。完全分解の料金も知りたいです。"></textarea>
           <p class="cf-help">型番や汚れの写真がある方は、LINEで送っていただくとお見積りがスムーズです。</p>
         </div>
 
         </div>
         <!-- ▲ 入力項目ここまで -->
+
+        <!-- 送信のあとの流れ（予約確定のタイミング） -->
+        <div class="mb-6 rounded-2xl bg-primary-50 ring-1 ring-border p-5 text-sm text-text-sub leading-relaxed">
+          <p class="font-bold text-text-main">送信しても、まだ予約は確定しません</p>
+          <p class="mt-1">作業内容・料金・訪問日時をご確認いただき、ご承諾いただいた後に予約確定となります。お見積りだけのご相談も大丈夫です。</p>
+          <ol class="mt-3 space-y-1 list-decimal pl-5">
+            <li>内容を確認して、メールかお電話でご返信します（通常2営業日以内）</li>
+            <li>作業内容・料金・訪問日時をご案内します</li>
+            <li>ご承諾いただいたら、予約確定です</li>
+          </ol>
+          <p class="mt-3 text-xs">返信が届かない時は、迷惑メールのフォルダもご確認ください。それでも見当たらない時は、お電話（<a href="tel:06-7493-0993" class="underline">06-7493-0993</a>）かLINEでお知らせください。</p>
+        </div>
 
         <!-- 送信ボタン -->
         <button type="submit" class="cf-submit mt-2">
@@ -527,20 +601,24 @@
   <a href="https://page.line.me/?accountId=235yilws" class="flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-accent shadow-lg shadow-accent/30 hover:scale-110 transition-transform focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/40" aria-label="LINEで予約"><img src="images/line-brand-icon.png" alt="LINE" class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl"></a>
 </div>
 
-<!-- スマホ専用 下部固定CTAバー（お問い合わせ + LINE見積もり） -->
+<!-- スマホ専用 下部固定CTAバー（電話 + 見積もり + LINE） -->
 <div class="md:hidden h-20" aria-hidden="true"></div>
 <div class="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-border shadow-[0_-4px_16px_rgba(0,0,0,0.10)]" style="padding-bottom:env(safe-area-inset-bottom)">
-  <div class="grid grid-cols-2">
+  <div class="grid grid-cols-3">
+    <a href="tel:06-7493-0993" class="flex flex-col items-center justify-center gap-1 py-3 bg-white text-primary-dark font-bold text-xs border-r border-border">
+      <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.94.39 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.31 1.87.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      <span>電話する</span>
+    </a>
     <a href="contact.html" class="flex flex-col items-center justify-center gap-1 py-3 bg-primary hover:bg-primary-dark text-white font-bold text-xs transition-colors">
       <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
         <polyline points="22,6 12,13 2,6"/>
       </svg>
-      <span>お問い合わせ</span>
+      <span>無料見積もり</span>
     </a>
     <a href="https://page.line.me/?accountId=235yilws" class="flex flex-col items-center justify-center gap-1 py-3 bg-accent hover:bg-accent-dark text-white font-bold text-xs transition-colors">
       <img src="images/line-brand-icon.png" alt="LINE" class="w-6 h-6 rounded" loading="lazy">
-      <span>LINEで見積もり</span>
+      <span>LINEで相談</span>
     </a>
   </div>
 </div>

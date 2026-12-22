@@ -17,11 +17,13 @@
       "input_type": "checkbox",
       "is_required": false,
       "placeholder": "",
-      "help": "あてはまるものを選んでください（いくつでも）。",
+      "help": "あてはまるものを選んでください（いくつでも）。エアコンの種類が分からなくても大丈夫です。メーカー名や型番から当社で確認いたします。",
       "half": false,
       "choices": [
         "通常エアコン",
         "お掃除機能付きエアコン",
+        "窓用エアコン",
+        "エアコンの種類が分からない",
         "業務用エアコン",
         "縦型洗濯機",
         "ドラム式洗濯機",
@@ -42,6 +44,31 @@
       "is_required": false,
       "placeholder": "例）エアコン2台／2LDK",
       "help": "わかる範囲でご記入ください。",
+      "half": false,
+      "choices": []
+    },
+    {
+      "item_label": "ご相談の内容",
+      "input_type": "checkbox",
+      "is_required": false,
+      "placeholder": "",
+      "help": "あてはまるものがあれば選んでください（いくつでも）。",
+      "half": false,
+      "choices": [
+        "予約したい",
+        "見積もりだけ知りたい",
+        "完全分解洗浄を希望",
+        "完全分解が必要か相談したい",
+        "複数台の見積もりを希望",
+        "クリーニングと修理のどちらが必要か相談したい"
+      ]
+    },
+    {
+      "item_label": "エアコンのメーカー・型番",
+      "input_type": "text",
+      "is_required": false,
+      "placeholder": "例）ダイキン",
+      "help": "分かる範囲で大丈夫です。型番は本体の横や下のシールに書いてあります。",
       "half": false,
       "choices": []
     },
@@ -82,6 +109,19 @@
       "choices": []
     },
     {
+      "item_label": "ご希望の連絡方法",
+      "input_type": "radio",
+      "is_required": false,
+      "placeholder": "",
+      "help": "お電話の場合、つながりやすい時間帯があれば「ご質問・ご要望」にお書きください。",
+      "half": false,
+      "choices": [
+        "メール",
+        "電話",
+        "どちらでもよい"
+      ]
+    },
+    {
       "item_label": "ご住所",
       "input_type": "text",
       "is_required": true,
@@ -94,8 +134,8 @@
       "item_label": "ご希望の日時",
       "input_type": "text",
       "is_required": false,
-      "placeholder": "例）12月20日以降の平日の午前",
-      "help": "決まっていなければ空いたままで大丈夫です。",
+      "placeholder": "例）第1希望 1月10日の午前／第2希望 1月12日の午後",
+      "help": "第3希望まであると日程を合わせやすくなります。決まっていなければ空いたままで大丈夫です。",
       "half": false,
       "choices": []
     },
