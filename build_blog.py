@@ -794,6 +794,7 @@ def common_footer():
           <li><a href="{root}blog.html" class="hover:text-primary transition-colors">ブログ</a></li>
           <li><a href="{root}contact.html" class="hover:text-primary transition-colors">お問い合わせ</a></li>
           <li><a href="{root}privacy.html" class="hover:text-primary transition-colors">プライバシーポリシー</a></li>
+          <li><a href="{root}business-partnership.html" class="hover:text-primary transition-colors">業務提携</a></li>
         </ul>
       </div>
       <div>
