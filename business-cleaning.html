@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Noto+Serif+JP:wght@500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/site.css?v=a4e3320627">
+  <link rel="stylesheet" href="css/site.css?v=5aef38fa7f">
   <style>
     .font-mincho{font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif}
     .line-btn{transition:all .3s cubic-bezier(.25,.46,.45,.94)}
@@ -243,27 +243,29 @@
     <div class="text-center mb-10">
       <span class="inline-block text-primary text-sm font-bold tracking-widest uppercase mb-3">PRICE</span>
       <h2 class="font-display font-bold text-2xl sm:text-3xl tracking-tight text-text-main">料金</h2>
-      <p class="mt-4 text-sm sm:text-base text-text-sub leading-relaxed">料金は作業の前にお見積書でお伝えします。当日に急な追加料金がかかることはありません。</p>
+      <p class="mt-4 text-sm sm:text-base text-text-sub leading-relaxed">すべて税込です。料金は作業の前にお見積書でお伝えし、当日に急な追加料金がかかることはありません。<span class="inline-block">時期によって料金が変わることがあります。</span></p>
     </div>
     <div class="mb-8">
       <h3 class="font-display font-bold text-lg text-text-main mb-3">業務用エアコン（1台あたり）</h3>
+      <p class="-mt-1 mb-3 text-sm text-text-sub leading-relaxed">天井埋め込み・天吊り・床置きのエアコンは、この料金で完全に分解して洗います（追加料金なし）。</p>
       <div class="rounded-2xl overflow-hidden ring-1 ring-border">
-      <dl class="divide-y divide-border text-sm sm:text-base bg-white" data-sp-list="biz_aircon_list">
-        <div class="flex justify-between gap-4 px-5 py-3.5"><dt class="text-text-main font-medium">業務用壁掛けエアコン</dt><dd class="font-bold text-primary-dark whitespace-nowrap">15,000円</dd></div>
-        <div class="flex justify-between gap-4 px-5 py-3.5"><dt class="text-text-main font-medium">1・2方向業務用エアコン</dt><dd class="font-bold text-primary-dark whitespace-nowrap">22,000円</dd></div>
-        <div class="flex justify-between gap-4 px-5 py-3.5"><dt class="text-text-main font-medium">天吊り型エアコン</dt><dd class="font-bold text-primary-dark whitespace-nowrap">22,000円</dd></div>
-        <div class="flex justify-between gap-4 px-5 py-3.5"><dt class="text-text-main font-medium">床置き型エアコン</dt><dd class="font-bold text-primary-dark whitespace-nowrap">22,000円</dd></div>
-        <div class="flex justify-between gap-4 px-5 py-3.5"><dt class="text-text-main font-medium">4方向業務用エアコン</dt><dd class="font-bold text-primary-dark whitespace-nowrap">25,000円</dd></div>
+      <dl class="divide-y divide-border text-sm sm:text-base bg-white">
+        <div class="flex justify-between items-start gap-4 px-5 py-3.5"><dt class="text-text-main font-medium">業務用壁掛けエアコン</dt><dd class="font-bold text-primary-dark whitespace-nowrap"><span data-sp-text="biz_aircon_list.0.price" data-sp-yen>15,000</span>円</dd></div>
+        <div class="flex justify-between items-start gap-4 px-5 py-3.5"><dt class="text-text-main font-medium">業務用壁掛けエアコン（完全分解）<span class="block text-xs text-text-light font-normal mt-0.5">ファンと水受けまで外して洗います</span></dt><dd class="font-bold text-primary-dark whitespace-nowrap">35,000円</dd></div>
+        <div class="flex justify-between items-start gap-4 px-5 py-3.5"><dt class="text-text-main font-medium">1・2方向業務用エアコン</dt><dd class="font-bold text-primary-dark whitespace-nowrap"><span data-sp-text="biz_aircon_list.1.price" data-sp-yen>22,000</span>円</dd></div>
+        <div class="flex justify-between items-start gap-4 px-5 py-3.5"><dt class="text-text-main font-medium">天吊り型エアコン</dt><dd class="font-bold text-primary-dark whitespace-nowrap"><span data-sp-text="biz_aircon_list.2.price" data-sp-yen>22,000</span>円</dd></div>
+        <div class="flex justify-between items-start gap-4 px-5 py-3.5"><dt class="text-text-main font-medium">床置き型エアコン</dt><dd class="font-bold text-primary-dark whitespace-nowrap"><span data-sp-text="biz_aircon_list.3.price" data-sp-yen>22,000</span>円</dd></div>
+        <div class="flex justify-between items-start gap-4 px-5 py-3.5"><dt class="text-text-main font-medium">4方向業務用エアコン</dt><dd class="font-bold text-primary-dark whitespace-nowrap"><span data-sp-text="biz_aircon_list.4.price" data-sp-yen>25,000</span>円</dd></div>
       </dl>
       </div>
     </div>
     <div class="mb-8">
       <h3 class="font-display font-bold text-lg text-text-main mb-3">エアコンのオプション</h3>
       <div class="rounded-2xl overflow-hidden ring-1 ring-border">
-      <dl class="divide-y divide-border text-sm sm:text-base bg-white" data-sp-list="aircon_option_list">
-        <div class="flex justify-between gap-4 px-5 py-3.5"><dt class="text-text-main font-medium">ドレンホース洗浄</dt><dd class="font-bold text-primary-dark whitespace-nowrap">1,500円</dd></div>
-        <div class="flex justify-between gap-4 px-5 py-3.5"><dt class="text-text-main font-medium">消臭抗菌コート</dt><dd class="font-bold text-primary-dark whitespace-nowrap">2,000円</dd></div>
-        <div class="flex justify-between gap-4 px-5 py-3.5"><dt class="text-text-main font-medium">室外機洗浄</dt><dd class="font-bold text-primary-dark whitespace-nowrap">3,000円</dd></div>
+      <dl class="divide-y divide-border text-sm sm:text-base bg-white">
+        <div class="flex justify-between items-start gap-4 px-5 py-3.5"><dt class="text-text-main font-medium">ドレンホース洗浄</dt><dd class="font-bold text-primary-dark whitespace-nowrap"><span data-sp-text="aircon_option_list.0.price" data-sp-yen>1,500</span>円</dd></div>
+        <div class="flex justify-between items-start gap-4 px-5 py-3.5"><dt class="text-text-main font-medium">消臭抗菌コート</dt><dd class="font-bold text-primary-dark whitespace-nowrap"><span data-sp-text="aircon_option_list.1.price" data-sp-yen>2,000</span>円</dd></div>
+        <div class="flex justify-between items-start gap-4 px-5 py-3.5"><dt class="text-text-main font-medium">室外機洗浄</dt><dd class="font-bold text-primary-dark whitespace-nowrap"><span data-sp-text="aircon_option_list.2.price" data-sp-yen>3,000</span>円</dd></div>
       </dl>
       </div>
     </div>
@@ -271,20 +273,17 @@
       <h3 class="font-display font-bold text-lg text-text-main mb-3">そのほかのサービス</h3>
       <div class="rounded-2xl overflow-hidden ring-1 ring-border">
       <dl class="divide-y divide-border text-sm sm:text-base bg-white">
-        <div class="flex justify-between gap-4 px-5 py-3.5"><dt class="text-text-main font-medium">空室清掃（1R・1K）</dt><dd class="font-bold text-primary-dark whitespace-nowrap"><span data-sp-text="price_list.0.price" data-sp-yen>18,000</span>円〜</dd></div>
-        <div class="flex justify-between gap-4 px-5 py-3.5"><dt class="text-text-main font-medium">業務用換気扇（厨房）</dt><dd class="font-bold text-primary-dark whitespace-nowrap">25,000円〜</dd></div>
-        <div class="flex justify-between gap-4 px-5 py-3.5"><dt class="text-text-main font-medium">店舗清掃（グリストラップ・床ポリッシャー）</dt><dd class="font-bold text-primary-dark whitespace-nowrap">お見積り</dd></div>
-        <div class="flex justify-between gap-4 px-5 py-3.5"><dt class="text-text-main font-medium">排水管洗浄</dt><dd class="font-bold text-primary-dark whitespace-nowrap">お見積り</dd></div>
+        <div class="flex justify-between items-start gap-4 px-5 py-3.5"><dt class="text-text-main font-medium">空室清掃（1R・1K）<a href="vacant-cleaning.html" class="block text-xs text-primary-dark underline hover:text-primary font-normal mt-0.5">間取りごとの料金を見る</a></dt><dd class="font-bold text-primary-dark whitespace-nowrap"><span data-sp-text="price_list.0.price" data-sp-yen>18,000</span>円〜</dd></div>
+        <div class="flex justify-between items-start gap-4 px-5 py-3.5"><dt class="text-text-main font-medium">業務用換気扇（厨房）</dt><dd class="font-bold text-primary-dark whitespace-nowrap">25,000円〜</dd></div>
+        <div class="flex justify-between items-start gap-4 px-5 py-3.5"><dt class="text-text-main font-medium">店舗清掃（グリストラップ・床ポリッシャー）</dt><dd class="font-bold text-primary-dark whitespace-nowrap">お見積り</dd></div>
+        <div class="flex justify-between items-start gap-4 px-5 py-3.5"><dt class="text-text-main font-medium">排水管洗浄</dt><dd class="font-bold text-primary-dark whitespace-nowrap">お見積り</dd></div>
       </dl>
       </div>
     </div>
-    <ul class="space-y-1 text-xs sm:text-sm text-text-sub">
-      <li>※すべて税込です。時期によって料金が変わることがあります。</li>
-      <li>※業務用の壁掛けエアコンの完全分解は、通常の料金＋20,000円（合計35,000円・税込）です。</li>
-      <li>※天井埋め込み・天吊り・床置きなどの業務用エアコンは、通常のクリーニングで完全に分解して洗います（通常の料金のままです）。</li>
-      <li>※空室清掃の間取りごとの料金は、<a href="vacant-cleaning.html" class="text-primary-dark underline hover:text-primary">空室清掃のページ</a>をご覧ください。</li>
-      <li>※台数・部屋数が多い場合や、定期的なご依頼は、お見積りの時にご相談ください。</li>
-    </ul>
+    <div class="mt-2 bg-white rounded-2xl ring-1 ring-border px-5 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <p class="text-sm text-text-main leading-relaxed"><strong class="block">台数・部屋数が多い時や、定期的なご依頼</strong><span class="text-text-sub">お見積りの時にご相談ください。</span></p>
+      <a href="business-partnership.html" class="inline-flex items-center justify-center gap-1 shrink-0 px-5 py-2.5 rounded-full bg-primary-50 text-primary-dark font-bold text-sm hover:bg-primary-light transition-colors">まとめてのご依頼について →</a>
+    </div>
   </div>
 </section>
 
