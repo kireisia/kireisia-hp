@@ -40,7 +40,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Noto+Serif+JP:wght@500;700;900&family=Roboto:ital,wght@0,700;0,900;1,700;1,900&display=swap" rel="stylesheet">
   <!-- Tailwind v4 CDN：マイナーまでバージョン固定（破壊的変更回避・knowledge 02-tech-stack準拠） -->
-  <link rel="stylesheet" href="css/home.css?v=6b0e89dbcf">
+  <link rel="stylesheet" href="css/home.css?v=130d43d89a">
   <style>
     @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
     @keyframes pulse-ring { 0%{transform:scale(1);opacity:.5} 100%{transform:scale(1.4);opacity:0} }
@@ -563,136 +563,36 @@
   </div>
 </section>
 
-<!-- セクション境目のウェーブ（白→水色のなめらかな遷移） -->
-<div aria-hidden="true" class="-mb-px bg-white">
-  <svg viewBox="0 0 1440 80" preserveAspectRatio="none" class="block w-full h-10 sm:h-14 fill-primary-50"><path d="M0,40 C360,90 720,0 1440,50 L1440,80 L0,80 Z"></path></svg>
-</div>
-
 <!-- ============================================
-     ④ 研修風景（自社育成・現場力の向上）
-     ============================================ -->
-<section class="relative py-16 sm:py-24 bg-primary-50 overflow-hidden">
-  <!-- 装飾：背景ブロブ -->
-  <div aria-hidden="true" class="absolute -top-32 right-0 w-72 h-72 sm:w-96 sm:h-96 bg-primary/15 rounded-full blur-3xl pointer-events-none"></div>
-  <div aria-hidden="true" class="absolute -bottom-32 left-0 w-72 h-72 sm:w-96 sm:h-96 bg-warm/15 rounded-full blur-3xl pointer-events-none"></div>
-
-  <div data-reveal class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="text-center mb-10">
-      <span class="inline-block text-primary text-sm font-bold tracking-[0.3em] uppercase mb-3">— OUR TRAINING —</span>
-      <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight text-text-main">なぜキレイシアの品質は安定しているのか？</h2>
-    </div>
-    <!-- Atomic Answer -->
-    <p class="text-sm sm:text-base text-text-sub leading-relaxed max-w-3xl mx-auto text-center mb-12 sm:mb-14">
-      <strong class="text-text-main">キレイシアの品質が安定している理由は、自社内の体系的な研修制度にあります。</strong>
-      新人スタッフから現場リーダーまでが同じカリキュラムで技術と接客を学ぶことで、どのスタッフが伺っても同じ仕上がりをお届けできる体制を整えています。
-    </p>
-
-    <!-- 育成プロセス3ステップ -->
-    <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 sm:gap-6 mb-12 sm:mb-16 mt-12">
-      <div class="relative bg-white rounded-2xl p-6 sm:p-7 ring-1 ring-zinc-900/5 shadow-md text-center hover:shadow-xl hover:-translate-y-1 transition-all">
-        <div class="absolute -top-5 left-1/2 -translate-x-1/2 w-12 h-12 rounded-full bg-gradient-to-br from-primary to-primary-dark text-white font-display font-black text-base flex items-center justify-center shadow-lg ring-4 ring-primary-50 tracking-wider">01</div>
-        <div class="mt-5">
-          <p class="text-xs font-bold text-primary tracking-[0.2em] uppercase mb-2">BASIC</p>
-          <h3 class="font-display font-bold text-base sm:text-lg text-text-main mb-3">基礎研修</h3>
-          <p class="text-xs sm:text-sm text-text-sub leading-relaxed">道具の使い方・洗剤の知識・接客マナーを座学とロープレで徹底習得</p>
-        </div>
-      </div>
-      <div class="relative bg-white rounded-2xl p-6 sm:p-7 ring-1 ring-zinc-900/5 shadow-md text-center hover:shadow-xl hover:-translate-y-1 transition-all">
-        <div class="absolute -top-5 left-1/2 -translate-x-1/2 w-12 h-12 rounded-full bg-gradient-to-br from-primary to-primary-dark text-white font-display font-black text-base flex items-center justify-center shadow-lg ring-4 ring-primary-50 tracking-wider">02</div>
-        <div class="mt-5">
-          <p class="text-xs font-bold text-primary tracking-[0.2em] uppercase mb-2">OJT</p>
-          <h3 class="font-display font-bold text-base sm:text-lg text-text-main mb-3">現場同行</h3>
-          <p class="text-xs sm:text-sm text-text-sub leading-relaxed">先輩スタッフの現場に同行し、実際の作業・お客様対応を体得</p>
-        </div>
-      </div>
-      <div class="relative bg-white rounded-2xl p-6 sm:p-7 ring-1 ring-zinc-900/5 shadow-md text-center hover:shadow-xl hover:-translate-y-1 transition-all">
-        <div class="absolute -top-5 left-1/2 -translate-x-1/2 w-12 h-12 rounded-full bg-gradient-to-br from-warm to-warm-dark text-white font-display font-black text-base flex items-center justify-center shadow-lg ring-4 ring-primary-50 tracking-wider">03</div>
-        <div class="mt-5">
-          <p class="text-xs font-bold text-warm-dark tracking-[0.2em] uppercase mb-2">EXPERT</p>
-          <h3 class="font-display font-bold text-base sm:text-lg text-text-main mb-3">技術習得</h3>
-          <p class="text-xs sm:text-sm text-text-sub leading-relaxed">完全分解クリーニング等の高度技術をマスターし、独立対応へ</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- 研修風景写真（ゴールドアクセント枠＋下部キャプション） -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 mb-8">
-      <figure class="relative bg-white p-3 rounded-3xl shadow-2xl ring-1 ring-zinc-900/5 hover:shadow-[0_30px_60px_rgba(245,166,35,0.25)] transition-all duration-500 m-0">
-        <div aria-hidden="true" class="absolute -top-1 -left-1 w-20 h-20 bg-gradient-to-br from-warm/60 to-transparent rounded-tl-3xl pointer-events-none"></div>
-        <div class="relative aspect-[4/3] overflow-hidden rounded-2xl">
-          <img src="images/home-training1.jpg" alt="キレイシアの自社研修風景・新人スタッフへの技術指導" width="1433" height="1098" class="w-full h-full object-cover" loading="lazy" decoding="async">
-          <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent pointer-events-none"></div>
-          <div class="absolute top-3 left-3 inline-flex items-center gap-1.5 bg-warm text-white px-3 py-1.5 rounded-full text-xs font-bold shadow-lg">
-            <svg class="w-3 h-3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            自社育成
-          </div>
-          <figcaption class="absolute bottom-3 left-4 right-4 text-white font-bold text-sm sm:text-base drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">基礎から徹底指導／ベテランによるマンツーマン研修</figcaption>
-        </div>
-      </figure>
-      <figure class="relative bg-white p-3 rounded-3xl shadow-2xl ring-1 ring-zinc-900/5 hover:shadow-[0_30px_60px_rgba(245,166,35,0.25)] transition-all duration-500 m-0">
-        <div aria-hidden="true" class="absolute -top-1 -right-1 w-20 h-20 bg-gradient-to-bl from-warm/60 to-transparent rounded-tr-3xl pointer-events-none"></div>
-        <div class="relative aspect-[4/3] overflow-hidden rounded-2xl">
-          <img src="images/home-training2.jpg" alt="キレイシアの現場力向上のためのOJT風景" width="1108" height="1477" class="w-full h-full object-cover" loading="lazy" decoding="async">
-          <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent pointer-events-none"></div>
-          <div class="absolute top-3 right-3 inline-flex items-center gap-1.5 bg-warm text-white px-3 py-1.5 rounded-full text-xs font-bold shadow-lg">
-            <svg class="w-3 h-3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            現場力の向上
-          </div>
-          <figcaption class="absolute bottom-3 left-4 right-4 text-white font-bold text-sm sm:text-base drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">先輩との同行で実践力UP／現場対応力を磨く</figcaption>
-        </div>
-      </figure>
-    </div>
-    <p class="text-center text-text-main text-sm sm:text-base font-medium max-w-2xl mx-auto leading-relaxed">
-      自社研修でサービスの安定性向上、統一された品質で、<br class="hidden sm:block">いつでも最高のサービスをお届けいたします。
-    </p>
-  </div>
-</section>
-
-<!-- ============================================
-     ⑤ 選ばれる3つの理由（01・02・03 の横3カラム）
+     ④ 選ばれる4つの理由（自社研修・自社施工・料金説明・補償）
      ============================================ -->
 <section class="py-16 sm:py-24 bg-white">
   <div data-reveal class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="text-center mb-12 sm:mb-16">
+    <div class="text-center mb-10 sm:mb-12">
       <span class="inline-block text-primary text-sm font-bold tracking-widest uppercase mb-3">OUR STRENGTHS</span>
-      <h2 class="font-display font-bold text-2xl sm:text-3xl lg:text-4xl tracking-tight text-text-main mb-2">なぜキレイシアが選ばれるのか？</h2>
-      <p class="font-display font-bold text-lg sm:text-2xl text-text-main">プロの誇りを込めて、3つの理由</p>
+      <h2 class="font-display font-bold text-2xl sm:text-3xl lg:text-4xl tracking-tight text-text-main">キレイシアが<br class="sm:hidden">選ばれる4つの理由</h2>
+      <p class="mt-4 text-sm sm:text-base text-text-sub leading-relaxed max-w-2xl mx-auto"><span class="inline-block">研修を受けた自社のスタッフが、</span><span class="inline-block">料金をご説明してから作業します。</span></p>
     </div>
-    <!-- Atomic Answer：AI検索引用率を最大化する結論先行ブロック -->
-    <p class="text-sm sm:text-base text-text-sub leading-relaxed max-w-3xl mx-auto text-center mb-10 sm:mb-12">
-      <strong class="text-text-main">キレイシアが選ばれる理由は「確かな技術」「わかりやすい料金」「心を込めた対応」の3つです。</strong>
-      経験に裏打ちされた品質と、追加料金なしの正直な料金体系で、大阪・京都・兵庫・奈良エリアのお客様にご利用いただいています。
-    </p>
-    <div class="grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-6 lg:gap-8">
-      <!-- 01 確かな技術 -->
-      <div class="relative bg-white rounded-3xl pt-12 pb-8 px-6 sm:px-7 ring-1 ring-zinc-900/5 shadow-2xl hover:shadow-primary/20 transition-shadow">
-        <div class="absolute -top-7 left-1/2 -translate-x-1/2 w-16 h-16 rounded-full bg-primary text-white font-display font-black text-2xl flex items-center justify-center shadow-lg ring-4 ring-white tracking-tight">
-          01
-        </div>
-        <h3 class="font-display font-bold text-lg sm:text-xl text-text-main text-center mb-4 leading-snug">確かな技術で、<br>安心と満足を</h3>
-        <p class="text-sm text-text-sub leading-relaxed">
-          経験に裏打ちされた技術と知識をもとに、すべてのお客様に最適なクリーニングをお届けします。品質への妥協は一切いたしません。
-        </p>
+    <div class="grid grid-cols-2 gap-3 sm:gap-6 max-w-4xl mx-auto mb-8 sm:mb-10">
+      <figure class="relative m-0 aspect-[4/3] overflow-hidden rounded-2xl"><img src="images/home-training1.jpg" alt="キレイシアの自社研修風景・新人スタッフへの技術指導" width="1433" height="1098" class="w-full h-full object-cover" loading="lazy" decoding="async"><figcaption class="absolute left-2 bottom-2 bg-text-main/75 text-white text-xs font-bold px-2.5 py-1 rounded-full">基礎研修</figcaption></figure>
+      <figure class="relative m-0 aspect-[4/3] overflow-hidden rounded-2xl"><img src="images/home-training2.jpg" alt="キレイシアの現場力向上のためのOJT風景" width="1108" height="1477" class="w-full h-full object-cover" loading="lazy" decoding="async"><figcaption class="absolute left-2 bottom-2 bg-text-main/75 text-white text-xs font-bold px-2.5 py-1 rounded-full">現場同行</figcaption></figure>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 max-w-4xl mx-auto">
+      <div class="bg-surface rounded-2xl ring-1 ring-border p-5 sm:p-6">
+        <div class="flex items-center gap-3 mb-3"><span class="flex-none w-10 h-10 rounded-full bg-primary text-white font-display font-black text-sm flex items-center justify-center">01</span><h3 class="font-display font-bold text-base sm:text-lg text-text-main leading-snug">自社研修を受けたスタッフ</h3></div>
+        <p class="text-sm text-text-sub leading-relaxed">基礎研修・現場同行・技術習得の3段階の研修を終えたスタッフが伺います。</p>
       </div>
-      <!-- 02 わかりやすい説明と正直な料金 -->
-      <div class="relative bg-white rounded-3xl pt-12 pb-8 px-6 sm:px-7 ring-1 ring-zinc-900/5 shadow-2xl hover:shadow-primary/20 transition-shadow">
-        <div class="absolute -top-7 left-1/2 -translate-x-1/2 w-16 h-16 rounded-full bg-primary text-white font-display font-black text-2xl flex items-center justify-center shadow-lg ring-4 ring-white tracking-tight">
-          02
-        </div>
-        <h3 class="font-display font-bold text-lg sm:text-xl text-text-main text-center mb-4 leading-snug">わかりやすい説明と、<br>正直な料金</h3>
-        <p class="text-sm text-text-sub leading-relaxed">
-          作業前に内容と料金を丁寧にご説明し、ご納得いただいてから作業を開始します。後から追加費用が発生することは一切ありません。
-        </p>
+      <div class="bg-surface rounded-2xl ring-1 ring-border p-5 sm:p-6">
+        <div class="flex items-center gap-3 mb-3"><span class="flex-none w-10 h-10 rounded-full bg-primary text-white font-display font-black text-sm flex items-center justify-center">02</span><h3 class="font-display font-bold text-base sm:text-lg text-text-main leading-snug">外注なしの自社施工</h3></div>
+        <p class="text-sm text-text-sub leading-relaxed">作業を他の会社にまかせることはしていません。完全分解のような手間のかかる作業も、自社のスタッフが担当します。</p>
       </div>
-      <!-- 03 心を込めた対応 -->
-      <div class="relative bg-white rounded-3xl pt-12 pb-8 px-6 sm:px-7 ring-1 ring-zinc-900/5 shadow-2xl hover:shadow-primary/20 transition-shadow">
-        <div class="absolute -top-7 left-1/2 -translate-x-1/2 w-16 h-16 rounded-full bg-primary text-white font-display font-black text-2xl flex items-center justify-center shadow-lg ring-4 ring-white tracking-tight">
-          03
-        </div>
-        <h3 class="font-display font-bold text-lg sm:text-xl text-text-main text-center mb-4 leading-snug">心を込めた対応で、<br>信頼を築きます</h3>
-        <p class="text-sm text-text-sub leading-relaxed">
-          お客様とのコミュニケーションを大切にし、ご要望やお困りごとに寄り添ったご提案をいたします。信頼されるパートナーを目指します。
-        </p>
+      <div class="bg-surface rounded-2xl ring-1 ring-border p-5 sm:p-6">
+        <div class="flex items-center gap-3 mb-3"><span class="flex-none w-10 h-10 rounded-full bg-primary text-white font-display font-black text-sm flex items-center justify-center">03</span><h3 class="font-display font-bold text-base sm:text-lg text-text-main leading-snug">作業前の明確な料金説明</h3></div>
+        <p class="text-sm text-text-sub leading-relaxed">作業の前に内容と料金をご説明し、ご納得いただいてから始めます。当日に急な追加料金がかかることはありません。</p>
+      </div>
+      <div class="bg-surface rounded-2xl ring-1 ring-border p-5 sm:p-6">
+        <div class="flex items-center gap-3 mb-3"><span class="flex-none w-10 h-10 rounded-full bg-primary text-white font-display font-black text-sm flex items-center justify-center">04</span><h3 class="font-display font-bold text-base sm:text-lg text-text-main leading-snug">損害保険・無料追加対応</h3></div>
+        <p class="text-sm text-text-sub leading-relaxed">損害保険に加入しています。仕上がりにご不満がある時は、作業から1週間以内のご連絡で無料で追加の対応をします。</p>
       </div>
     </div>
   </div>
