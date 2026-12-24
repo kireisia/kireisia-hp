@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Noto+Serif+JP:wght@500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/site.css?v=9b0b39dd96">
+  <link rel="stylesheet" href="css/site.css?v=579176291a">
   <style>
     /* 明朝体（営業情報用：可愛さを抑えた落ち着いた印象に） */
     .font-mincho{font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif}
@@ -49,6 +49,14 @@
     .cf-choice{display:flex;align-items:center;gap:.5rem;padding:.4rem 0;font-size:.95rem;color:#2D3748;cursor:pointer}
     .cf-choice input{width:1.15rem;height:1.15rem;accent-color:#5BBEE5;cursor:pointer;flex-shrink:0}
     .cf-help{font-size:.8rem;color:#8896A6;margin-top:.5rem;line-height:1.6}
+    /* ご相談のサービス（選ぶと必要な質問だけを出す） */
+    .cf-svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+    .cf-svc{position:relative;display:block;cursor:pointer}
+    .cf-svc input{position:absolute;inset:0;opacity:0;cursor:pointer}
+    .cf-svc span{display:flex;align-items:center;justify-content:center;min-height:3.25rem;padding:.5rem .25rem;border:1.5px solid #E2EAF0;border-radius:12px;font-size:.9rem;font-weight:700;color:#2D3748;text-align:center;line-height:1.3;background:#fff;transition:all .15s ease}
+    .cf-svc input:checked+span{border-color:#5BBEE5;background:#EEF8FD;color:#1F6F93;box-shadow:0 0 0 3px rgba(91,190,229,.18)}
+    .cf-svc input:focus-visible+span{outline:2px solid #5BBEE5;outline-offset:2px}
+    @media (max-width:360px){.cf-svc span{font-size:.8rem;padding:.5rem .1rem}}
   </style>
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="お問い合わせ｜株式会社キレイシア">
@@ -180,6 +188,20 @@
 
         <!-- ▼ 入力項目：content/form.json の内容で差し替えられる（CMSから編集可能）
              読み込みに失敗した場合は、下の初期状態のまま表示されるので、フォームが空になることはない -->
+        <!-- ご相談のサービス：選ぶと、そのサービスに必要な質問だけを出す（下の setupServiceFilter）。読み込みに失敗した時は、全部の質問がそのまま出る -->
+        <div class="cf-field" id="cf-service">
+          <p class="cf-label">ご相談のサービス<span class="cf-required">必須</span></p>
+          <div class="cf-svc-grid">
+            <label class="cf-svc"><input type="radio" name="ご相談のサービス" value="エアコン" required><span>エアコン</span></label>
+            <label class="cf-svc"><input type="radio" name="ご相談のサービス" value="洗濯機" required><span>洗濯機</span></label>
+            <label class="cf-svc"><input type="radio" name="ご相談のサービス" value="水回り" required><span>水回り</span></label>
+            <label class="cf-svc"><input type="radio" name="ご相談のサービス" value="空室清掃" required><span>空室清掃</span></label>
+            <label class="cf-svc"><input type="radio" name="ご相談のサービス" value="法人・店舗" required><span>法人・店舗</span></label>
+            <label class="cf-svc"><input type="radio" name="ご相談のサービス" value="その他" required><span>その他</span></label>
+          </div>
+          <p class="cf-help" id="cf-service-hint">選ぶと、そのサービスに必要な質問が出ます。</p>
+        </div>
+
         <div id="cf-fields">
 
         <div class="cf-field">
@@ -550,7 +572,76 @@
     }
   }
 
-  renderContactFormFields();
+
+  // ============================================================
+  // 「ご相談のサービス」で選んだサービスに必要な質問だけを出す
+  //   隠した欄は送信されない（disabled）。名前を知らない項目・選択肢は、どのサービスでも出す
+  //   （編集画面で項目を足しても、消えてしまうことはない）
+  // ============================================================
+  function setupServiceFilter() {
+    const box = document.getElementById('cf-fields');
+    const radios = document.querySelectorAll('input[name="ご相談のサービス"]');
+    if (!box || !radios.length) return;
+    const SHOW_ALL_BEFORE_CHOICE = false;
+    const AIR = ['エアコン', '法人・店舗'];
+    const FIELD_ONLY = { 'エアコンのメーカー・型番': AIR, '会社名・店舗名': ['空室清掃', '法人・店舗'] };
+    const FIELD_HIDE = { 'ご依頼の区分': ['法人・店舗'] };
+    // 選択肢の頭の文字で見分ける（「水回りクリーニング（…）」なども当てはまる）
+    const KIND = {
+      'エアコン': ['通常エアコン', 'お掃除機能付きエアコン', '窓用エアコン', 'エアコンの種類が分からない', '業務用エアコン'],
+      '洗濯機': ['縦型洗濯機', 'ドラム式洗濯機'],
+      '水回り': ['水回り'],
+      '空室清掃': ['空室清掃'],
+      '法人・店舗': ['業務用エアコン', '空室清掃', '店舗清掃', '水回り', 'その他'],
+      'その他': ['ソファ・マットレス', 'カーペット洗浄', '窓・サッシ・ベランダ', '壁紙再生コーティング', '光触媒コーティング', 'その他']
+    };
+    const CONTENT_ONLY = { '完全分解洗浄を希望': AIR, '完全分解が必要か相談したい': AIR, 'クリーニングと修理のどちらが必要か相談したい': AIR };
+    const COUNT_PLACEHOLDER = { 'エアコン': '例）エアコン2台', '洗濯機': '例）縦型1台', '水回り': '例）キッチン・浴室', '空室清掃': '例）2LDK', '法人・店舗': '例）業務用エアコン5台／3店舗', 'その他': '例）ソファ1台' };
+    const hint = document.getElementById('cf-service-hint');
+    const allKinds = [].concat.apply([], Object.keys(KIND).map(function (k) { return KIND[k]; }));
+    const matches = function (value, list) { return list.some(function (k) { return value === k || value.indexOf(k) === 0; }); };
+    const show = function (el, on, keepEnabled) {
+      el.style.display = on ? '' : 'none';
+      if (!keepEnabled) el.querySelectorAll('input,textarea,select').forEach(function (i) { const c = i.closest('.cf-choice'); i.disabled = !on || !!(c && c.style.display === 'none'); });
+    };
+    const nameOf = function (el) { const i = el.querySelector('input,textarea,select'); return i ? i.name : ''; };
+
+    function apply(svc) {
+      if (hint) hint.style.display = svc ? 'none' : '';
+      // 前に自動で選んだ選択肢は、いったん外す
+      box.querySelectorAll('input[data-auto-checked]').forEach(function (i) { i.checked = false; i.removeAttribute('data-auto-checked'); });
+      Array.prototype.forEach.call(box.children, function (el) {
+        const name = nameOf(el);
+        let on = !!svc || SHOW_ALL_BEFORE_CHOICE;
+        if (svc && FIELD_ONLY[name]) on = FIELD_ONLY[name].indexOf(svc) !== -1;
+        if (svc && FIELD_HIDE[name] && FIELD_HIDE[name].indexOf(svc) !== -1) on = false;
+        let keepEnabled = false;
+        if (name === 'お問い合わせの種類' || name === 'ご相談の内容') {
+          const visible = [];
+          el.querySelectorAll('.cf-choice').forEach(function (label) {
+            const input = label.querySelector('input');
+            if (!input) return;
+            let ok = true;
+            if (svc && name === 'お問い合わせの種類' && matches(input.value, allKinds)) ok = matches(input.value, KIND[svc] || []);
+            if (svc && name === 'ご相談の内容' && CONTENT_ONLY[input.value]) ok = CONTENT_ONLY[input.value].indexOf(svc) !== -1;
+            label.style.display = ok ? '' : 'none';
+            input.disabled = !ok;
+            if (!ok) input.checked = false;
+            if (ok) visible.push(input);
+          });
+          // 選択肢が1つしか残らない時（水回り・空室清掃）は、自動で選んで欄ごと隠す（値は送る）
+          if (svc && name === 'お問い合わせの種類' && visible.length === 1) { visible[0].checked = true; visible[0].setAttribute('data-auto-checked', '1'); on = false; keepEnabled = true; }
+        }
+        if (name === '台数・部屋数' && svc && COUNT_PLACEHOLDER[svc]) { const i = el.querySelector('input'); if (i) i.placeholder = COUNT_PLACEHOLDER[svc]; }
+        show(el, on, keepEnabled);
+      });
+    }
+    radios.forEach(function (r) { r.addEventListener('change', function () { apply(r.value); }); });
+    const checked = document.querySelector('input[name="ご相談のサービス"]:checked');
+    apply(checked ? checked.value : '');
+  }
+
+  renderContactFormFields().then(setupServiceFilter);
 
   // モバイルメニュー開閉処理
   const mobileMenuBtn = document.getElementById('mobileMenuBtn');
