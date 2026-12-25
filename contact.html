@@ -136,10 +136,10 @@
       <p class="mt-2 text-sm text-text-sub leading-relaxed">LINEは24時間受け付けています。次の内容を送っていただくと、お見積りがスムーズです（分かる所だけで大丈夫です）。</p>
       <ul class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1 text-sm text-text-main list-disc pl-5">
         <li>お住まいの市区町村</li>
-        <li>ご希望のクリーニング</li>
-        <li>エアコンの台数</li>
-        <li>メーカー・型番（本体のシール）</li>
-        <li>エアコン全体と周りの写真</li>
+        <li>ご希望のクリーニング（エアコン・水回り・空室清掃など）</li>
+        <li>台数・場所（例：エアコン2台、お風呂とキッチン）</li>
+        <li>エアコン・洗濯機は、メーカー・型番（本体のシール）</li>
+        <li>清掃してほしい所の写真</li>
         <li>ご希望の日時</li>
       </ul>
       <div class="mt-5 flex flex-col sm:flex-row gap-3">
@@ -153,7 +153,7 @@
       var btn = document.getElementById('line-template-copy');
       var status = document.getElementById('line-template-status');
       if (!btn) return;
-      var text = '【お見積りの相談】\nお住まいの市区町村：\nご希望のクリーニング：\nエアコンの台数：\nメーカー・型番：\nご希望の日時：\n（エアコンの写真もあわせて送ります）';
+      var text = '【お見積りの相談】\nお住まいの市区町村：\nご希望のクリーニング：\n台数・場所（例：エアコン2台、お風呂とキッチン）：\nエアコン・洗濯機の場合はメーカー・型番：\nご希望の日時：\n（清掃してほしい所の写真もあわせて送ります）';
       btn.addEventListener('click', function () {
         if (!navigator.clipboard) { status.textContent = 'この端末ではコピーできませんでした。上の内容をLINEでお送りください。'; return; }
         navigator.clipboard.writeText(text).then(function () {
