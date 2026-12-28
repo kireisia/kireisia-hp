@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Noto+Serif+JP:wght@500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/site.css?v=80f60d10e6">
+  <link rel="stylesheet" href="css/site.css?v=5701184e3c">
   <style>
     /* 明朝体（営業情報用：可愛さを抑えた落ち着いた印象に） */
     .font-mincho{font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif}
@@ -227,6 +227,11 @@
           <label class="cf-choice"><input type="checkbox" name="お問い合わせの種類" value="光触媒コーティング">光触媒コーティング</label>
           <label class="cf-choice"><input type="checkbox" name="お問い合わせの種類" value="空室清掃">空室清掃</label>
           <label class="cf-choice"><input type="checkbox" name="お問い合わせの種類" value="店舗清掃（厨房・換気扇・グリストラップなど）">店舗清掃（厨房・換気扇・グリストラップなど）</label>
+          <label class="cf-choice"><input type="checkbox" name="お問い合わせの種類" value="日常清掃">日常清掃</label>
+          <label class="cf-choice"><input type="checkbox" name="お問い合わせの種類" value="マンション巡回清掃">マンション巡回清掃</label>
+          <label class="cf-choice"><input type="checkbox" name="お問い合わせの種類" value="オフィス清掃">オフィス清掃</label>
+          <label class="cf-choice"><input type="checkbox" name="お問い合わせの種類" value="定期清掃">定期清掃</label>
+          <label class="cf-choice"><input type="checkbox" name="お問い合わせの種類" value="床洗浄・ワックス">床洗浄・ワックス</label>
           <label class="cf-choice"><input type="checkbox" name="お問い合わせの種類" value="その他">その他</label>
           <p class="cf-help">あてはまるものを選んでください（いくつでも）。エアコンの種類が分からなくても大丈夫です。メーカー名や型番から当社で確認いたします。</p>
         </div>
@@ -312,6 +317,21 @@
         </div>
 
         </div>
+        <!-- 建物の清掃の質問：日常清掃・巡回清掃などを選んだ時だけ、下の処理が「お問い合わせの種類」の次に出す。すべて任意 -->
+        <div id="cf-building" class="cf-field" style="display:none">
+          <div class="rounded-2xl bg-primary-50 ring-1 ring-border p-4 sm:p-5 space-y-4">
+            <p class="text-sm font-bold text-text-main">建物について（分かる範囲で大丈夫です）</p>
+            <div><label class="cf-label" for="cf-b1">建物の種類</label><select id="cf-b1" name="建物の種類" class="cf-input" disabled><option value="">選んでください（任意）</option><option>賃貸マンション</option><option>分譲マンション</option><option>アパート・ハイツ</option><option>オフィスビル・事務所</option><option>テナントビル</option><option>店舗</option><option>クリニック</option><option>介護施設</option><option>その他</option></select></div>
+            <div><label class="cf-label" for="cf-b2">階数・戸数・広さ</label><input id="cf-b2" type="text" name="階数・戸数・広さ" class="cf-input" placeholder="例）4階建て・20戸／約100㎡" disabled></div>
+            <div><label class="cf-label" for="cf-b3">清掃してほしい場所</label><input id="cf-b3" type="text" name="清掃してほしい場所" class="cf-input" placeholder="例）エントランス・廊下・階段" disabled></div>
+            <div><label class="cf-label" for="cf-b4">清掃の回数</label><select id="cf-b4" name="清掃の回数" class="cf-input" disabled><option value="">選んでください（任意）</option><option>月1回</option><option>月2回</option><option>月3回</option><option>月4回</option><option>週1回</option><option>週2回</option><option>週3回</option><option>週4回</option><option>週5回</option><option>週6回</option><option>毎日</option><option>相談して決めたい</option></select></div>
+            <div><label class="cf-label" for="cf-b5">希望の時間帯・始めたい時期</label><input id="cf-b5" type="text" name="希望の時間帯・始めたい時期" class="cf-input" placeholder="例）平日の午前／4月から" disabled></div>
+            <div><p class="cf-label">あてはまるものを選んでください</p>
+            <label class="cf-choice"><input type="checkbox" name="建物清掃のご相談" value="現地を見てほしい" disabled>現地を見てほしい</label>
+            <label class="cf-choice"><input type="checkbox" name="建物清掃のご相談" value="今の清掃会社からの切り替えを相談したい" disabled>今の清掃会社からの切り替えを相談したい</label></div>
+          </div>
+        </div>
+
         <!-- ▲ 入力項目ここまで -->
 
         <!-- 送信のあとの流れ（予約確定のタイミング） -->
@@ -402,6 +422,7 @@
           <li><a href="carpet-cleaning.html" class="hover:text-primary transition-colors">カーペット洗浄</a></li>
           <li><a href="window-balcony-cleaning.html" class="hover:text-primary transition-colors">窓・サッシ・ベランダ清掃</a></li>
           <li><a href="building-maintenance.html" class="hover:text-primary transition-colors">ビルメンテナンス</a></li>
+          <li><a href="daily-cleaning.html" class="hover:text-primary transition-colors">日常清掃・巡回清掃</a></li>
           <li><a href="handyman.html" class="hover:text-primary transition-colors">便利屋（家具の組み立てなど）</a></li>
           <li><a href="business-cleaning.html" class="hover:text-primary transition-colors">法人・店舗のお客様へ</a></li>
           <li><a href="hotel-cleaning.html" class="hover:text-primary transition-colors">ホテル・宿泊施設の清掃</a></li>
@@ -587,13 +608,14 @@
     const AIR = ['エアコン', '法人・店舗'];
     const FIELD_ONLY = { 'エアコンのメーカー・型番': AIR, '会社名・店舗名': ['空室清掃', '法人・店舗'] };
     const FIELD_HIDE = { 'ご依頼の区分': ['法人・店舗'] };
+    const BUILDING = ['日常清掃', 'マンション巡回清掃', 'オフィス清掃', '定期清掃', '床洗浄・ワックス'];
     // 選択肢の頭の文字で見分ける（「水回りクリーニング（…）」なども当てはまる）
     const KIND = {
       'エアコン': ['通常エアコン', 'お掃除機能付きエアコン', '窓用エアコン', 'エアコンの種類が分からない', '業務用エアコン'],
       '洗濯機': ['縦型洗濯機', 'ドラム式洗濯機'],
       '水回り': ['水回り'],
       '空室清掃': ['空室清掃'],
-      '法人・店舗': ['業務用エアコン', '空室清掃', '店舗清掃', '水回り', 'その他'],
+      '法人・店舗': ['業務用エアコン', '空室清掃', '店舗清掃', '水回り', 'その他'].concat(BUILDING),
       'その他': ['ソファ・マットレス', 'カーペット洗浄', '窓・サッシ・ベランダ', '壁紙再生コーティング', '光触媒コーティング', 'その他']
     };
     const CONTENT_ONLY = { '完全分解洗浄を希望': AIR, '完全分解が必要か相談したい': AIR, 'クリーニングと修理のどちらが必要か相談したい': AIR };
@@ -636,8 +658,38 @@
         if (name === '台数・部屋数' && svc && COUNT_PLACEHOLDER[svc]) { const i = el.querySelector('input'); if (i) i.placeholder = COUNT_PLACEHOLDER[svc]; }
         show(el, on, keepEnabled);
       });
+      applyBuilding();
     }
+
+    // 建物の清掃（日常清掃など）を選んだ時だけ、建物の質問を出す。建物の清掃だけの時は、エアコン用の質問を隠す
+    const building = document.getElementById('cf-building');
+    const kindInputs = Array.prototype.slice.call(box.querySelectorAll('input[name="お問い合わせの種類"]'));
+    if (building && kindInputs.length) kindInputs[0].closest('.cf-field').after(building);
+    const AIRCON_QUESTIONS = ['台数・部屋数', 'ご相談の内容', 'エアコンのメーカー・型番', 'ご希望の日時'];
+    function applyBuilding() {
+      const svc = document.querySelector('input[name="ご相談のサービス"]:checked');
+      if (!building || !kindInputs.length) return;
+      const picked = kindInputs.filter(function (i) { return i.checked && !i.disabled; });
+      const isBuilding = function (i) { return BUILDING.indexOf(i.value) !== -1; };
+      show(building, picked.some(isBuilding));
+      if (!svc || svc.value !== '法人・店舗') return;
+      const only = picked.length > 0 && picked.every(isBuilding);
+      Array.prototype.forEach.call(box.children, function (el) {
+        if (el !== building && AIRCON_QUESTIONS.indexOf(nameOf(el)) !== -1) show(el, !only);
+        if (nameOf(el) === 'ご質問・ご要望') {
+          const q = el.querySelector('textarea');
+          if (q) { if (!q.dataset.ph) q.dataset.ph = q.placeholder; q.placeholder = only ? '例）今の清掃で困っていること、建物の気になる所など' : q.dataset.ph; }
+        }
+      });
+    }
+    box.addEventListener('change', function (e) { if (e.target.name === 'お問い合わせの種類') applyBuilding(); });
     radios.forEach(function (r) { r.addEventListener('change', function () { apply(r.value); }); });
+    // 日常清掃のページから来た時（contact.html#daily）は、選んだ状態で開く
+    if (location.hash === '#daily') {
+      const corp = document.querySelector('input[name="ご相談のサービス"][value="法人・店舗"]');
+      const daily = kindInputs.filter(function (i) { return i.value === '日常清掃'; })[0];
+      if (corp && daily) { corp.checked = true; daily.checked = true; document.getElementById('cf-service').scrollIntoView({ block: 'center' }); }
+    }
     const checked = document.querySelector('input[name="ご相談のサービス"]:checked');
     apply(checked ? checked.value : '');
   }
