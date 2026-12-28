@@ -62,6 +62,8 @@ MAIN_PAGES = [
     ("window-balcony-cleaning.html", "monthly", "0.8"),  # 窓・サッシ・ベランダ清掃
     ("building-maintenance.html", "monthly", "0.8"),  # ビルメンテナンス
     ("daily-cleaning.html", "monthly", "0.8"),  # 日常清掃・巡回清掃
+    ("floor-cleaning.html", "monthly", "0.8"),  # 床洗浄・ワックス清掃
+    ("filter-cleaning.html", "monthly", "0.8"),  # フィルター定期清掃
     ("handyman.html", "monthly", "0.8"),  # 便利屋
     ("aircon-cleaning-higashiosaka.html", "monthly", "0.8"),  # 東大阪市のエアコンクリーニング（LP）
     ("about.html", "monthly", "0.8"),  # 企業理念
