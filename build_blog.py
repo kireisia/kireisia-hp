@@ -876,8 +876,34 @@ def common_footer():
 </div>"""
 
 
-def cta_section(title, lead_text):
-    """記事末のお問い合わせCTAセクション（{root}入り）"""
+# 記事の一番下の見積もり案内を、カテゴリに合わせて切り替えるための対応表
+# カテゴリ名（content/blog-categories/ の name と同じ文字）→（サービス名, 詳しいページ）
+# ここに無いカテゴリの記事は、DEFAULT_CTA_SERVICE の案内になる（サービスのリンクは出さない）
+CTA_SERVICES = {
+    "洗濯機": ("洗濯機クリーニング", "washing-machine-cleaning.html"),
+    "浴室・水回り": ("水回りクリーニング", "water-cleaning.html"),
+    "エアコン": ("エアコンクリーニング", "aircon-cleaning.html"),
+}
+DEFAULT_CTA_SERVICE = "エアコンクリーニング"
+
+
+def article_cta(category):
+    """記事のカテゴリに合う見積もり案内（{root}入り）を返す"""
+    service, page = CTA_SERVICES.get(category, (DEFAULT_CTA_SERVICE, None))
+    return cta_section(
+        f"{service}のご相談・お見積り",
+        "お見積り・ご相談は無料です。お気軽にどうぞ。",
+        (f"{service}の料金・作業内容を見る", page) if page else None,
+    )
+
+
+def cta_section(title, lead_text, service_link=None):
+    """記事末のお問い合わせCTAセクション（{root}入り）。service_link は（文字, ページ）"""
+    service_html = ""
+    if service_link:
+        label, page = service_link
+        service_html = f"""
+    <p class="mt-6 text-sm"><a href="{{root}}{page}" class="text-primary-dark font-bold underline hover:text-primary">{html.escape(label)}</a></p>"""
     return f"""<section class="py-16 sm:py-20 bg-gradient-to-br from-primary-light via-white to-primary-50">
   <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
     <h2 class="font-display font-bold text-2xl sm:text-3xl text-text-main mb-4">{html.escape(title)}</h2>
@@ -890,7 +916,7 @@ def cta_section(title, lead_text):
         <svg class="w-5 h-5 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
         お問い合わせフォーム
       </a>
-    </div>
+    </div>{service_html}
   </div>
 </section>"""
 
@@ -1127,10 +1153,7 @@ def render_article_page(article):
     head = common_head_styles().format(root=root)
     header = common_header().format(root=root)
     footer = common_footer().format(root=root)
-    cta = cta_section(
-        "エアコンクリーニングのご相談・お見積り",
-        "お見積り・ご相談は無料です。お気軽にどうぞ。",
-    ).format(root=root)
+    cta = article_cta(article["category"]).format(root=root)
 
     page = f"""<!DOCTYPE html>
 <html lang="ja">
