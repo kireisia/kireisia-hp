@@ -40,7 +40,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Noto+Serif+JP:wght@500;700;900&family=Roboto:ital,wght@0,700;0,900;1,700;1,900&display=swap" rel="stylesheet">
   <!-- Tailwind v4 CDN：マイナーまでバージョン固定（破壊的変更回避・knowledge 02-tech-stack準拠） -->
-  <link rel="stylesheet" href="css/home.css?v=0180cace8d">
+  <link rel="stylesheet" href="css/home.css?v=3778d2f9aa">
   <style>
     @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
     @keyframes pulse-ring { 0%{transform:scale(1);opacity:.5} 100%{transform:scale(1.4);opacity:0} }
@@ -471,6 +471,25 @@
   </div>
 </section>
 
+<!-- 入口：ご家庭／法人・店舗（新しいサービスが増えても、ここには足さずサービス一覧・法人のページに足す） -->
+<section class="bg-white pb-14 sm:pb-20">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="mb-6 sm:mb-8 text-center font-display font-bold text-2xl sm:text-3xl text-text-main">ご依頼の内容から選ぶ</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+      <div class="rounded-2xl bg-white ring-1 ring-border p-5 sm:p-6">
+        <h3 class="mb-4 text-center font-display font-bold text-lg sm:text-xl text-text-main">ご家庭のお客様</h3>
+        <div class="grid grid-cols-2 gap-2.5"><a href="aircon-cleaning.html" class="flex items-center justify-center text-center min-h-[3.75rem] px-2 rounded-xl bg-primary-dark hover:bg-primary text-white font-bold text-sm sm:text-base leading-snug transition-colors">エアコン<br>クリーニング</a><a href="washing-machine-cleaning.html" class="flex items-center justify-center text-center min-h-[3.75rem] px-2 rounded-xl bg-primary-dark hover:bg-primary text-white font-bold text-sm sm:text-base leading-snug transition-colors">洗濯機<br>クリーニング</a></div>
+        <div class="mt-2 divide-y divide-border"><a href="water-cleaning.html" class="flex items-center justify-between gap-2 px-1 py-3.5 text-sm sm:text-base font-bold text-text-main hover:text-primary transition-colors"><span>水回りクリーニング</span><span class="text-primary" aria-hidden="true">→</span></a><a href="service.html#services" class="flex items-center justify-between gap-2 px-1 py-3.5 text-sm sm:text-base font-bold text-text-main hover:text-primary transition-colors"><span>ハウスクリーニング・その他</span><span class="text-primary" aria-hidden="true">→</span></a></div>
+      </div>
+      <div class="rounded-2xl bg-white ring-1 ring-border p-5 sm:p-6">
+        <h3 class="mb-4 text-center font-display font-bold text-lg sm:text-xl text-text-main">法人・店舗のお客様</h3>
+        <div class="grid grid-cols-2 gap-2.5"><a href="daily-cleaning.html" class="flex items-center justify-center text-center min-h-[3.75rem] px-2 rounded-xl bg-primary-dark hover:bg-primary text-white font-bold text-sm sm:text-base leading-snug transition-colors">日常清掃・<br>巡回清掃</a><a href="business-aircon-cleaning.html" class="flex items-center justify-center text-center min-h-[3.75rem] px-2 rounded-xl bg-primary-dark hover:bg-primary text-white font-bold text-sm sm:text-base leading-snug transition-colors">業務用エアコン<br>クリーニング</a></div>
+        <div class="mt-2 divide-y divide-border"><a href="building-maintenance.html" class="flex items-center justify-between gap-2 px-1 py-3.5 text-sm sm:text-base font-bold text-text-main hover:text-primary transition-colors"><span>床洗浄・ビルメンテナンス</span><span class="text-primary" aria-hidden="true">→</span></a><a href="business-cleaning.html" class="flex items-center justify-between gap-2 px-1 py-3.5 text-sm sm:text-base font-bold text-text-main hover:text-primary transition-colors"><span>その他の法人・店舗向け清掃</span><span class="text-primary" aria-hidden="true">→</span></a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 
 <!-- ============================================
      セクション間の繋ぎ目デザイン（実績バッジ→会社紹介）
@@ -530,10 +549,6 @@
     <div class="text-base text-text-sub leading-relaxed max-w-2xl mx-auto space-y-4 mb-8">
       <p>大阪・京都・兵庫・奈良を中心に、<br>エアコン・洗濯機・水回りのクリーニングから、<br>マンション・店舗・ホテルの清掃まで<br class="sm:hidden">幅広く対応しています。</p>
       <p>研修を受けた自社スタッフが、<br class="sm:hidden">丁寧に施工いたします。</p>
-    </div>
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-xl mx-auto mb-10 sm:mb-12">
-      <a href="business-cleaning.html" class="flex items-center justify-center gap-2 bg-white hover:bg-primary-50 text-primary-dark font-bold text-sm sm:text-base px-5 py-3.5 rounded-full ring-1 ring-primary/40 hover:ring-primary transition-colors">法人・店舗向けサービス<span aria-hidden="true">→</span></a>
-      <a href="daily-cleaning.html#price" class="flex items-center justify-center gap-2 bg-white hover:bg-primary-50 text-primary-dark font-bold text-sm sm:text-base px-5 py-3.5 rounded-full ring-1 ring-primary/40 hover:ring-primary transition-colors">日常清掃・巡回清掃の料金<span aria-hidden="true">→</span></a>
     </div>
     <!-- チーム写真：ゴールド/水色グラデ枠＋プレミアムシャドウ -->
     <div class="max-w-2xl mx-auto relative">
