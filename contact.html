@@ -217,6 +217,7 @@
           <label class="cf-choice"><input type="checkbox" name="お問い合わせの種類" value="窓用エアコン">窓用エアコン</label>
           <label class="cf-choice"><input type="checkbox" name="お問い合わせの種類" value="エアコンの種類が分からない">エアコンの種類が分からない</label>
           <label class="cf-choice"><input type="checkbox" name="お問い合わせの種類" value="業務用エアコン">業務用エアコン</label>
+          <label class="cf-choice"><input type="checkbox" name="お問い合わせの種類" value="フィルター清掃（業務用エアコン）">フィルター清掃（業務用エアコン）</label>
           <label class="cf-choice"><input type="checkbox" name="お問い合わせの種類" value="縦型洗濯機">縦型洗濯機</label>
           <label class="cf-choice"><input type="checkbox" name="お問い合わせの種類" value="ドラム式洗濯機">ドラム式洗濯機</label>
           <label class="cf-choice"><input type="checkbox" name="お問い合わせの種類" value="水回りクリーニング（キッチン・換気扇・トイレ・浴室・洗面所）">水回りクリーニング（キッチン・換気扇・トイレ・浴室・洗面所）</label>
@@ -232,6 +233,7 @@
           <label class="cf-choice"><input type="checkbox" name="お問い合わせの種類" value="オフィス清掃">オフィス清掃</label>
           <label class="cf-choice"><input type="checkbox" name="お問い合わせの種類" value="定期清掃">定期清掃</label>
           <label class="cf-choice"><input type="checkbox" name="お問い合わせの種類" value="床洗浄・ワックス">床洗浄・ワックス</label>
+          <label class="cf-choice"><input type="checkbox" name="お問い合わせの種類" value="建物の簡易点検">建物の簡易点検</label>
           <label class="cf-choice"><input type="checkbox" name="お問い合わせの種類" value="その他">その他</label>
           <p class="cf-help">あてはまるものを選んでください（いくつでも）。エアコンの種類が分からなくても大丈夫です。メーカー名や型番から当社で確認いたします。</p>
         </div>
@@ -608,14 +610,14 @@
     const AIR = ['エアコン', '法人・店舗'];
     const FIELD_ONLY = { 'エアコンのメーカー・型番': AIR, '会社名・店舗名': ['空室清掃', '法人・店舗'] };
     const FIELD_HIDE = { 'ご依頼の区分': ['法人・店舗'] };
-    const BUILDING = ['日常清掃', 'マンション巡回清掃', 'オフィス清掃', '定期清掃', '床洗浄・ワックス'];
+    const BUILDING = ['日常清掃', 'マンション巡回清掃', 'オフィス清掃', '定期清掃', '床洗浄・ワックス', '建物の簡易点検'];
     // 選択肢の頭の文字で見分ける（「水回りクリーニング（…）」なども当てはまる）
     const KIND = {
-      'エアコン': ['通常エアコン', 'お掃除機能付きエアコン', '窓用エアコン', 'エアコンの種類が分からない', '業務用エアコン'],
+      'エアコン': ['通常エアコン', 'お掃除機能付きエアコン', '窓用エアコン', 'エアコンの種類が分からない', '業務用エアコン', 'フィルター清掃'],
       '洗濯機': ['縦型洗濯機', 'ドラム式洗濯機'],
       '水回り': ['水回り'],
       '空室清掃': ['空室清掃'],
-      '法人・店舗': ['業務用エアコン', '空室清掃', '店舗清掃', '水回り', 'その他'].concat(BUILDING),
+      '法人・店舗': ['業務用エアコン', 'フィルター清掃', '空室清掃', '店舗清掃', '水回り', 'その他'].concat(BUILDING),
       'その他': ['ソファ・マットレス', 'カーペット洗浄', '窓・サッシ・ベランダ', '壁紙再生コーティング', '光触媒コーティング', 'その他']
     };
     const CONTENT_ONLY = { '完全分解洗浄を希望': AIR, '完全分解が必要か相談したい': AIR, 'クリーニングと修理のどちらが必要か相談したい': AIR };
