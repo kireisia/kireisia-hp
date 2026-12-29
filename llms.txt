@@ -23,7 +23,7 @@
 - 奈良県: 奈良市・生駒市・香芝市・大和郡山市・天理市・橿原市・大和高田市 他
 
 # サイト構成（複数ページ＋お役立ちブログ）
-- トップページ: https://www.kireisia.co.jp/index.html
+- トップページ: https://www.kireisia.co.jp/
 - サービス一覧: https://www.kireisia.co.jp/service.html
 - エアコンクリーニング（料金表・完全分解・作業時間・業務用・よくある質問）: https://www.kireisia.co.jp/aircon-cleaning.html
 - 洗濯機クリーニング（縦型・ドラム式の料金・作業時間・分解洗浄・よくある質問）: https://www.kireisia.co.jp/washing-machine-cleaning.html

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://www.kireisia.co.jp/index.html</loc>
+    <loc>https://www.kireisia.co.jp/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
@@ -20,31 +20,31 @@
   </url>
   <url>
     <loc>https://www.kireisia.co.jp/washing-machine-cleaning.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.kireisia.co.jp/water-cleaning.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.kireisia.co.jp/sofa-cleaning.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.kireisia.co.jp/mattress-cleaning.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.kireisia.co.jp/wall-coating.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -79,12 +79,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.kireisia.co.jp/mansion-aircon-cleaning.html</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://www.kireisia.co.jp/vacant-cleaning.html</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
@@ -110,7 +104,7 @@
   </url>
   <url>
     <loc>https://www.kireisia.co.jp/window-balcony-cleaning.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -140,19 +134,19 @@
   </url>
   <url>
     <loc>https://www.kireisia.co.jp/handyman.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.kireisia.co.jp/aircon-cleaning-higashiosaka.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.kireisia.co.jp/about.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -164,7 +158,7 @@
   </url>
   <url>
     <loc>https://www.kireisia.co.jp/blog.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -176,7 +170,7 @@
   </url>
   <url>
     <loc>https://www.kireisia.co.jp/privacy.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>

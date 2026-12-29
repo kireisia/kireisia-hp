@@ -21,6 +21,7 @@ import json
 import os
 import re
 import shutil
+import subprocess
 import sys
 from datetime import datetime
 
@@ -54,7 +55,6 @@ MAIN_PAGES = [
     ("hotel-cleaning.html", "monthly", "0.8"),  # ホテル・宿泊施設の清掃
     ("care-facility-cleaning.html", "monthly", "0.8"),  # 介護施設の清掃
     ("business-partnership.html", "monthly", "0.7"),  # 清掃業務の提携相談
-    ("mansion-aircon-cleaning.html", "monthly", "0.7"),  # マンションのエアコンクリーニング一斉受付
     ("vacant-cleaning.html", "monthly", "0.8"),  # 空室清掃
     ("shop-cleaning.html", "monthly", "0.8"),  # 店舗清掃
     ("photocatalyst-coating.html", "monthly", "0.8"),  # 光触媒コーティング
@@ -731,11 +731,11 @@ def common_header():
     return """<header class="sticky top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm border-b border-border">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex items-center justify-between h-16 sm:h-18">
-      <a href="{root}index.html" class="flex items-center -ml-4 sm:-ml-6 lg:-ml-8">
+      <a href="/" class="flex items-center -ml-4 sm:-ml-6 lg:-ml-8">
         <img src="{root}images/logo-transparent.png" alt="キレイシア" class="h-10 sm:h-12 w-auto">
       </a>
       <nav class="hidden md:flex items-center gap-3 lg:gap-5" role="navigation">
-        <a href="{root}index.html" class="text-xs lg:text-sm text-text-main hover:text-primary font-medium transition-colors">HOME</a>
+        <a href="/" class="text-xs lg:text-sm text-text-main hover:text-primary font-medium transition-colors">HOME</a>
         <a href="{root}service.html" class="text-xs lg:text-sm text-text-main hover:text-primary font-medium transition-colors">サービス一覧</a>
         <a href="{root}about.html" class="text-xs lg:text-sm text-text-main hover:text-primary font-medium transition-colors">企業理念</a>
         <a href="{root}company.html" class="text-xs lg:text-sm text-text-main hover:text-primary font-medium transition-colors">会社概要</a>
@@ -759,7 +759,7 @@ def common_header():
   </div>
   <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-border">
     <nav class="px-4 py-4 space-y-3">
-      <a href="{root}index.html" class="block text-sm text-text-main hover:text-primary py-1">HOME</a>
+      <a href="/" class="block text-sm text-text-main hover:text-primary py-1">HOME</a>
       <a href="{root}service.html" class="block text-sm text-text-main hover:text-primary py-1">サービス一覧</a>
       <a href="{root}about.html" class="block text-sm text-text-main hover:text-primary py-1">企業理念</a>
       <a href="{root}company.html" class="block text-sm text-text-main hover:text-primary py-1">会社概要</a>
@@ -789,7 +789,7 @@ def common_footer():
       <div>
         <h4 class="font-display font-bold text-base mb-4 text-primary">ページ一覧</h4>
         <ul class="space-y-2 text-sm text-white/80">
-          <li><a href="{root}index.html" class="hover:text-primary transition-colors">HOME</a></li>
+          <li><a href="/" class="hover:text-primary transition-colors">HOME</a></li>
           <li><a href="{root}service.html" class="hover:text-primary transition-colors">サービス一覧</a></li>
           <li><a href="{root}about.html" class="hover:text-primary transition-colors">企業理念</a></li>
           <li><a href="{root}company.html" class="hover:text-primary transition-colors">会社概要</a></li>
@@ -1184,7 +1184,7 @@ def render_article_page(article):
 
   <nav class="text-xs text-text-light mb-6" aria-label="パンくずリスト">
     <ol class="flex flex-wrap items-center gap-1">
-      <li><a href="{root}index.html" class="hover:text-primary">HOME</a></li>
+      <li><a href="/" class="hover:text-primary">HOME</a></li>
       <li aria-hidden="true">›</li>
       <li><a href="{root}blog.html" class="hover:text-primary">ブログ</a></li>
       <li aria-hidden="true">›</li>
@@ -1311,7 +1311,7 @@ def render_case_page(article):
 
   <nav class="text-xs text-text-light mb-6" aria-label="パンくずリスト">
     <ol class="flex flex-wrap items-center gap-1">
-      <li><a href="{root}index.html" class="hover:text-primary">HOME</a></li>
+      <li><a href="/" class="hover:text-primary">HOME</a></li>
       <li aria-hidden="true">›</li>
       <li><a href="{root}blog.html" class="hover:text-primary">ブログ</a></li>
       <li aria-hidden="true">›</li>
@@ -1618,6 +1618,63 @@ def render_list_page(articles):
 # ============================================================
 
 
+def page_url(file_name):
+    """ページの正式なURL。トップページは index.html を付けない"""
+    return SITE_BASE + "/" + ("" if file_name == "index.html" else file_name)
+
+
+def page_main_text(source):
+    """
+    更新日を決めるために、ページの本文だけを取り出す。
+    上のメニュー・一番下のフッター・見た目のファイルの番号（?v=）は全ページ同時に変わるため、
+    本文の更新とは数えない。
+    """
+    source = re.sub(r"<(header|footer|style)\b.*?</\1>", "", source, flags=re.S)
+    source = re.sub(r"\?v=[0-9a-zA-Z]+", "", source)
+    source = re.sub(r'href="/?index\.html"', 'href="/"', source)
+    return re.sub(r"\s+", " ", source)
+
+
+def committed_page(file_name):
+    """記録済み（最後のコミット）のページの中身。無い・調べられない時は None"""
+    try:
+        done = subprocess.run(
+            ["git", "show", f"HEAD:{file_name}"], cwd=BASE_DIR, capture_output=True
+        )
+    except OSError:
+        return None
+    return done.stdout.decode("utf-8", "replace") if done.returncode == 0 else None
+
+
+def page_lastmod(file_name, previous, today):
+    """
+    主要ページの更新日。本文が変わった時だけ今日にし、変わっていなければ前の日付を残す
+    （直していないページまで今日にすると、検索エンジンが更新日を信用しなくなるため）。
+    """
+    old_date = previous.get(page_url(file_name))
+    before = committed_page(file_name)
+    if old_date is None or before is None:
+        return old_date or today
+    try:
+        with open(os.path.join(BASE_DIR, file_name), encoding="utf-8") as f:
+            now = f.read()
+    except OSError:
+        return old_date
+    return old_date if page_main_text(now) == page_main_text(before) else today
+
+
+def previous_lastmods():
+    """今ある sitemap.xml の {URL: 更新日}"""
+    try:
+        with open(SITEMAP_PATH, encoding="utf-8") as f:
+            text = f.read()
+    except OSError:
+        return {}
+    return dict(
+        re.findall(r"<loc>([^<]+)</loc>\s*<lastmod>(\d{4}-\d{2}-\d{2})</lastmod>", text)
+    )
+
+
 def build_sitemap_xml(articles):
     """
     主要ページ＋公開済みブログ記事のURLを集めて sitemap.xml の文字列を作る。
@@ -1627,18 +1684,20 @@ def build_sitemap_xml(articles):
 
     戻り値: sitemap.xml の中身（文字列）
     """
-    # 主要ページの最終更新日は「ビルドした今日の日付」とする
+    # 主要ページの更新日は page_lastmod() が決める（本文が変わったページだけ今日になる）
     today = datetime.now().strftime("%Y-%m-%d")
+    previous = previous_lastmods()
 
     url_blocks = []
 
     # --- 主要ページ（固定リスト） ---
     for file_name, changefreq, priority in MAIN_PAGES:
-        loc = f"{SITE_BASE}/{file_name}"
+        loc = page_url(file_name)
+        lastmod = page_lastmod(file_name, previous, today)
         url_blocks.append(
             "  <url>\n"
             f"    <loc>{html.escape(loc)}</loc>\n"
-            f"    <lastmod>{today}</lastmod>\n"
+            f"    <lastmod>{lastmod}</lastmod>\n"
             f"    <changefreq>{changefreq}</changefreq>\n"
             f"    <priority>{priority}</priority>\n"
             "  </url>"
