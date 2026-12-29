@@ -40,7 +40,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Noto+Serif+JP:wght@500;700;900&family=Roboto:ital,wght@0,700;0,900;1,700;1,900&display=swap" rel="stylesheet">
   <!-- Tailwind v4 CDN：マイナーまでバージョン固定（破壊的変更回避・knowledge 02-tech-stack準拠） -->
-  <link rel="stylesheet" href="css/home.css?v=356f1adfc8">
+  <link rel="stylesheet" href="css/home.css?v=a88decde56">
   <style>
     @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
     @keyframes pulse-ring { 0%{transform:scale(1);opacity:.5} 100%{transform:scale(1.4);opacity:0} }
@@ -540,12 +540,13 @@
     </h2>
     <!-- グラデ区切り線（プライマリ色のソフトグラデ） -->
     <div class="w-20 sm:w-24 h-0.5 bg-gradient-to-r from-transparent via-primary to-transparent mx-auto rounded-full mb-8"></div>
-    <div class="text-sm sm:text-base text-text-sub leading-relaxed max-w-3xl mx-auto space-y-4 mb-10 sm:mb-12">
-      <p>当社は、大阪・京都・兵庫・奈良を中心にハウスクリーニングを行っています。<br>エアコンクリーニングや洗濯機クリーニングをはじめ、ご自宅の清掃から、<br class="hidden sm:block">店舗・ホテル・施設のクリーニングまで幅広く対応。</p>
-      <p>プロの技術で、隅々まで丁寧に清掃し、快適な空間をお届けします。<br>「掃除が気になるなる」「エアコンの汚れを何とかしたい」<br class="hidden sm:block">そんなお悩みは、ぜひ当社にお任せください！</p>
-      <p>お客様のご要望に合わせた最適なプランをご提案し、安心・安全なクリーニングサービスをご提供いたします。</p>
-      <p><a href="business-cleaning.html" class="inline-flex items-center gap-1 text-primary-dark font-bold underline hover:text-primary">法人・店舗のお客様向けのページはこちら</a></p>
-      <p><a href="daily-cleaning.html" class="inline-flex items-center gap-1 text-primary-dark font-bold underline hover:text-primary">マンション・オフィスの日常清掃はこちら</a></p>
+    <div class="text-base text-text-sub leading-relaxed max-w-2xl mx-auto space-y-4 mb-8">
+      <p>大阪・京都・兵庫・奈良を中心に、<br>エアコン・洗濯機・水回りのクリーニングから、<br>マンション・店舗・ホテルの清掃まで<br class="sm:hidden">幅広く対応しています。</p>
+      <p>研修を受けた自社スタッフが、<br class="sm:hidden">丁寧に施工いたします。</p>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-xl mx-auto mb-10 sm:mb-12">
+      <a href="business-cleaning.html" class="flex items-center justify-center gap-2 bg-white hover:bg-primary-50 text-primary-dark font-bold text-sm sm:text-base px-5 py-3.5 rounded-full ring-1 ring-primary/40 hover:ring-primary transition-colors">法人・店舗向けサービス<span aria-hidden="true">→</span></a>
+      <a href="daily-cleaning.html#price" class="flex items-center justify-center gap-2 bg-white hover:bg-primary-50 text-primary-dark font-bold text-sm sm:text-base px-5 py-3.5 rounded-full ring-1 ring-primary/40 hover:ring-primary transition-colors">日常清掃・巡回清掃の料金<span aria-hidden="true">→</span></a>
     </div>
     <!-- チーム写真：ゴールド/水色グラデ枠＋プレミアムシャドウ -->
     <div class="max-w-2xl mx-auto relative">
