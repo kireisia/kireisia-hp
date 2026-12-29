@@ -40,7 +40,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Noto+Serif+JP:wght@500;700;900&family=Roboto:ital,wght@0,700;0,900;1,700;1,900&display=swap" rel="stylesheet">
   <!-- Tailwind v4 CDN：マイナーまでバージョン固定（破壊的変更回避・knowledge 02-tech-stack準拠） -->
-  <link rel="stylesheet" href="css/home.css?v=a88decde56">
+  <link rel="stylesheet" href="css/home.css?v=df1829059d">
   <style>
     @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
     @keyframes pulse-ring { 0%{transform:scale(1);opacity:.5} 100%{transform:scale(1.4);opacity:0} }
@@ -116,6 +116,8 @@
     .medal-inner{box-shadow:inset 0 3px 8px rgba(0,0,0,.22),inset 0 -2px 3px rgba(255,255,255,.7),0 0 0 2px rgba(255,255,255,.55)}
     .medal-inner::after{content:"";position:absolute;inset:6%;border-radius:50%;border:1px dashed rgba(0,0,0,.10);pointer-events:none}
     .medal-ribbon{padding:6px 20px;background-blend-mode:normal}
+    /* スマホで3つ横に並べる時、リボンが重ならないようにする */
+    @media (max-width:639px){.medal-ribbon-3{padding:5px 10px;letter-spacing:0;font-size:min(2.7vw,10px);white-space:nowrap}}
     .ribbon-gold{background:linear-gradient(180deg,rgba(255,255,255,.35) 0,rgba(255,255,255,0) 50%),linear-gradient(180deg,#F5C842 0%,#E89B12 50%,#A06808 100%)}
     .ribbon-blue{background:linear-gradient(180deg,rgba(255,255,255,.25) 0,rgba(255,255,255,0) 50%),linear-gradient(180deg,#4A6AAE 0%,#152D6B 50%,#12275A 100%)}
     .ribbon-silver{background:linear-gradient(180deg,rgba(255,255,255,.4) 0,rgba(255,255,255,0) 50%),linear-gradient(180deg,#E8E8EC 0%,#A8A8B0 50%,#707078 100%)}
@@ -402,70 +404,55 @@
 </section>
 
 <!-- ============================================
-     ②' 実績バー（4種・FV写真下端にオーバーラップ／浮遊感）
+     ②' 実績バー（3種・FV写真下端にオーバーラップ／浮遊感）
      ============================================ -->
 <section data-reveal class="relative -mt-20 sm:-mt-32 lg:-mt-44 z-10 px-3 sm:px-6 lg:px-8 pb-10 sm:pb-14 lg:pb-16">
   <div class="max-w-6xl mx-auto">
-    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-4 lg:gap-6">
+    <div class="grid grid-cols-3 gap-1 sm:gap-6 lg:gap-8 max-w-3xl mx-auto">
       <!-- 1. エアコン7,000台以上 / ゴールドメダル -->
       <div class="stat-card relative text-center hover:-translate-y-1.5 transition-all duration-300" style="--stagger:0s">
-        <div class="relative w-24 h-24 sm:w-32 sm:h-32 lg:w-40 lg:h-40 mx-auto">
+        <div class="relative w-[min(21vw,5.25rem)] h-[min(21vw,5.25rem)] sm:w-32 sm:h-32 lg:w-40 lg:h-40 mx-auto">
           <span aria-hidden="true" class="medal-sparkle text-sm sm:text-base lg:text-lg -top-1 -right-1">✦</span>
           <span aria-hidden="true" class="medal-sparkle text-xs sm:text-sm -bottom-1 -left-1">✦</span>
           <div class="medal-ring medal-ring-gold w-full h-full">
             <div class="medal-inner medal-inner-gold">
-              <p class="font-display font-black text-2xl sm:text-3xl lg:text-4xl tracking-tighter leading-none stat-num-warm">7,000</p>
+              <p class="font-display font-black text-[min(5vw,1.25rem)] sm:text-3xl lg:text-4xl tracking-tighter leading-none stat-num-warm">7,000</p>
               <p class="text-[10px] sm:text-xs lg:text-sm font-bold text-text-sub mt-1">台以上</p>
             </div>
           </div>
         </div>
-        <span class="medal-ribbon ribbon-gold">エアコン実績</span>
-        <p class="text-[10px] sm:text-xs text-text-sub font-medium mt-2 leading-tight px-1">エアコンクリーニング実績</p>
+        <span class="medal-ribbon medal-ribbon-3 ribbon-gold">エアコン実績</span>
+        <p class="text-[10px] sm:text-xs text-text-sub font-medium mt-2 leading-tight px-1">エアコン<br class="sm:hidden">クリーニング実績</p>
       </div>
       <!-- 2. 洗濯機1,000台以上 / 水色メダル -->
       <div class="stat-card relative text-center hover:-translate-y-1.5 transition-all duration-300" style="--stagger:.15s">
-        <div class="relative w-24 h-24 sm:w-32 sm:h-32 lg:w-40 lg:h-40 mx-auto">
+        <div class="relative w-[min(21vw,5.25rem)] h-[min(21vw,5.25rem)] sm:w-32 sm:h-32 lg:w-40 lg:h-40 mx-auto">
           <span aria-hidden="true" class="medal-sparkle text-sm sm:text-base lg:text-lg -top-1 -right-1" style="color:#4A6AAE">✦</span>
           <span aria-hidden="true" class="medal-sparkle text-xs sm:text-sm -bottom-1 -left-1" style="color:#4A6AAE">✦</span>
           <div class="medal-ring medal-ring-blue w-full h-full">
             <div class="medal-inner medal-inner-blue">
-              <p class="font-display font-black text-2xl sm:text-3xl lg:text-4xl tracking-tighter leading-none stat-num-primary">1,000</p>
+              <p class="font-display font-black text-[min(5vw,1.25rem)] sm:text-3xl lg:text-4xl tracking-tighter leading-none stat-num-primary">1,000</p>
               <p class="text-[10px] sm:text-xs lg:text-sm font-bold text-text-sub mt-1">台以上</p>
             </div>
           </div>
         </div>
-        <span class="medal-ribbon ribbon-blue">洗濯機実績</span>
-        <p class="text-[10px] sm:text-xs text-text-sub font-medium mt-2 leading-tight px-1">洗濯機クリーニング実績</p>
+        <span class="medal-ribbon medal-ribbon-3 ribbon-blue">洗濯機実績</span>
+        <p class="text-[10px] sm:text-xs text-text-sub font-medium mt-2 leading-tight px-1">洗濯機<br class="sm:hidden">クリーニング実績</p>
       </div>
       <!-- 3. 出張費無料（一部エリアを除く） / ゴールドメダル -->
       <div class="stat-card relative text-center hover:-translate-y-1.5 transition-all duration-300" style="--stagger:.3s">
-        <div class="relative w-24 h-24 sm:w-32 sm:h-32 lg:w-40 lg:h-40 mx-auto">
+        <div class="relative w-[min(21vw,5.25rem)] h-[min(21vw,5.25rem)] sm:w-32 sm:h-32 lg:w-40 lg:h-40 mx-auto">
           <span aria-hidden="true" class="medal-sparkle text-sm sm:text-base lg:text-lg -top-1 -right-1">✦</span>
           <span aria-hidden="true" class="medal-sparkle text-xs sm:text-sm -bottom-1 -left-1">✦</span>
           <div class="medal-ring medal-ring-gold w-full h-full">
             <div class="medal-inner medal-inner-gold">
               <p class="text-[10px] sm:text-xs lg:text-sm font-bold text-text-sub mb-1">出張費</p>
-              <p class="font-display font-black text-2xl sm:text-3xl lg:text-4xl tracking-tighter leading-none stat-num-warm">無料</p>
+              <p class="font-display font-black text-[min(5vw,1.25rem)] sm:text-3xl lg:text-4xl tracking-tighter leading-none stat-num-warm">無料</p>
             </div>
           </div>
         </div>
-        <span class="medal-ribbon ribbon-gold">出張・お見積り</span>
-        <p class="text-[10px] sm:text-xs text-text-sub font-medium mt-2 leading-tight px-1">出張費・お見積りは無料<br><span class="text-text-light">（一部エリアを除く）</span></p>
-      </div>
-      <!-- 4. 大阪府ランキング2位 / シルバーメダル -->
-      <div class="stat-card relative text-center hover:-translate-y-1.5 transition-all duration-300" style="--stagger:.45s">
-        <div class="relative w-24 h-24 sm:w-32 sm:h-32 lg:w-40 lg:h-40 mx-auto">
-          <span aria-hidden="true" class="medal-sparkle text-sm sm:text-base lg:text-lg -top-1 -right-1" style="color:#E8E8EC">✦</span>
-          <span aria-hidden="true" class="medal-sparkle text-xs sm:text-sm -bottom-1 -left-1" style="color:#E8E8EC">✦</span>
-          <div class="medal-ring medal-ring-silver w-full h-full">
-            <div class="medal-inner medal-inner-silver">
-              <p class="font-display font-black text-3xl sm:text-4xl lg:text-5xl tracking-tighter leading-none text-zinc-700">2<span class="text-xs sm:text-sm font-bold text-text-sub ml-0.5">位</span></p>
-            </div>
-          </div>
-        </div>
-        <span class="medal-ribbon ribbon-silver">大阪府ランキング</span>
-        <p class="text-[10px] sm:text-xs text-text-sub font-medium mt-2 leading-tight px-1">洗濯槽・洗濯機クリーニング 大阪府ランキング</p>
-        <p class="text-[9px] sm:text-[10px] text-text-light mt-1 leading-tight">（2023年3月）</p>
+        <span class="medal-ribbon medal-ribbon-3 ribbon-gold">出張・お見積り</span>
+        <p class="text-[10px] sm:text-xs text-text-sub font-medium mt-2 leading-tight px-1">出張費・<br class="sm:hidden">お見積りは無料<br><span class="text-text-light whitespace-nowrap">（一部エリアを除く）</span></p>
       </div>
     </div>
     <!-- 実績バッジの下に説明文（FV上半分から移動） -->
