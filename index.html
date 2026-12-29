@@ -40,7 +40,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Noto+Serif+JP:wght@500;700;900&family=Roboto:ital,wght@0,700;0,900;1,700;1,900&display=swap" rel="stylesheet">
   <!-- Tailwind v4 CDN：マイナーまでバージョン固定（破壊的変更回避・knowledge 02-tech-stack準拠） -->
-  <link rel="stylesheet" href="css/home.css?v=3778d2f9aa">
+  <link rel="stylesheet" href="css/home.css?v=26f1d1b4d8">
   <style>
     @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
     @keyframes pulse-ring { 0%{transform:scale(1);opacity:.5} 100%{transform:scale(1.4);opacity:0} }
@@ -373,7 +373,7 @@
         <span class="block text-4xl sm:text-6xl lg:text-7xl mb-2 sm:mb-4 hero-fade-2">
           <span class="text-primary">キレイ</span>の<span class="text-text-main">力</span>で
         </span>
-        <span class="block text-3xl sm:text-5xl lg:text-6xl pl-6 sm:pl-12 lg:pl-20 hero-fade-3">
+        <span class="block text-3xl max-[359px]:text-[1.6rem] whitespace-nowrap sm:text-5xl lg:text-6xl pl-6 max-[359px]:pl-3 sm:pl-12 lg:pl-20 hero-fade-3">
           暮らしに <span class="text-warm">シアわせ</span>を
         </span>
       </span>
@@ -646,15 +646,15 @@
       <div class="bg-white rounded-lg shadow-md ring-1 ring-border px-4 sm:px-6 py-6 sm:py-8">
         <p class="text-center text-xs font-bold text-text-light tracking-widest mb-5">対応メーカー</p>
         <div class="grid grid-cols-3 gap-4 sm:gap-6 items-center justify-items-center">
-          <div class="w-28 h-12 sm:w-40 sm:h-14 flex items-center justify-center"><img src="images/maker-daikin.png" alt="DAIKIN" class="max-w-full max-h-full object-contain"></div>
-          <div class="w-28 h-12 sm:w-40 sm:h-14 flex items-center justify-center"><img src="images/maker-panasonic.png" alt="Panasonic" class="max-w-full max-h-full object-contain"></div>
-          <div class="w-28 h-12 sm:w-40 sm:h-14 flex items-center justify-center"><img src="images/maker-mitsubishi.png" alt="三菱電機 MITSUBISHI ELECTRIC" class="max-w-full max-h-full object-contain"></div>
-          <div class="w-28 h-12 sm:w-40 sm:h-14 flex items-center justify-center"><img src="images/maker-hitachi.png" alt="HITACHI" class="max-w-full max-h-full object-contain"></div>
-          <div class="w-28 h-12 sm:w-40 sm:h-14 flex items-center justify-center"><img src="images/maker-toshiba.png" alt="TOSHIBA" class="max-w-full max-h-full object-contain"></div>
-          <div class="w-28 h-12 sm:w-40 sm:h-14 flex items-center justify-center"><img src="images/maker-sharp.png" alt="SHARP" class="max-w-full max-h-full object-contain"></div>
-          <div class="w-28 h-12 sm:w-40 sm:h-14 flex items-center justify-center"><img src="images/maker-iris.png" alt="アイリスオーヤマ IRIS OHYAMA" class="max-w-full max-h-full object-contain"></div>
-          <div class="w-28 h-12 sm:w-40 sm:h-14 flex items-center justify-center"><img src="images/maker-fujitsu.png" alt="FUJITSU 富士通" class="max-w-full max-h-full object-contain"></div>
-          <div class="w-28 h-12 sm:w-40 sm:h-14 flex items-center justify-center"><span class="text-lg sm:text-2xl font-bold text-text-light tracking-wide">etc...</span></div>
+          <div class="w-full max-w-28 h-12 sm:max-w-40 sm:h-14 flex items-center justify-center"><img src="images/maker-daikin.png" alt="DAIKIN" class="max-w-full max-h-full object-contain"></div>
+          <div class="w-full max-w-28 h-12 sm:max-w-40 sm:h-14 flex items-center justify-center"><img src="images/maker-panasonic.png" alt="Panasonic" class="max-w-full max-h-full object-contain"></div>
+          <div class="w-full max-w-28 h-12 sm:max-w-40 sm:h-14 flex items-center justify-center"><img src="images/maker-mitsubishi.png" alt="三菱電機 MITSUBISHI ELECTRIC" class="max-w-full max-h-full object-contain"></div>
+          <div class="w-full max-w-28 h-12 sm:max-w-40 sm:h-14 flex items-center justify-center"><img src="images/maker-hitachi.png" alt="HITACHI" class="max-w-full max-h-full object-contain"></div>
+          <div class="w-full max-w-28 h-12 sm:max-w-40 sm:h-14 flex items-center justify-center"><img src="images/maker-toshiba.png" alt="TOSHIBA" class="max-w-full max-h-full object-contain"></div>
+          <div class="w-full max-w-28 h-12 sm:max-w-40 sm:h-14 flex items-center justify-center"><img src="images/maker-sharp.png" alt="SHARP" class="max-w-full max-h-full object-contain"></div>
+          <div class="w-full max-w-28 h-12 sm:max-w-40 sm:h-14 flex items-center justify-center"><img src="images/maker-iris.png" alt="アイリスオーヤマ IRIS OHYAMA" class="max-w-full max-h-full object-contain"></div>
+          <div class="w-full max-w-28 h-12 sm:max-w-40 sm:h-14 flex items-center justify-center"><img src="images/maker-fujitsu.png" alt="FUJITSU 富士通" class="max-w-full max-h-full object-contain"></div>
+          <div class="w-full max-w-28 h-12 sm:max-w-40 sm:h-14 flex items-center justify-center"><span class="text-lg sm:text-2xl font-bold text-text-light tracking-wide">etc...</span></div>
         </div>
       </div>
     </div>
@@ -797,7 +797,7 @@
     <!-- サービス一覧への誘導 -->
     <div class="text-center mt-10">
       <a href="aircon-cleaning.html" class="inline-flex items-center gap-2 bg-primary hover:bg-primary-dark text-white font-bold px-8 py-3 rounded-full text-sm sm:text-base transition">
-        エアコンクリーニングの詳細・料金を見る
+        <span>エアコンクリーニングの<br class="min-[360px]:hidden">詳細・料金を見る</span>
         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </a>
     </div>
@@ -855,19 +855,19 @@
       </div>
       <div class="grid grid-cols-2 gap-4 sm:gap-6 max-w-3xl mx-auto mb-6">
         <figure class="relative aspect-[4/3] overflow-hidden rounded-xl ring-4 ring-primary-light m-0">
-          <img src="images/home-washer-before.jpg" alt="洗濯機分解クリーニング作業前の洗濯槽の汚れ状態" width="750" height="1334" class="w-full h-full object-cover" loading="lazy" decoding="async">
-          <figcaption class="absolute top-3 left-3 bg-white/95 px-3 py-1 rounded text-sm font-bold text-text-main shadow">before</figcaption>
+          <img src="images/home-washer-before.jpg" alt="洗濯機分解クリーニング作業前の洗濯槽の汚れ状態" width="750" height="1334" class="w-full h-full object-cover object-[50%_20%]" loading="lazy" decoding="async">
+          <figcaption class="sr-only">before</figcaption>
         </figure>
         <figure class="relative aspect-[4/3] overflow-hidden rounded-xl ring-4 ring-primary-light m-0">
-          <img src="images/home-washer-after.jpg" alt="洗濯機分解クリーニング作業後の清潔になった洗濯槽の状態" width="750" height="1334" class="w-full h-full object-cover" loading="lazy" decoding="async">
-          <figcaption class="absolute top-3 left-3 bg-white/95 px-3 py-1 rounded text-sm font-bold text-text-main shadow">after</figcaption>
+          <img src="images/home-washer-after.jpg" alt="洗濯機分解クリーニング作業後の清潔になった洗濯槽の状態" width="750" height="1334" class="w-full h-full object-cover object-[50%_20%]" loading="lazy" decoding="async">
+          <figcaption class="sr-only">after</figcaption>
         </figure>
       </div>
       <p class="text-center text-sm sm:text-base font-bold text-[#E53E3E] leading-relaxed">
-        ご家族の肌に触れるものだから、洗濯機の中まで清潔に。<br>
-        プロの洗濯機クリーニングをぜひご体感ください！
+        ご家族の肌に触れるものだから、<br class="sm:hidden">洗濯機の中まで清潔に。<br>
+        プロの洗濯機クリーニングを<br class="min-[360px]:hidden">ぜひご体感ください！
       </p>
-      <p class="text-center mt-6"><a href="washing-machine-cleaning.html" class="inline-flex items-center gap-2 bg-primary hover:bg-primary-dark text-white font-bold px-8 py-3 rounded-full text-sm sm:text-base transition">洗濯機クリーニングの詳細・料金を見る<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></p>
+      <p class="text-center mt-6"><a href="washing-machine-cleaning.html" class="inline-flex items-center gap-2 bg-primary hover:bg-primary-dark text-white font-bold px-8 py-3 rounded-full text-sm sm:text-base transition"><span>洗濯機クリーニングの<br class="min-[360px]:hidden">詳細・料金を見る</span><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></p>
     </div>
 
     <!-- 水回り5点セット -->
@@ -876,7 +876,7 @@
         <div class="inline-block bg-white px-6 sm:px-10 py-4 sm:py-5 rounded-md border-2 border-text-main shadow-md">
           <h3 class="font-display font-bold text-xl sm:text-2xl lg:text-3xl text-text-main leading-tight">
             気になる水回り<br>
-            5点まるごと徹底クリーニング
+            5点まるごと<br class="min-[360px]:hidden">徹底クリーニング
           </h3>
         </div>
       </div>
@@ -890,7 +890,7 @@
     <!-- 水回りの詳細へ -->
     <div class="text-center mt-10">
       <a href="water-cleaning.html" class="inline-flex items-center gap-2 bg-primary hover:bg-primary-dark text-white font-bold px-8 py-3 rounded-full text-sm sm:text-base transition">
-        水回りクリーニングの詳細・料金を見る
+        <span>水回りクリーニングの<br class="min-[360px]:hidden">詳細・料金を見る</span>
         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </a>
     </div>
@@ -961,7 +961,7 @@
   <div data-reveal class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="text-center mb-10">
       <span class="inline-block text-primary text-sm font-bold tracking-widest uppercase mb-3">SERVICE AREA</span>
-      <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight text-text-main mb-3">対応エリアはどこまでですか？</h2>
+      <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight text-text-main mb-3">対応エリアは<br class="sm:hidden">どこまでですか？</h2>
       <span class="inline-block bg-warm/15 text-warm-dark text-xs sm:text-sm font-bold px-4 py-1.5 rounded-full ring-1 ring-warm/30">対応エリア拡大中！</span>
     </div>
     <!-- Atomic Answer -->
@@ -1023,56 +1023,56 @@
         <div class="space-y-1 text-sm text-white/70">
           <p>〒536-0023</p>
           <p>大阪府大阪市城東区東中浜7丁目2-21</p>
-          <p>TEL：<a href="tel:06-7493-0993" class="hover:text-primary transition-colors">06-7493-0993</a></p>
+          <p>TEL：<a href="tel:06-7493-0993" class="hover:text-[#5BBEE5] transition-colors">06-7493-0993</a></p>
           <p>営業時間：9:00〜20:00</p>
         </div>
       </div>
       <div>
-        <h4 class="font-display font-bold text-base mb-4 text-primary">ページ一覧</h4>
+        <h4 class="font-display font-bold text-base mb-4 text-[#5BBEE5]">ページ一覧</h4>
         <ul class="space-y-2 text-sm text-white/80">
-          <li><a href="index.html" class="hover:text-primary transition-colors">HOME</a></li>
-          <li><a href="service.html" class="hover:text-primary transition-colors">サービス一覧</a></li>
-          <li><a href="about.html" class="hover:text-primary transition-colors">企業理念</a></li>
-          <li><a href="company.html" class="hover:text-primary transition-colors">会社概要</a></li>
-          <li><a href="https://en-gage.net/kireisia_saiyo/" target="_blank" rel="noopener" class="hover:text-primary transition-colors">採用情報</a></li>
-          <li><a href="blog.html" class="hover:text-primary transition-colors">ブログ</a></li>
-          <li><a href="contact.html" class="hover:text-primary transition-colors">お問い合わせ</a></li>
-          <li><a href="privacy.html" class="hover:text-primary transition-colors">プライバシーポリシー</a></li>
-          <li><a href="business-partnership.html" class="hover:text-primary transition-colors">業務提携</a></li>
+          <li><a href="index.html" class="hover:text-[#5BBEE5] transition-colors">HOME</a></li>
+          <li><a href="service.html" class="hover:text-[#5BBEE5] transition-colors">サービス一覧</a></li>
+          <li><a href="about.html" class="hover:text-[#5BBEE5] transition-colors">企業理念</a></li>
+          <li><a href="company.html" class="hover:text-[#5BBEE5] transition-colors">会社概要</a></li>
+          <li><a href="https://en-gage.net/kireisia_saiyo/" target="_blank" rel="noopener" class="hover:text-[#5BBEE5] transition-colors">採用情報</a></li>
+          <li><a href="blog.html" class="hover:text-[#5BBEE5] transition-colors">ブログ</a></li>
+          <li><a href="contact.html" class="hover:text-[#5BBEE5] transition-colors">お問い合わせ</a></li>
+          <li><a href="privacy.html" class="hover:text-[#5BBEE5] transition-colors">プライバシーポリシー</a></li>
+          <li><a href="business-partnership.html" class="hover:text-[#5BBEE5] transition-colors">業務提携</a></li>
         </ul>
       </div>
       <div>
-        <h4 class="font-display font-bold text-base mb-4 text-primary">サービス別のページ</h4>
+        <h4 class="font-display font-bold text-base mb-4 text-[#5BBEE5]">サービス別のページ</h4>
         <ul class="space-y-2 text-sm text-white/80">
-          <li><a href="aircon-cleaning.html" class="hover:text-primary transition-colors">エアコンクリーニング</a></li>
-          <li><a href="business-aircon-cleaning.html" class="hover:text-primary transition-colors">業務用エアコンクリーニング</a></li>
-          <li><a href="washing-machine-cleaning.html" class="hover:text-primary transition-colors">洗濯機クリーニング</a></li>
-          <li><a href="water-cleaning.html" class="hover:text-primary transition-colors">水回りクリーニング</a></li>
-          <li><a href="sofa-cleaning.html" class="hover:text-primary transition-colors">ソファクリーニング</a></li>
-          <li><a href="mattress-cleaning.html" class="hover:text-primary transition-colors">マットレスクリーニング</a></li>
-          <li><a href="wall-coating.html" class="hover:text-primary transition-colors">壁紙再生コーティング</a></li>
-          <li><a href="vacant-cleaning.html" class="hover:text-primary transition-colors">空室清掃</a></li>
-          <li><a href="shop-cleaning.html" class="hover:text-primary transition-colors">店舗清掃</a></li>
-          <li><a href="photocatalyst-coating.html" class="hover:text-primary transition-colors">光触媒コーティング</a></li>
-          <li><a href="carpet-cleaning.html" class="hover:text-primary transition-colors">カーペット洗浄</a></li>
-          <li><a href="window-balcony-cleaning.html" class="hover:text-primary transition-colors">窓・サッシ・ベランダ清掃</a></li>
-          <li><a href="building-maintenance.html" class="hover:text-primary transition-colors">ビルメンテナンス</a></li>
-          <li><a href="daily-cleaning.html" class="hover:text-primary transition-colors">日常清掃・巡回清掃</a></li>
-          <li><a href="handyman.html" class="hover:text-primary transition-colors">便利屋（家具の組み立てなど）</a></li>
-          <li><a href="business-cleaning.html" class="hover:text-primary transition-colors">法人・店舗のお客様へ</a></li>
-          <li><a href="hotel-cleaning.html" class="hover:text-primary transition-colors">ホテル・宿泊施設の清掃</a></li>
-          <li><a href="care-facility-cleaning.html" class="hover:text-primary transition-colors">介護施設の清掃</a></li>
-          <li><a href="aircon-cleaning-higashiosaka.html" class="hover:text-primary transition-colors">東大阪市のエアコンクリーニング</a></li>
+          <li><a href="aircon-cleaning.html" class="hover:text-[#5BBEE5] transition-colors">エアコンクリーニング</a></li>
+          <li><a href="business-aircon-cleaning.html" class="hover:text-[#5BBEE5] transition-colors">業務用エアコンクリーニング</a></li>
+          <li><a href="washing-machine-cleaning.html" class="hover:text-[#5BBEE5] transition-colors">洗濯機クリーニング</a></li>
+          <li><a href="water-cleaning.html" class="hover:text-[#5BBEE5] transition-colors">水回りクリーニング</a></li>
+          <li><a href="sofa-cleaning.html" class="hover:text-[#5BBEE5] transition-colors">ソファクリーニング</a></li>
+          <li><a href="mattress-cleaning.html" class="hover:text-[#5BBEE5] transition-colors">マットレスクリーニング</a></li>
+          <li><a href="wall-coating.html" class="hover:text-[#5BBEE5] transition-colors">壁紙再生コーティング</a></li>
+          <li><a href="vacant-cleaning.html" class="hover:text-[#5BBEE5] transition-colors">空室清掃</a></li>
+          <li><a href="shop-cleaning.html" class="hover:text-[#5BBEE5] transition-colors">店舗清掃</a></li>
+          <li><a href="photocatalyst-coating.html" class="hover:text-[#5BBEE5] transition-colors">光触媒コーティング</a></li>
+          <li><a href="carpet-cleaning.html" class="hover:text-[#5BBEE5] transition-colors">カーペット洗浄</a></li>
+          <li><a href="window-balcony-cleaning.html" class="hover:text-[#5BBEE5] transition-colors">窓・サッシ・ベランダ清掃</a></li>
+          <li><a href="building-maintenance.html" class="hover:text-[#5BBEE5] transition-colors">ビルメンテナンス</a></li>
+          <li><a href="daily-cleaning.html" class="hover:text-[#5BBEE5] transition-colors">日常清掃・巡回清掃</a></li>
+          <li><a href="handyman.html" class="hover:text-[#5BBEE5] transition-colors">便利屋（家具の組み立てなど）</a></li>
+          <li><a href="business-cleaning.html" class="hover:text-[#5BBEE5] transition-colors">法人・店舗のお客様へ</a></li>
+          <li><a href="hotel-cleaning.html" class="hover:text-[#5BBEE5] transition-colors">ホテル・宿泊施設の清掃</a></li>
+          <li><a href="care-facility-cleaning.html" class="hover:text-[#5BBEE5] transition-colors">介護施設の清掃</a></li>
+          <li><a href="aircon-cleaning-higashiosaka.html" class="hover:text-[#5BBEE5] transition-colors">東大阪市のエアコンクリーニング</a></li>
         </ul>
       </div>
       <div>
-        <h4 class="font-display font-bold text-base mb-4 text-primary">お問い合わせ</h4>
+        <h4 class="font-display font-bold text-base mb-4 text-[#5BBEE5]">お問い合わせ</h4>
         <div class="space-y-3">
           <a href="https://page.line.me/?accountId=235yilws" class="inline-flex items-center gap-2 bg-accent hover:bg-accent-dark text-white text-sm font-bold px-4 py-2.5 rounded-full transition-colors">
             <img src="images/line-brand-icon.png" alt="LINE" class="w-6 h-6 rounded">LINEで無料お見積り
           </a>
-          <p class="text-sm text-white/80"><a href="tel:06-7493-0993" class="hover:text-primary transition-colors">📞 06-7493-0993</a></p>
-          <p class="text-sm text-white/80"><a href="contact.html" class="hover:text-primary transition-colors">✉ お問い合わせフォーム</a></p>
+          <p class="text-sm text-white/80"><a href="tel:06-7493-0993" class="hover:text-[#5BBEE5] transition-colors">📞 06-7493-0993</a></p>
+          <p class="text-sm text-white/80"><a href="contact.html" class="hover:text-[#5BBEE5] transition-colors">✉ お問い合わせフォーム</a></p>
         </div>
       </div>
     </div>
