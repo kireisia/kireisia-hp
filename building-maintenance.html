@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Noto+Serif+JP:wght@500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/site.css?v=8cf4c950fd">
+  <link rel="stylesheet" href="css/site.css?v=f3a9225108">
   <style>
     .font-mincho{font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif}
     .line-btn{transition:all .3s cubic-bezier(.25,.46,.45,.94)}
@@ -104,22 +104,31 @@
     <h1 class="font-display font-bold text-[1.6rem] sm:text-4xl lg:text-5xl tracking-tight text-text-main leading-tight">ビルメンテナンス</h1>
     <p class="mt-5 text-sm sm:text-base text-text-sub leading-relaxed">毎日の清掃から、床・窓・エアコン・空室の清掃まで。<br class="hidden sm:inline">建物に必要な清掃を、まとめてご相談いただけます。</p>
     <img src="images/ビルメンテナンス画像.jpg" alt="ビルメンテナンスのイメージ" width="1200" height="675" class="mt-8 w-full max-w-2xl mx-auto aspect-[16/9] object-cover rounded-2xl ring-1 ring-border">
-    <div class="mt-8 grid grid-cols-3 gap-2 sm:gap-3 max-w-xl mx-auto">
-      <div class="bg-white rounded-2xl ring-1 ring-border px-2 py-4">
-        <p class="text-xs sm:text-sm text-text-sub">日常清掃</p>
-        <p class="font-display font-bold text-xl sm:text-3xl text-primary-dark mt-1 whitespace-nowrap">3,000<span class="text-xs sm:text-base">円〜</span></p>
-        <p class="mt-1 text-xs text-text-sub">1回・税抜</p>
+    <div class="mt-8 grid grid-cols-3 gap-2 sm:gap-3 max-w-2xl mx-auto">
+      <div class="flex flex-col items-center bg-white rounded-2xl ring-1 ring-border px-1.5 sm:px-3 py-4">
+        <p class="flex items-center min-h-[2.5rem] sm:min-h-0 text-xs sm:text-sm font-bold text-text-main leading-snug">日常清掃</p>
+        <p class="mt-2 text-xs text-text-sub">1回</p>
+        <p class="font-display font-bold text-[min(5.1vw,1.25rem)] sm:text-3xl text-primary-dark whitespace-nowrap">3,000<span class="text-[min(3vw,.75rem)] sm:text-base">円〜</span></p>
+        <p class="mt-1 text-[min(3vw,.75rem)] text-text-sub leading-snug whitespace-nowrap">税抜<br>税込3,300円〜</p>
       </div>
-      <div class="bg-white rounded-2xl ring-1 ring-border px-2 py-4">
-        <p class="text-xs sm:text-sm text-text-sub">定期清掃</p>
-        <p class="font-display font-bold text-xl sm:text-3xl text-primary-dark mt-1">お見積り<span class="block sm:inline text-xs sm:text-base"></span></p>
+      <div class="flex flex-col items-center bg-white rounded-2xl ring-1 ring-border px-1.5 sm:px-3 py-4">
+        <p class="flex items-center min-h-[2.5rem] sm:min-h-0 text-xs sm:text-sm font-bold text-text-main leading-snug"><span>床洗浄・<br class="sm:hidden">ワックス</span></p>
+        <p class="mt-2 text-xs text-text-sub">1㎡</p>
+        <p class="font-display font-bold text-[min(5.1vw,1.25rem)] sm:text-3xl text-primary-dark whitespace-nowrap">300<span class="text-[min(3vw,.75rem)] sm:text-base">円〜</span></p>
+        <p class="mt-1 text-[min(3vw,.75rem)] text-text-sub leading-snug whitespace-nowrap">税抜<br>税込330円〜</p>
       </div>
-      <div class="bg-white rounded-2xl ring-1 ring-border px-2 py-4">
-        <p class="text-xs sm:text-sm text-text-sub">お見積り</p>
-        <p class="font-display font-bold text-xl sm:text-3xl text-primary-dark mt-1">無料<span class="block sm:inline text-xs sm:text-base"></span></p>
+      <div class="flex flex-col items-center bg-white rounded-2xl ring-1 ring-border px-1.5 sm:px-3 py-4">
+        <p class="flex items-center min-h-[2.5rem] sm:min-h-0 text-xs sm:text-sm font-bold text-text-main leading-snug">お見積り</p>
+        <p class="mt-2 text-xs text-text-sub"><span aria-hidden="true">&nbsp;</span></p>
+        <p class="font-display font-bold text-[min(5.1vw,1.25rem)] sm:text-3xl text-primary-dark whitespace-nowrap">無料</p>
       </div>
     </div>
-    <p class="mt-3 text-xs sm:text-sm text-text-sub">日常清掃は税込3,300円〜（月4回以上・1物件30分程度の場合）</p>
+    <ul class="mt-4 max-w-2xl mx-auto space-y-1.5 text-left text-xs sm:text-sm text-text-sub leading-relaxed">
+      <li>※日常清掃は、月4回以上・1物件30分程度の場合です。</li>
+      <li>※床の洗浄は、最低料金20,000円（税込22,000円）です。</li>
+      <li>※ワックスまでの場合は、1㎡400円〜（税込440円〜）、<br class="sm:hidden">最低料金25,000円（税込27,500円）です。</li>
+      <li>※床材や汚れの状態によっては、個別にお見積りします。<a href="floor-cleaning.html#price" class="text-primary-dark underline hover:text-primary font-bold whitespace-nowrap">床の料金を見る</a></li>
+    </ul>
     <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
       <a href="https://page.line.me/?accountId=235yilws" class="line-btn w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-accent hover:bg-accent-dark text-white font-bold px-5 sm:px-8 py-4 rounded-full text-base">
         <img src="images/line-brand-icon.png" alt="LINE" class="w-8 h-8 rounded-lg">LINEで無料お見積り
