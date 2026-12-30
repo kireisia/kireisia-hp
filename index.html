@@ -40,7 +40,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Noto+Serif+JP:wght@500;700;900&family=Roboto:ital,wght@0,700;0,900;1,700;1,900&display=swap" rel="stylesheet">
   <!-- Tailwind v4 CDN：マイナーまでバージョン固定（破壊的変更回避・knowledge 02-tech-stack準拠） -->
-  <link rel="stylesheet" href="css/home.css?v=eeb457eb67">
+  <link rel="stylesheet" href="css/home.css?v=873a137d7e">
   <style>
     @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
     @keyframes pulse-ring { 0%{transform:scale(1);opacity:.5} 100%{transform:scale(1.4);opacity:0} }
@@ -95,7 +95,7 @@
     .medal-inner-blue{background:radial-gradient(circle at 50% 30%,#FFFFFF 0%,#E8EDF8 70%,#C0CCE4 100%)}
     .medal-inner-silver{background:radial-gradient(circle at 50% 30%,#FFFFFF 0%,#F0F0F2 70%,#DCDCE0 100%)}
     /* リボン（メダル下のラベル帯・両端V字カット） */
-    .medal-ribbon{display:inline-block;position:relative;padding:5px 18px;font-weight:800;letter-spacing:.1em;font-size:10px;color:#fff;margin-top:-12px;z-index:10;clip-path:polygon(0 0,100% 0,calc(100% - 8px) 50%,100% 100%,0 100%,8px 50%);box-shadow:0 3px 6px rgba(0,0,0,.25)}
+    .medal-ribbon{display:inline-block;position:relative;padding:5px 18px;font-weight:800;letter-spacing:.1em;font-size:12px;color:#fff;margin-top:-12px;z-index:10;clip-path:polygon(0 0,100% 0,calc(100% - 8px) 50%,100% 100%,0 100%,8px 50%);box-shadow:0 3px 6px rgba(0,0,0,.25)}
     .ribbon-gold{background:linear-gradient(180deg,#F5C842 0%,#E89B12 50%,#A06808 100%);text-shadow:0 1px 2px rgba(107,68,0,.6)}
     .ribbon-blue{background:linear-gradient(180deg,#4A6AAE 0%,#152D6B 50%,#12275A 100%);text-shadow:0 1px 2px rgba(15,60,83,.6)}
     .ribbon-silver{background:linear-gradient(180deg,#E8E8EC 0%,#A8A8B0 50%,#707078 100%);text-shadow:0 1px 2px rgba(0,0,0,.4)}
@@ -117,7 +117,7 @@
     .medal-inner::after{content:"";position:absolute;inset:6%;border-radius:50%;border:1px dashed rgba(0,0,0,.10);pointer-events:none}
     .medal-ribbon{padding:6px 20px;background-blend-mode:normal}
     /* スマホで3つ横に並べる時、リボンが重ならないようにする */
-    @media (max-width:639px){.medal-ribbon-3{padding:5px 10px;letter-spacing:0;font-size:min(2.7vw,10px);white-space:nowrap}}
+    @media (max-width:639px){.medal-ribbon-3{padding:4px 7px;letter-spacing:0;white-space:nowrap;clip-path:polygon(0 0,100% 0,calc(100% - 5px) 50%,100% 100%,0 100%,5px 50%)}}
     .ribbon-gold{background:linear-gradient(180deg,rgba(255,255,255,.35) 0,rgba(255,255,255,0) 50%),linear-gradient(180deg,#F5C842 0%,#E89B12 50%,#A06808 100%)}
     .ribbon-blue{background:linear-gradient(180deg,rgba(255,255,255,.25) 0,rgba(255,255,255,0) 50%),linear-gradient(180deg,#4A6AAE 0%,#152D6B 50%,#12275A 100%)}
     .ribbon-silver{background:linear-gradient(180deg,rgba(255,255,255,.4) 0,rgba(255,255,255,0) 50%),linear-gradient(180deg,#E8E8EC 0%,#A8A8B0 50%,#707078 100%)}
@@ -402,12 +402,12 @@
           <div class="medal-ring medal-ring-gold w-full h-full">
             <div class="medal-inner medal-inner-gold">
               <p class="font-display font-black text-[min(5vw,1.25rem)] sm:text-3xl lg:text-4xl tracking-tighter leading-none stat-num-warm">7,000</p>
-              <p class="text-[10px] sm:text-xs lg:text-sm font-bold text-text-sub mt-1">台以上</p>
+              <p class="text-xs lg:text-sm font-bold text-text-sub mt-1">台以上</p>
             </div>
           </div>
         </div>
         <span class="medal-ribbon medal-ribbon-3 ribbon-gold">エアコン実績</span>
-        <p class="text-[10px] sm:text-xs text-text-sub font-medium mt-2 leading-tight px-1">エアコン<br class="sm:hidden">クリーニング実績</p>
+        <p class="text-xs text-text-sub font-medium mt-2 leading-snug tracking-tight sm:tracking-normal">エアコン<br class="sm:hidden">クリーニング実績</p>
       </div>
       <!-- 2. 洗濯機1,000台以上 / 水色メダル -->
       <div class="stat-card relative text-center hover:-translate-y-1.5 transition-all duration-300" style="--stagger:.15s">
@@ -417,12 +417,12 @@
           <div class="medal-ring medal-ring-blue w-full h-full">
             <div class="medal-inner medal-inner-blue">
               <p class="font-display font-black text-[min(5vw,1.25rem)] sm:text-3xl lg:text-4xl tracking-tighter leading-none stat-num-primary">1,000</p>
-              <p class="text-[10px] sm:text-xs lg:text-sm font-bold text-text-sub mt-1">台以上</p>
+              <p class="text-xs lg:text-sm font-bold text-text-sub mt-1">台以上</p>
             </div>
           </div>
         </div>
         <span class="medal-ribbon medal-ribbon-3 ribbon-blue">洗濯機実績</span>
-        <p class="text-[10px] sm:text-xs text-text-sub font-medium mt-2 leading-tight px-1">洗濯機<br class="sm:hidden">クリーニング実績</p>
+        <p class="text-xs text-text-sub font-medium mt-2 leading-snug tracking-tight sm:tracking-normal">洗濯機<br class="sm:hidden">クリーニング実績</p>
       </div>
       <!-- 3. 出張費無料（一部エリアを除く） / ゴールドメダル -->
       <div class="stat-card relative text-center hover:-translate-y-1.5 transition-all duration-300" style="--stagger:.3s">
@@ -431,13 +431,13 @@
           <span aria-hidden="true" class="medal-sparkle text-xs sm:text-sm -bottom-1 -left-1">✦</span>
           <div class="medal-ring medal-ring-gold w-full h-full">
             <div class="medal-inner medal-inner-gold">
-              <p class="text-[10px] sm:text-xs lg:text-sm font-bold text-text-sub mb-1">出張費</p>
+              <p class="text-xs lg:text-sm font-bold text-text-sub mb-1">出張費</p>
               <p class="font-display font-black text-[min(5vw,1.25rem)] sm:text-3xl lg:text-4xl tracking-tighter leading-none stat-num-warm">無料</p>
             </div>
           </div>
         </div>
         <span class="medal-ribbon medal-ribbon-3 ribbon-gold">出張・お見積り</span>
-        <p class="text-[10px] sm:text-xs text-text-sub font-medium mt-2 leading-tight px-1">出張費・<br class="sm:hidden">お見積りは無料<br><span class="text-text-light whitespace-nowrap">（一部エリアを除く）</span></p>
+        <p class="text-xs text-text-sub font-medium mt-2 leading-snug tracking-tight sm:tracking-normal">出張費・<br class="sm:hidden">お見積りは無料<br><span class="inline-block whitespace-nowrap -mx-3">（一部エリアを除く）</span></p>
       </div>
     </div>
     <!-- 実績バッジの下に説明文（FV上半分から移動） -->
@@ -629,7 +629,7 @@
     <!-- 対応メーカー一覧（公式ロゴ） -->
     <div class="max-w-2xl mx-auto mb-12">
       <div class="bg-white rounded-lg shadow-md ring-1 ring-border px-4 sm:px-6 py-6 sm:py-8">
-        <p class="text-center text-xs font-bold text-text-light tracking-widest mb-5">対応メーカー</p>
+        <p class="text-center text-xs font-bold text-text-sub tracking-widest mb-5">対応メーカー</p>
         <div class="grid grid-cols-3 gap-4 sm:gap-6 items-center justify-items-center">
           <div class="w-full max-w-28 h-12 sm:max-w-40 sm:h-14 flex items-center justify-center"><img src="images/maker-daikin.png" alt="DAIKIN" class="max-w-full max-h-full object-contain"></div>
           <div class="w-full max-w-28 h-12 sm:max-w-40 sm:h-14 flex items-center justify-center"><img src="images/maker-panasonic.png" alt="Panasonic" class="max-w-full max-h-full object-contain"></div>
@@ -639,7 +639,7 @@
           <div class="w-full max-w-28 h-12 sm:max-w-40 sm:h-14 flex items-center justify-center"><img src="images/maker-sharp.png" alt="SHARP" class="max-w-full max-h-full object-contain"></div>
           <div class="w-full max-w-28 h-12 sm:max-w-40 sm:h-14 flex items-center justify-center"><img src="images/maker-iris.png" alt="アイリスオーヤマ IRIS OHYAMA" class="max-w-full max-h-full object-contain"></div>
           <div class="w-full max-w-28 h-12 sm:max-w-40 sm:h-14 flex items-center justify-center"><img src="images/maker-fujitsu.png" alt="FUJITSU 富士通" class="max-w-full max-h-full object-contain"></div>
-          <div class="w-full max-w-28 h-12 sm:max-w-40 sm:h-14 flex items-center justify-center"><span class="text-lg sm:text-2xl font-bold text-text-light tracking-wide">etc...</span></div>
+          <div class="w-full max-w-28 h-12 sm:max-w-40 sm:h-14 flex items-center justify-center"><span class="text-lg sm:text-2xl font-bold text-text-sub tracking-wide">etc...</span></div>
         </div>
       </div>
     </div>
@@ -774,7 +774,7 @@
         <h3 class="font-display font-bold text-lg sm:text-2xl text-text-main leading-tight mb-4">大切な、お子様、<br class="sm:hidden">わんちゃん、猫ちゃんが<br class="sm:hidden">いるお客様。</h3>
         <p class="text-sm sm:text-base text-text-sub leading-relaxed max-w-2xl mx-auto">
           自然と家族に優しい<strong class="text-accent-dark">エコ洗剤</strong>取り扱いございます！！<br>
-          <span class="text-xs text-text-light">（エアコンクリーニングでは、オプション1,000円でお選びいただけます）</span>
+          <span class="text-xs text-text-sub">（エアコンクリーニングでは、オプション1,000円でお選びいただけます）</span>
         </p>
       </div>
     </div>
@@ -782,7 +782,7 @@
     <!-- サービス一覧への誘導 -->
     <div class="text-center mt-10">
       <a href="aircon-cleaning.html" class="inline-flex items-center gap-2 bg-primary hover:bg-primary-dark text-white font-bold px-8 py-3 rounded-full text-sm sm:text-base transition">
-        <span>エアコンクリーニングの<br class="min-[360px]:hidden">詳細・料金を見る</span>
+        <span>エアコンクリーニングの<br class="min-[360px]:hidden"><span class="whitespace-nowrap">詳細・料金を見る</span></span>
         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </a>
     </div>
@@ -848,11 +848,11 @@
           <figcaption class="sr-only">after</figcaption>
         </figure>
       </div>
-      <p class="text-center text-sm sm:text-base font-bold text-[#E53E3E] leading-relaxed">
+      <p class="text-center text-sm sm:text-base font-bold text-[#C53030] leading-relaxed">
         ご家族の肌に触れるものだから、<br class="sm:hidden">洗濯機の中まで清潔に。<br>
         プロの洗濯機クリーニングを<br class="min-[360px]:hidden">ぜひご体感ください！
       </p>
-      <p class="text-center mt-6"><a href="washing-machine-cleaning.html" class="inline-flex items-center gap-2 bg-primary hover:bg-primary-dark text-white font-bold px-8 py-3 rounded-full text-sm sm:text-base transition"><span>洗濯機クリーニングの<br class="min-[360px]:hidden">詳細・料金を見る</span><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></p>
+      <p class="text-center mt-6"><a href="washing-machine-cleaning.html" class="inline-flex items-center gap-2 bg-primary hover:bg-primary-dark text-white font-bold px-8 py-3 rounded-full text-sm sm:text-base transition"><span>洗濯機クリーニングの<br class="min-[360px]:hidden"><span class="whitespace-nowrap">詳細・料金を見る</span></span><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></p>
     </div>
 
     <!-- 水回り5点セット -->
@@ -875,7 +875,7 @@
     <!-- 水回りの詳細へ -->
     <div class="text-center mt-10">
       <a href="water-cleaning.html" class="inline-flex items-center gap-2 bg-primary hover:bg-primary-dark text-white font-bold px-8 py-3 rounded-full text-sm sm:text-base transition">
-        <span>水回りクリーニングの<br class="min-[360px]:hidden">詳細・料金を見る</span>
+        <span>水回りクリーニングの<br class="min-[360px]:hidden"><span class="whitespace-nowrap">詳細・料金を見る</span></span>
         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </a>
     </div>
@@ -935,7 +935,7 @@
     </div>
 
     <!-- スクロールヒント -->
-    <p class="text-center text-xs text-text-light mt-3 sm:hidden">← 横にスワイプしてご覧いただけます →</p>
+    <p class="text-center text-xs text-text-sub mt-3 sm:hidden">← 横にスワイプしてご覧いただけます →</p>
   </div>
 </section>
 
