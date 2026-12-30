@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Noto+Serif+JP:wght@500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/site.css?v=532796b2c2">
+  <link rel="stylesheet" href="css/site.css?v=d524dd4ea1">
   <style>
     .font-mincho{font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif}
     .line-btn{transition:all .3s cubic-bezier(.25,.46,.45,.94)}
@@ -56,7 +56,7 @@
     .pc-gold{color:#B89B5E}
     .pc-gold-line{height:1px;background:linear-gradient(90deg,transparent,#C9B07A,transparent)}
     .pc-gold-bar{width:48px;height:1px;background:#B89B5E}
-    .pc-label{letter-spacing:.32em;font-size:11px;color:#B89B5E;font-weight:600}
+    .pc-label{letter-spacing:.32em;font-size:12px;color:#B89B5E;font-weight:600}
     .pc-card{background:#fff;border:1px solid #E7DDC6;border-radius:2px;box-shadow:0 18px 40px -28px rgba(20,33,61,.35)}
     .pc-hero{position:relative;min-height:560px;display:flex;align-items:flex-end;overflow:hidden}
     .pc-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -393,5 +393,8 @@
   } catch (e) {}
 })();
 </script>
+<!-- 言葉の途中で改行しないようにする（トップページと同じしくみ・外部通信なし） -->
+<script src="js/budoux-ja.min.js" defer></script>
+<script src="js/bunsetsu.js" defer></script>
 </body>
 </html>
