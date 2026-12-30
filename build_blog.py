@@ -395,7 +395,7 @@ def render_inline(text, root):
             extra = ' target="_blank" rel="noopener"'
         return (
             f'<a href="{html.escape(href)}" '
-            f'class="text-primary hover:underline"{extra}>{label}</a>'
+            f'class="text-primary-deep hover:underline"{extra}>{label}</a>'
         )
 
     escaped = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", link_sub, escaped)
@@ -907,7 +907,7 @@ def cta_section(title, lead_text, service_link=None):
     if service_link:
         label, page = service_link
         service_html = f"""
-    <p class="mt-6 text-sm"><a href="{{root}}{page}" class="text-primary-dark font-bold underline hover:text-primary">{html.escape(label)}</a></p>"""
+    <p class="mt-6 text-sm"><a href="{{root}}{page}" class="text-primary-deep font-bold underline hover:text-primary">{html.escape(label)}</a></p>"""
     return f"""<section class="py-16 sm:py-20 bg-gradient-to-br from-primary-light via-white to-primary-50">
   <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
     <h2 class="font-display font-bold text-2xl sm:text-3xl text-text-main mb-4">{html.escape(title)}</h2>
@@ -928,9 +928,9 @@ def cta_section(title, lead_text, service_link=None):
 def author_box():
     """監修者ボックス（E-E-A-T）。両テンプレ共通"""
     return """<div class="mt-12 bg-primary-50 rounded-2xl p-5 sm:p-6 flex items-start gap-4">
-    <div class="flex-shrink-0 w-12 h-12 rounded-full bg-primary-light flex items-center justify-center text-primary-dark font-bold">監</div>
+    <div class="flex-shrink-0 w-12 h-12 rounded-full bg-primary-light flex items-center justify-center text-primary-deep font-bold">監</div>
     <div>
-      <p class="text-xs text-text-light mb-1">この記事の監修</p>
+      <p class="text-xs text-text-sub mb-1">この記事の監修</p>
       <p class="font-bold text-text-main">株式会社キレイシア 代表取締役 出口 綱基</p>
       <p class="text-xs text-text-sub mt-1 leading-relaxed">大阪市城東区を拠点に、大阪・京都・兵庫・奈良でハウスクリーニングを提供。住宅から業務用・大規模物件まで幅広く対応。</p>
     </div>
@@ -1103,7 +1103,7 @@ def category_chip(category):
             f'px-3 py-1 rounded-full">{html.escape(category)}</span>'
         )
     return (
-        '<span class="inline-block bg-primary-light text-primary-dark text-xs font-bold '
+        '<span class="inline-block bg-primary-light text-primary-deep text-xs font-bold '
         f'px-3 py-1 rounded-full">{html.escape(category)}</span>'
     )
 
@@ -1138,7 +1138,7 @@ def render_article_page(article):
     if headings:
         toc_html = f"""<nav class="bg-surface rounded-xl ring-1 ring-border p-5 mb-10" aria-label="目次">
     <p class="font-bold text-sm text-text-main mb-3">この記事でわかること（目次）</p>
-    <ol class="space-y-2 text-sm text-primary-dark list-decimal list-inside">{toc_items}</ol>
+    <ol class="space-y-2 text-sm text-primary-deep list-decimal list-inside">{toc_items}</ol>
   </nav>"""
 
     # JSON-LD（Article + FAQPage + Breadcrumb）
@@ -1182,7 +1182,7 @@ def render_article_page(article):
 <main>
 <article class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-16">
 
-  <nav class="text-xs text-text-light mb-6" aria-label="パンくずリスト">
+  <nav class="text-xs text-text-sub mb-6" aria-label="パンくずリスト">
     <ol class="flex flex-wrap items-center gap-1">
       <li><a href="/" class="hover:text-primary">HOME</a></li>
       <li aria-hidden="true">›</li>
@@ -1194,7 +1194,7 @@ def render_article_page(article):
 
   <div class="flex flex-wrap items-center gap-3 mb-4">
     {category_chip(article["category"])}
-    <time datetime="{article["date"]}" class="text-xs text-text-light">{format_date_ja(article["date"])} 更新</time>
+    <time datetime="{article["date"]}" class="text-xs text-text-sub">{format_date_ja(article["date"])} 更新</time>
   </div>
 
   <h1 class="font-display font-black text-2xl sm:text-3xl leading-snug text-text-main mb-3">
@@ -1223,6 +1223,8 @@ def render_article_page(article):
 
 {footer}
 
+<script src="{root}js/budoux-ja.min.js" defer></script>
+<script src="{root}js/bunsetsu.js" defer></script>
 </body>
 </html>"""
     return page
@@ -1309,7 +1311,7 @@ def render_case_page(article):
 <main>
 <article class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-16">
 
-  <nav class="text-xs text-text-light mb-6" aria-label="パンくずリスト">
+  <nav class="text-xs text-text-sub mb-6" aria-label="パンくずリスト">
     <ol class="flex flex-wrap items-center gap-1">
       <li><a href="/" class="hover:text-primary">HOME</a></li>
       <li aria-hidden="true">›</li>
@@ -1321,7 +1323,7 @@ def render_case_page(article):
 
   <div class="flex flex-wrap items-center gap-3 mb-4">
     {category_chip(article["category"])}
-    <time datetime="{article["date"]}" class="text-xs text-text-light">{format_date_ja(article["date"])}</time>
+    <time datetime="{article["date"]}" class="text-xs text-text-sub">{format_date_ja(article["date"])}</time>
   </div>
 
   <h1 class="font-display font-black text-2xl sm:text-3xl leading-snug text-text-main mb-3">
@@ -1350,6 +1352,8 @@ def render_case_page(article):
 
 {footer}
 
+<script src="{root}js/budoux-ja.min.js" defer></script>
+<script src="{root}js/bunsetsu.js" defer></script>
 </body>
 </html>"""
     return page
@@ -1476,7 +1480,7 @@ def render_list_page(articles):
         chip = (
             f'<span class="bg-warm-light text-warm text-xs font-bold px-2.5 py-1 rounded-full">{html.escape(article["category"])}</span>'
             if article["category"] in CATEGORY_WARM
-            else f'<span class="bg-primary-light text-primary-dark text-xs font-bold px-2.5 py-1 rounded-full">{html.escape(article["category"])}</span>'
+            else f'<span class="bg-primary-light text-primary-deep text-xs font-bold px-2.5 py-1 rounded-full">{html.escape(article["category"])}</span>'
         )
         cards.append(f"""      <a href="{link}" class="post-card bg-card rounded-2xl overflow-hidden ring-1 ring-border block">
         <div class="aspect-video overflow-hidden bg-primary-light">
@@ -1485,11 +1489,11 @@ def render_list_page(articles):
         <div class="p-4">
           <div class="flex items-center gap-2 mb-2">
             {chip}
-            <time datetime="{article["date"]}" class="text-xs text-text-light">{format_date_dot(article["date"])}</time>
+            <time datetime="{article["date"]}" class="text-xs text-text-sub">{format_date_dot(article["date"])}</time>
           </div>
           <h2 class="font-bold text-base text-text-main leading-snug mb-2">{html.escape(article["title"])}</h2>
           <p class="text-xs text-text-sub leading-relaxed line-clamp-2">{excerpt}</p>
-          <span class="inline-block mt-3 text-xs text-primary font-bold">記事を読む →</span>
+          <span class="inline-block mt-3 text-xs text-primary-deep font-bold">記事を読む →</span>
         </div>
       </a>""")
     cards_html = "\n\n".join(cards)
@@ -1527,7 +1531,7 @@ def render_list_page(articles):
 
 <section class="pt-12 sm:pt-16 pb-8 bg-white">
   <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-    <span class="inline-block text-primary text-sm font-bold tracking-widest uppercase mb-3">BLOG</span>
+    <span class="inline-block text-primary-deep text-sm font-bold tracking-widest uppercase mb-3">BLOG</span>
     <h1 class="font-display font-black text-2xl sm:text-4xl tracking-tight text-text-main mb-4">お役立ちブログ</h1>
     <p class="text-sm sm:text-base text-text-sub leading-relaxed max-w-2xl mx-auto">
       大阪のハウスクリーニング会社キレイシアが、<strong class="text-text-main">エアコン・浴室・キッチンの掃除のコツ、料金相場、施工事例</strong>をわかりやすく解説します。プロの視点で「知っておくと得する情報」をお届けします。
@@ -1608,6 +1612,8 @@ def render_list_page(articles):
 
 {footer}
 
+<script src="{root}js/budoux-ja.min.js" defer></script>
+<script src="{root}js/bunsetsu.js" defer></script>
 </body>
 </html>"""
     return page

@@ -2,8 +2,8 @@
 // 失敗しても、ふつうの表示のまま。上のメニュー・下の固定ボタン・入力欄・横並びの部品には使わない。
 (function () {
   try {
-    var targets = 'p, li, dt, dd, td, th, h3, summary, blockquote, figcaption, details > div, li.flex > span';
-    var words = /(完全分解|お問い合わせ)/;  // ひとつの言葉なのに途中で切れることがあるもの
+    var targets = 'p, li, dt, dd, td, th, h3, summary, blockquote, figcaption, details > div, li.flex > span, article h1, article h2, a h2';
+    var words = /(完全分解|お問い合わせ|（税込）|（税抜）|[0-9][0-9,]*円〜?|[0-9.]+〜[0-9.]+(?:時間|年|日|分|回))/;  // 途中で切れると読みにくいもの（言葉・金額）
     document.querySelectorAll(targets).forEach(function (el) {
       if (el.closest('header, nav, form, .fixed') || !el.textContent.trim()) return;
       if (el.querySelector(targets) || el.querySelector('budoux-ja')) return;
