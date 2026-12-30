@@ -27,3 +27,11 @@
       --font-display: "Noto Sans JP", sans-serif;
       --font-mincho: "Noto Serif JP", "Yu Mincho", serif;
     }
+
+/* タブレットを縦に持った幅（768〜899px）だけ：上のメニューが文字の途中で折れないようにする。
+   文字の「お問い合わせ」は、すぐ右の青いボタンと同じ行き先なので、この幅では隠す */
+@media (width >= 768px) and (width < 900px) {
+  header nav[role="navigation"] a { white-space: nowrap; }
+  header nav[role="navigation"] a[href$="contact.html"] { display: none; }
+  header a.line-btn { padding-inline: .75rem; }
+}
