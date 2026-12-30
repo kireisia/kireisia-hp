@@ -40,7 +40,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Noto+Serif+JP:wght@500;700;900&family=Roboto:ital,wght@0,700;0,900;1,700;1,900&display=swap" rel="stylesheet">
   <!-- Tailwind v4 CDN：マイナーまでバージョン固定（破壊的変更回避・knowledge 02-tech-stack準拠） -->
-  <link rel="stylesheet" href="css/home.css?v=873a137d7e">
+  <link rel="stylesheet" href="css/home.css?v=775442debe">
   <style>
     @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
     @keyframes pulse-ring { 0%{transform:scale(1);opacity:.5} 100%{transform:scale(1.4);opacity:0} }
@@ -272,6 +272,26 @@
         "@type": "Question",
         "name": "エアコンクリーニングはなぜ完全分解が必要？",
         "acceptedAnswer": {"@type": "Answer", "text": "キレイシアの完全分解クリーニングは、エアコンを壁に付けたまま、水を受けるトレー（ドレンパン）と風を送るファン（送風ファン）まで取り外して洗う方法です。通常の分解では洗いにくい奥のカビやホコリまで直接洗えるので、ニオイや汚れが気になるエアコンに向いています。家庭用・業務用の壁掛けエアコンは全機種に対応しています。天井埋め込みなどの業務用エアコンは、通常のクリーニングで完全に分解して洗います。"}
+      },
+      {
+        "@type": "Question",
+        "name": "当日に追加料金はかかりますか？",
+        "acceptedAnswer": {"@type": "Answer", "text": "当日の急な追加料金はかかりません。料金は作業の前にお伝えします。無料で停められる場所がない時だけ、近くの有料駐車場の料金を実費でご負担いただきます。"}
+      },
+      {
+        "@type": "Question",
+        "name": "古い機種でも頼めますか？",
+        "acceptedAnswer": {"@type": "Answer", "text": "ご相談いただけます。状態を確かめてから作業します。ただし、製造から10年以上のエアコンと、8年以上使っている洗濯機は、作業中に故障した時の補償の対象外です。"}
+      },
+      {
+        "@type": "Question",
+        "name": "支払い方法を教えてください。",
+        "acceptedAnswer": {"@type": "Answer", "text": "現金・クレジットカード・PayPay・銀行振込がご利用いただけます。法人のお客様は、インボイスに対応した請求書払いもできます。"}
+      },
+      {
+        "@type": "Question",
+        "name": "キャンセル料はかかりますか？",
+        "acceptedAnswer": {"@type": "Answer", "text": "1回ごとのご依頼は、作業日の5日前までは無料です。2〜4日前は25%、前日は50%、当日は100%をいただきます。作業日が決まってから48時間以内なら、何日前でもかかりません。"}
       }
     ]
   }
@@ -443,8 +463,8 @@
     <!-- 実績バッジの下に説明文（FV上半分から移動） -->
     <div class="max-w-3xl mx-auto mt-12 sm:mt-16 lg:mt-20 px-4 text-center">
       <p class="text-base sm:text-lg lg:text-xl text-text-sub leading-relaxed">
-        大阪府を中心に、<br class="sm:hidden">ご家庭から法人まで、<br class="hidden sm:block">ハウスクリーニングのご依頼をお受けしています。<br>
-        リーズナブルな価格で<br class="sm:hidden">お客様一人ひとりのご要望に合わせたサービスを提供し、<br class="hidden sm:block">安心してお任せいただけるクリーニングに取り組んでいます。
+        大阪市城東区から、<br class="sm:hidden">大阪・京都・兵庫・奈良へ伺います。<br>
+        ご家庭のエアコン・洗濯機・水回りから、<br class="hidden sm:block">お店やマンションの清掃まで、<br class="sm:hidden">自社のスタッフが作業します。
       </p>
     </div>
     <div class="mt-10 sm:mt-12 mx-4 sm:mx-auto max-w-xl mx-auto bg-white rounded-2xl ring-2 ring-warm/40 px-4 py-5 sm:px-6 text-center">
@@ -463,15 +483,16 @@
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
       <div class="rounded-2xl bg-white ring-1 ring-border p-5 sm:p-6">
         <h3 class="mb-4 text-center font-display font-bold text-lg sm:text-xl text-text-main">ご家庭のお客様</h3>
-        <div class="grid grid-cols-2 gap-2.5"><a href="aircon-cleaning.html" class="flex items-center justify-center text-center min-h-[3.75rem] px-2 rounded-xl bg-primary-dark hover:bg-primary text-white font-bold text-sm sm:text-base leading-snug transition-colors">エアコン<br>クリーニング</a><a href="washing-machine-cleaning.html" class="flex items-center justify-center text-center min-h-[3.75rem] px-2 rounded-xl bg-primary-dark hover:bg-primary text-white font-bold text-sm sm:text-base leading-snug transition-colors">洗濯機<br>クリーニング</a></div>
-        <div class="mt-2 divide-y divide-border"><a href="water-cleaning.html" class="flex items-center justify-between gap-2 px-1 py-3.5 text-sm sm:text-base font-bold text-text-main hover:text-primary transition-colors"><span>水回りクリーニング</span><span class="text-primary" aria-hidden="true">→</span></a><a href="service.html#services" class="flex items-center justify-between gap-2 px-1 py-3.5 text-sm sm:text-base font-bold text-text-main hover:text-primary transition-colors"><span>ハウスクリーニング・その他</span><span class="text-primary" aria-hidden="true">→</span></a></div>
+        <div class="grid grid-cols-2 gap-2.5"><a href="aircon-cleaning.html" class="flex flex-col items-center justify-center text-center py-3 px-2 rounded-xl bg-primary-dark hover:bg-primary text-white font-bold text-sm sm:text-base leading-snug transition-colors"><span>エアコン<br>クリーニング</span><span class="mt-1 text-sm sm:text-base font-medium whitespace-nowrap">9,500円〜</span></a><a href="washing-machine-cleaning.html" class="flex flex-col items-center justify-center text-center py-3 px-2 rounded-xl bg-primary-dark hover:bg-primary text-white font-bold text-sm sm:text-base leading-snug transition-colors"><span>洗濯機<br>クリーニング</span><span class="mt-1 text-sm sm:text-base font-medium whitespace-nowrap">16,000円〜</span></a></div>
+        <div class="mt-2 divide-y divide-border"><a href="water-cleaning.html" class="flex items-center justify-between gap-2 px-1 py-3.5 text-sm sm:text-base font-bold text-text-main hover:text-primary transition-colors"><span>水回りクリーニング</span><span class="flex items-center gap-2 whitespace-nowrap"><span class="font-medium text-text-sub">6,000円〜</span><span class="text-primary" aria-hidden="true">→</span></span></a><a href="service.html#services" class="flex items-center justify-between gap-2 px-1 py-3.5 text-sm sm:text-base font-bold text-text-main hover:text-primary transition-colors"><span>ハウスクリーニング・その他</span><span class="text-primary" aria-hidden="true">→</span></a></div>
       </div>
       <div class="rounded-2xl bg-white ring-1 ring-border p-5 sm:p-6">
         <h3 class="mb-4 text-center font-display font-bold text-lg sm:text-xl text-text-main">法人・店舗のお客様</h3>
-        <div class="grid grid-cols-2 gap-2.5"><a href="daily-cleaning.html" class="flex items-center justify-center text-center min-h-[3.75rem] px-2 rounded-xl bg-primary-dark hover:bg-primary text-white font-bold text-sm sm:text-base leading-snug transition-colors">日常清掃・<br>巡回清掃</a><a href="business-aircon-cleaning.html" class="flex items-center justify-center text-center min-h-[3.75rem] px-2 rounded-xl bg-primary-dark hover:bg-primary text-white font-bold text-sm sm:text-base leading-snug transition-colors">業務用エアコン<br>クリーニング</a></div>
+        <div class="grid grid-cols-2 gap-2.5"><a href="daily-cleaning.html" class="flex flex-col items-center justify-center text-center py-3 px-2 rounded-xl bg-primary-dark hover:bg-primary text-white font-bold text-sm sm:text-base leading-snug transition-colors"><span>日常清掃・<br>巡回清掃</span><span class="mt-1 text-sm sm:text-base font-medium whitespace-nowrap">月1回 5,500円〜</span></a><a href="business-aircon-cleaning.html" class="flex flex-col items-center justify-center text-center py-3 px-2 rounded-xl bg-primary-dark hover:bg-primary text-white font-bold text-sm sm:text-base leading-snug transition-colors"><span>業務用エアコン<br>クリーニング</span><span class="mt-1 text-sm sm:text-base font-medium whitespace-nowrap">1台 15,000円〜</span></a></div>
         <div class="mt-2 divide-y divide-border"><a href="building-maintenance.html" class="flex items-center justify-between gap-2 px-1 py-3.5 text-sm sm:text-base font-bold text-text-main hover:text-primary transition-colors"><span>床洗浄・ビルメンテナンス</span><span class="text-primary" aria-hidden="true">→</span></a><a href="business-cleaning.html" class="flex items-center justify-between gap-2 px-1 py-3.5 text-sm sm:text-base font-bold text-text-main hover:text-primary transition-colors"><span>その他の法人・店舗向け清掃</span><span class="text-primary" aria-hidden="true">→</span></a></div>
       </div>
     </div>
+    <p class="mt-4 text-center text-sm text-text-sub">料金はすべて税込です。</p>
   </div>
 </section>
 
@@ -646,12 +667,13 @@
 
     <!-- 完全分解対応可能 -->
     <div class="bg-white rounded-2xl px-2 py-5 sm:p-10 shadow-md mb-8">
-      <h3 class="font-display font-black text-2xl sm:text-3xl text-primary-dark text-center mb-6">完全分解対応可能</h3>
-      <p class="text-base sm:text-base text-text-main leading-relaxed text-center max-w-3xl mx-auto">
-        完全分解は、エアコンを壁に付けたまま、<br class="hidden sm:inline">水を受けるトレーと風を送るファンまで外して洗う方法です。<br>
-        部品の扱いに慣れが必要な作業なので、<br class="hidden sm:inline">キレイシアでは自社のスタッフが担当します（作業の外注はしていません）。<br>
-        通常の分解では洗いにくい奥の汚れも、<strong class="text-primary">部品を外して直接洗えます。</strong>
-      </p>
+      <h3 class="font-display font-black text-2xl sm:text-3xl text-primary-dark text-center mb-6">3つの洗い方と料金</h3>
+      <dl class="max-w-3xl mx-auto divide-y divide-border rounded-xl ring-1 ring-border overflow-hidden">
+        <div class="flex items-center justify-between gap-3 px-4 py-4 sm:px-6"><dt class="min-w-0"><span class="block font-bold text-base sm:text-lg text-text-main">通常の分解</span><span class="block mt-1 text-sm text-text-sub leading-relaxed">はじめての方・定期的な掃除に</span></dt><dd class="flex-none font-bold text-base sm:text-lg text-primary-dark whitespace-nowrap">9,500円〜</dd></div>
+        <div class="flex items-center justify-between gap-3 px-4 py-4 sm:px-6"><dt class="min-w-0"><span class="block font-bold text-base sm:text-lg text-text-main">ドレンパン分解</span><span class="block mt-1 text-sm text-text-sub leading-relaxed">水を受けるトレーのカビに</span></dt><dd class="flex-none font-bold text-base sm:text-lg text-primary-dark whitespace-nowrap">＋4,000円</dd></div>
+        <div class="flex items-center justify-between gap-3 px-4 py-4 sm:px-6 bg-primary-light/40"><dt class="min-w-0"><span class="block font-bold text-base sm:text-lg text-text-main">完全分解</span><span class="block mt-1 text-sm text-text-sub leading-relaxed">長年の汚れやニオイに</span></dt><dd class="flex-none font-bold text-base sm:text-lg text-primary-dark whitespace-nowrap">＋10,000円</dd></div>
+      </dl>
+      <p class="mt-3 text-sm text-text-sub text-center leading-relaxed">家庭用の通常エアコン1台・税込です。<br class="sm:hidden">機種によって料金が変わります。</p>
 
       <!-- 完全分解洗浄とは（折りたたみ・キレイシアの強み） -->
       <details class="group mt-8 -mx-2 sm:mx-auto max-w-5xl rounded-2xl overflow-hidden shadow-xl shadow-primary/20 ring-1 ring-primary/10">
@@ -688,8 +710,7 @@
               <h4 class="font-display font-black text-xl sm:text-2xl text-primary-dark mb-3 pb-2 border-b-2 border-primary-dark/70">② ドレンパン分解</h4>
               <p class="text-base sm:text-lg text-text-main leading-relaxed mb-4">
                 エアコン内部の<strong class="text-emphasis">ドレンパン（結露水を受ける部品）</strong>を取り外して洗浄。<br>
-                水がたまりやすく、カビが生えやすい受け皿の部品を、外して直接洗えます。<strong class="text-emphasis">ニオイや水の通り道の汚れが気になる方に。</strong><br>
-                <span class="text-text-sub text-sm sm:text-base">※一部分解できない機種がございます</span>
+                水がたまりやすく、カビが生えやすい受け皿の部品を、外して直接洗えます。<strong class="text-emphasis">ニオイや水の通り道の汚れが気になる方に。</strong>
               </p>
               <div class="space-y-4">
                 <!-- ドレンパン取り外し前→後 -->
@@ -714,8 +735,7 @@
               <h4 class="font-display font-black text-xl sm:text-2xl text-primary-dark mb-3 pb-2 border-b-2 border-primary-dark/70">③ 完全分解</h4>
               <p class="text-base sm:text-lg text-text-main leading-relaxed mb-4">
                 通常の分解に加えて、ドレンパンと<strong class="text-emphasis">送風ファン（風を送る筒形のファン）</strong>まで取り外して洗浄。<br>
-                エアコンは<strong class="text-emphasis">壁に付けたまま</strong>、お客様のお宅で作業します（室内機を外して持ち帰る洗浄とは別の方法です）。<br>
-                <span class="text-text-sub text-sm sm:text-base">※一部分解できない機種がございます</span>
+                エアコンは<strong class="text-emphasis">壁に付けたまま</strong>、お客様のお宅で作業します（室内機を外して持ち帰る洗浄とは別の方法です）。
               </p>
               <!-- 送風ファン取り外し前→後 -->
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
@@ -826,17 +846,11 @@
         </div>
       </div>
       <div class="max-w-3xl mx-auto mb-8">
-        <p class="text-sm sm:text-base text-text-main leading-relaxed mb-4">
-          洗剤や柔軟剤を変えてもニオイや黒ずみが気になる…。<br>
-          それ、洗濯機の内部汚れが原因かもしれません。<br>
-          洗濯機の中は、湿気・皮脂・洗剤カスが溜まりやすく、カビや雑菌の温床になりがち。<br>
-          見えないからこそ放置しがちですが、肌に触れる衣類やタオルの<br>
-          <strong>"本当の清潔"を守るには、定期的な内部洗浄が大切です。</strong>
-        </p>
         <p class="text-sm sm:text-base text-text-main leading-relaxed">
-          当店では分解クリーニングにより、洗濯槽の裏側やパーツの奥まで徹底洗浄。<br>
-          市販の洗濯槽クリーナーでは落とせない頑固な汚れやカビを、スッキリ除去します。
+          洗剤を変えても、洗濯物のニオイや黒いカスが気になる。その原因は、洗濯槽の裏側にたまったカビや洗剤のカスかもしれません。<br>
+          <strong>キレイシアは洗濯機を分解し、洗濯槽を取り外して裏側まで洗います。</strong>縦型は16,000円〜、ドラム式は35,000円（税込）です。
         </p>
+        <p class="mt-3 text-sm text-text-sub leading-relaxed">※ドラム式は洗濯槽が固着して外せないことが多く、その時は分解して届く範囲・見える範囲を洗います。</p>
       </div>
       <div class="grid grid-cols-2 gap-4 sm:gap-6 max-w-3xl mx-auto mb-6">
         <figure class="relative aspect-[4/3] overflow-hidden rounded-xl ring-4 ring-primary-light m-0">
@@ -971,6 +985,31 @@
         <h3 class="font-display font-bold text-lg text-primary mb-3">奈良県</h3>
         <p class="text-xs sm:text-sm text-text-sub leading-relaxed">奈良市／生駒市／大和郡山市／天理市／橿原市／香芝市／葛城市／大和高田市 ほか</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- よくある質問（文を変える時は、上の構造化データFAQPageも同じ文にする） -->
+<section class="pb-16 sm:pb-24 bg-white">
+  <div data-reveal class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="mb-6 sm:mb-8 text-center font-display font-bold text-2xl sm:text-3xl text-text-main">よくある質問</h2>
+    <div class="space-y-3">
+      <details class="group bg-surface rounded-xl ring-1 ring-border">
+        <summary class="flex items-center justify-between gap-3 cursor-pointer list-none px-5 py-4"><span class="font-bold text-text-main">当日に追加料金はかかりますか？</span><svg class="w-5 h-5 flex-none text-primary transition-transform duration-200 group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></summary>
+        <p class="px-5 pb-5 text-sm sm:text-base text-text-sub leading-relaxed">当日の急な追加料金はかかりません。料金は作業の前にお伝えします。無料で停められる場所がない時だけ、近くの有料駐車場の料金を実費でご負担いただきます。</p>
+      </details>
+      <details class="group bg-surface rounded-xl ring-1 ring-border">
+        <summary class="flex items-center justify-between gap-3 cursor-pointer list-none px-5 py-4"><span class="font-bold text-text-main">古い機種でも頼めますか？</span><svg class="w-5 h-5 flex-none text-primary transition-transform duration-200 group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></summary>
+        <p class="px-5 pb-5 text-sm sm:text-base text-text-sub leading-relaxed">ご相談いただけます。状態を確かめてから作業します。ただし、製造から10年以上のエアコンと、8年以上使っている洗濯機は、作業中に故障した時の補償の対象外です。</p>
+      </details>
+      <details class="group bg-surface rounded-xl ring-1 ring-border">
+        <summary class="flex items-center justify-between gap-3 cursor-pointer list-none px-5 py-4"><span class="font-bold text-text-main">支払い方法を教えてください。</span><svg class="w-5 h-5 flex-none text-primary transition-transform duration-200 group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></summary>
+        <p class="px-5 pb-5 text-sm sm:text-base text-text-sub leading-relaxed">現金・クレジットカード・PayPay・銀行振込がご利用いただけます。法人のお客様は、インボイスに対応した請求書払いもできます。</p>
+      </details>
+      <details class="group bg-surface rounded-xl ring-1 ring-border">
+        <summary class="flex items-center justify-between gap-3 cursor-pointer list-none px-5 py-4"><span class="font-bold text-text-main">キャンセル料はかかりますか？</span><svg class="w-5 h-5 flex-none text-primary transition-transform duration-200 group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></summary>
+        <p class="px-5 pb-5 text-sm sm:text-base text-text-sub leading-relaxed">1回ごとのご依頼は、作業日の5日前までは無料です。2〜4日前は25%、前日は50%、当日は100%をいただきます。作業日が決まってから48時間以内なら、何日前でもかかりません。</p>
+      </details>
     </div>
   </div>
 </section>
