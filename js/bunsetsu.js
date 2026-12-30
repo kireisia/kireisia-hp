@@ -1,11 +1,11 @@
 // 文章を「言葉のまとまり」で改行する（budoux-ja.min.js の後に読み込む）。
-// 失敗しても、ふつうの表示のまま。上のメニュー・下の固定ボタン・横並びの部品には使わない。
+// 失敗しても、ふつうの表示のまま。上のメニュー・下の固定ボタン・入力欄・横並びの部品には使わない。
 (function () {
   try {
     var targets = 'p, li, dt, dd, td, th, h3, summary, blockquote, figcaption, details > div, li.flex > span';
     var words = /(完全分解|お問い合わせ)/;  // ひとつの言葉なのに途中で切れることがあるもの
     document.querySelectorAll(targets).forEach(function (el) {
-      if (el.closest('header, nav, .fixed') || !el.textContent.trim()) return;
+      if (el.closest('header, nav, form, .fixed') || !el.textContent.trim()) return;
       if (el.querySelector(targets) || el.querySelector('budoux-ja')) return;
       if (/flex|grid/.test(getComputedStyle(el).display)) return;
       var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), texts = [], n;

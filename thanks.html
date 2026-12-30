@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Noto+Serif+JP:wght@500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/site.css?v=d524dd4ea1">
+  <link rel="stylesheet" href="css/site.css?v=9d1e0d80b0">
   <style>
     /* 明朝体（営業情報用：可愛さを抑えた落ち着いた印象に） */
     .font-mincho{font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif}
@@ -110,7 +110,7 @@
           <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
         </svg>
       </div>
-      <span class="block text-primary text-sm font-bold tracking-widest uppercase mb-3">THANK YOU</span>
+      <span class="block text-primary-deep text-sm font-bold tracking-widest uppercase mb-3">THANK YOU</span>
       <h1 class="font-display font-bold text-3xl sm:text-4xl tracking-tight text-text-main mb-6 leading-relaxed">お問い合わせ<br>ありがとうございます</h1>
       <p class="text-text-sub leading-relaxed mb-2">お問い合わせを受け付けいたしました。</p>
       <p class="text-text-sub leading-relaxed">担当者より<span class="font-bold text-text-main">通常2営業日以内</span>にご返信いたします。<br class="hidden sm:block">いましばらくお待ちくださいませ。</p>
@@ -144,7 +144,7 @@
     </div>
     <!-- サイト内への導線 -->
     <div class="mt-10 text-center">
-      <a href="/" class="inline-flex items-center gap-2 text-primary font-bold hover:underline">
+      <a href="/" class="inline-flex items-center gap-2 text-primary-deep font-bold hover:underline">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
         </svg>
@@ -296,5 +296,8 @@
   </div>
 </div>
 
+<!-- 言葉の途中で改行しないようにする（トップページと同じしくみ・外部通信なし） -->
+<script src="js/budoux-ja.min.js" defer></script>
+<script src="js/bunsetsu.js" defer></script>
 </body>
 </html>

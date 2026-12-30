@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Noto+Serif+JP:wght@500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/site.css?v=d524dd4ea1">
+  <link rel="stylesheet" href="css/site.css?v=9d1e0d80b0">
   <style>
     /* 明朝体（営業情報用：可愛さを抑えた落ち着いた印象に） */
     .font-mincho{font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif}
@@ -38,17 +38,17 @@
     /* 独自フォームのスタイル（FormSubmit連携・キレイシアブランド統一） */
     .cf-field{margin-bottom:1.25rem}
     .cf-label{display:block;font-size:.875rem;font-weight:700;color:#2D3748;margin-bottom:.5rem}
-    .cf-required{display:inline-block;font-size:.7rem;font-weight:700;color:#fff;background:#E53E3E;padding:.1rem .4rem;border-radius:3px;margin-left:.4rem;vertical-align:middle}
+    .cf-required{display:inline-block;font-size:.75rem;font-weight:700;color:#fff;background:#E53E3E;padding:.1rem .4rem;border-radius:3px;margin-left:.4rem;vertical-align:middle}
     .cf-input,.cf-textarea{width:100%;border:1.5px solid #E2EAF0;border-radius:10px;padding:.85rem 1rem;font-size:1rem;color:#2D3748;background:#fff;font-family:inherit;transition:all .2s ease;outline:none}
     .cf-input:focus,.cf-textarea:focus{border-color:#5BBEE5;box-shadow:0 0 0 3px rgba(91,190,229,.15)}
-    .cf-input::placeholder,.cf-textarea::placeholder{color:#8896A6}
+    .cf-input::placeholder,.cf-textarea::placeholder{color:#6B7788}
     .cf-textarea{resize:vertical;min-height:140px;line-height:1.7}
     .cf-submit{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;width:100%;background:linear-gradient(135deg,#5BBEE5 0%,#3A9FCA 100%);color:#fff;padding:1rem 2rem;border:none;border-radius:9999px;font-size:1rem;font-weight:700;cursor:pointer;font-family:inherit;transition:all .25s cubic-bezier(.25,.46,.45,.94);box-shadow:0 4px 12px rgba(91,190,229,.3)}
     .cf-submit:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(91,190,229,.4)}
     .cf-submit:active{transform:translateY(0)}
     .cf-choice{display:flex;align-items:center;gap:.5rem;padding:.4rem 0;font-size:.95rem;color:#2D3748;cursor:pointer}
     .cf-choice input{width:1.15rem;height:1.15rem;accent-color:#5BBEE5;cursor:pointer;flex-shrink:0}
-    .cf-help{font-size:.8rem;color:#8896A6;margin-top:.5rem;line-height:1.6}
+    .cf-help{font-size:.8rem;color:#5A6677;margin-top:.5rem;line-height:1.6}
     /* ご相談のサービス（選ぶと必要な質問だけを出す） */
     .cf-svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
     .cf-svc{position:relative;display:block;cursor:pointer}
@@ -125,7 +125,7 @@
 <section class="pt-28 sm:pt-32 pb-12 sm:pb-16 bg-white">
   <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="text-center mb-10">
-      <span class="inline-block text-primary text-sm font-bold tracking-widest uppercase mb-3">CONTACT</span>
+      <span class="inline-block text-primary-deep text-sm font-bold tracking-widest uppercase mb-3">CONTACT</span>
       <h1 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl tracking-tight text-text-main mb-4">お問い合わせ</h1>
       <p class="text-text-sub" data-cms-field="contact.page_subtitle">お見積り・ご相談はお気軽にどうぞ。</p>
     </div>
@@ -172,7 +172,7 @@
 <section id="contact-form" class="py-12 sm:py-16 bg-surface">
   <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="text-center mb-10">
-      <span class="inline-block text-primary text-sm font-bold tracking-widest uppercase mb-3">FORM</span>
+      <span class="inline-block text-primary-deep text-sm font-bold tracking-widest uppercase mb-3">FORM</span>
       <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight text-text-main mb-4">お問い合わせフォーム</h2>
       <p class="text-text-sub"><span data-cms-field="contact.form_subtitle_line1">下記フォームよりお気軽にお問い合わせください。</span><br class="hidden sm:block"><span data-cms-field="contact.form_subtitle_line2">通常2営業日以内にご返信いたします。</span></p>
     </div>
@@ -357,9 +357,9 @@
 
     </div>
 
-    <p class="text-xs text-text-light text-center mt-6">
+    <p class="text-xs text-text-sub text-center mt-6">
       ※送信いただいた内容は、お問い合わせへの対応のみに使用いたします。<br>
-      ※お急ぎの方は<a href="tel:06-7493-0993" class="text-primary hover:underline">お電話</a>または<a href="https://page.line.me/?accountId=235yilws" class="text-accent hover:underline">LINE</a>でのご連絡がおすすめです。
+      ※お急ぎの方は<a href="tel:06-7493-0993" class="text-primary-deep hover:underline">お電話</a>または<a href="https://page.line.me/?accountId=235yilws" class="text-accent hover:underline">LINE</a>でのご連絡がおすすめです。
     </p>
   </div>
 </section>
@@ -371,7 +371,7 @@
       <div class="text-sm text-text-sub mb-2">お問い合わせ前に</div>
       <h3 class="font-display font-black text-xl sm:text-2xl mb-4 text-text-main">よくある質問もご覧ください</h3>
       <p class="text-sm text-text-sub mb-5">料金・対応エリア・予約方法など、よくいただくご質問にお答えしています。</p>
-      <a href="service.html#faq" class="inline-block px-6 py-3 rounded-full bg-white ring-2 ring-primary text-primary font-bold hover:bg-primary hover:text-white transition-colors">
+      <a href="service.html#faq" class="inline-block px-6 py-3 rounded-full bg-white ring-2 ring-primary text-primary-deep font-bold hover:bg-primary hover:text-white transition-colors">
         よくある質問を見る →
       </a>
     </div>
@@ -739,7 +739,7 @@
         var fieldPath = element.getAttribute('data-cms-field');
         var value = getValueByPath(dataObject, fieldPath.substring(prefix.length + 1));
         if (value !== undefined && value !== null && value !== '') {
-          if (element.textContent.trim() !== String(value).trim()) {
+          if (element.textContent.replace(/\u200b/g, '').trim() !== String(value).trim()) {
             element.textContent = value;
           }
         }
@@ -779,5 +779,8 @@
   </div>
 </div>
 
+<!-- 言葉の途中で改行しないようにする（トップページと同じしくみ・外部通信なし） -->
+<script src="js/budoux-ja.min.js" defer></script>
+<script src="js/bunsetsu.js" defer></script>
 </body>
 </html>
