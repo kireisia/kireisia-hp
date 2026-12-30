@@ -39,7 +39,7 @@
     .cf-field{margin-bottom:1.25rem}
     .cf-label{display:block;font-size:.875rem;font-weight:700;color:#2D3748;margin-bottom:.5rem}
     .cf-required{display:inline-block;font-size:.7rem;font-weight:700;color:#fff;background:#E53E3E;padding:.1rem .4rem;border-radius:3px;margin-left:.4rem;vertical-align:middle}
-    .cf-input,.cf-textarea{width:100%;border:1.5px solid #E2EAF0;border-radius:10px;padding:.85rem 1rem;font-size:.95rem;color:#2D3748;background:#fff;font-family:inherit;transition:all .2s ease;outline:none}
+    .cf-input,.cf-textarea{width:100%;border:1.5px solid #E2EAF0;border-radius:10px;padding:.85rem 1rem;font-size:1rem;color:#2D3748;background:#fff;font-family:inherit;transition:all .2s ease;outline:none}
     .cf-input:focus,.cf-textarea:focus{border-color:#5BBEE5;box-shadow:0 0 0 3px rgba(91,190,229,.15)}
     .cf-input::placeholder,.cf-textarea::placeholder{color:#8896A6}
     .cf-textarea{resize:vertical;min-height:140px;line-height:1.7}
@@ -132,13 +132,13 @@
 
     <!-- LINEで送ってほしい内容 -->
     <div class="max-w-3xl mx-auto rounded-3xl bg-surface ring-1 ring-border p-6 sm:p-8">
-      <p class="font-display font-bold text-lg text-text-main">LINEなら、写真を送ってそのまま相談できます</p>
-      <p class="mt-2 text-sm text-text-sub leading-relaxed">LINEは24時間受け付けています。次の内容を送っていただくと、お見積りがスムーズです（分かる所だけで大丈夫です）。</p>
+      <p class="font-display font-bold text-lg text-text-main"><span class="inline-block">LINEで写真を送って</span><span class="inline-block">簡単見積もり</span></p>
+      <p class="mt-2 text-sm text-text-sub leading-relaxed">LINEは24時間受け付けています。<br>次の内容を送っていただくと、<span class="inline-block">お見積りがスムーズです</span><span class="inline-block">（分かる所だけで大丈夫です）。</span></p>
       <ul class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1 text-sm text-text-main list-disc pl-5">
         <li>お住まいの市区町村</li>
-        <li>ご希望のクリーニング（エアコン・水回り・空室清掃など）</li>
-        <li>台数・場所（例：エアコン2台、お風呂とキッチン）</li>
-        <li>エアコン・洗濯機は、メーカー・型番（本体のシール）</li>
+        <li>ご希望のクリーニング<span class="inline-block">（エアコン・水回り・空室清掃など）</span></li>
+        <li>台数・場所<span class="inline-block">（例：エアコン2台、お風呂とキッチン）</span></li>
+        <li>エアコン・洗濯機は、<span class="inline-block">メーカー・型番（本体のシール）</span></li>
         <li>清掃してほしい所の写真</li>
         <li>ご希望の日時</li>
       </ul>
@@ -263,24 +263,24 @@
 
         <div class="cf-field">
           <label class="cf-label" for="cf-field-5">お名前<span class="cf-required">必須</span></label>
-          <input id="cf-field-5" type="text" name="お名前" class="cf-input" placeholder="例）お掃除 太郎" required>
+          <input id="cf-field-5" type="text" name="お名前" class="cf-input" autocomplete="name" placeholder="例）お掃除 太郎" required>
         </div>
 
         <div class="cf-field">
           <label class="cf-label" for="cf-field-6">会社名・店舗名</label>
-          <input id="cf-field-6" type="text" name="会社名・店舗名" class="cf-input" placeholder="例）株式会社〇〇　〇〇ホテル">
+          <input id="cf-field-6" type="text" name="会社名・店舗名" class="cf-input" autocomplete="organization" placeholder="例）株式会社〇〇　〇〇ホテル">
           <p class="cf-help">法人・店舗のお客様はご記入ください。</p>
         </div>
 
         <div class="cf-field">
           <label class="cf-label" for="cf-field-7">メールアドレス<span class="cf-required">必須</span></label>
-          <input id="cf-field-7" type="email" name="メールアドレス" class="cf-input" placeholder="例）yamada@example.com" required>
+          <input id="cf-field-7" type="email" name="メールアドレス" class="cf-input" autocomplete="email" placeholder="例）yamada@example.com" required>
           <p class="cf-help">お見積りのご返信をお送りします。</p>
         </div>
 
         <div class="cf-field">
           <label class="cf-label" for="cf-field-8">電話番号</label>
-          <input id="cf-field-8" type="tel" name="電話番号" class="cf-input" placeholder="例）09012345678">
+          <input id="cf-field-8" type="tel" name="電話番号" class="cf-input" autocomplete="tel" placeholder="例）09012345678">
           <p class="cf-help">お電話でのご連絡をご希望の方はご記入ください。</p>
         </div>
 
@@ -467,6 +467,14 @@
     tel: 'tel',
   };
 
+  // スマホ・パソコンに登録してある名前などを自動で入れられるようにする印（項目名 → autocomplete）
+  const AUTOCOMPLETE_MAP = {
+    'お名前': 'name',
+    '会社名・店舗名': 'organization',
+    'メールアドレス': 'email',
+    '電話番号': 'tel',
+  };
+
   /** HTMLに埋め込む前に危険な文字を無害化する（CMSの入力値をそのまま挿し込まないため） */
   function escapeHtml(value) {
     return String(value == null ? '' : value)
@@ -518,8 +526,10 @@
   function buildInputField(field, fieldId, isInsideGrid) {
     const label = escapeHtml(field.item_label);
     const inputType = INPUT_TYPE_MAP[field.input_type] || 'text';
+    const autocomplete = AUTOCOMPLETE_MAP[field.item_label];
     const inner = '<label class="cf-label" for="' + fieldId + '">' + label + buildRequiredBadge(field.is_required) + '</label>' +
-      '<input id="' + fieldId + '" type="' + inputType + '" name="' + label + '" class="cf-input" placeholder="' +
+      '<input id="' + fieldId + '" type="' + inputType + '" name="' + label + '" class="cf-input"' +
+      (autocomplete ? ' autocomplete="' + autocomplete + '"' : '') + ' placeholder="' +
       escapeHtml(field.placeholder) + '"' + (field.is_required ? ' required' : '') + '>' +
       buildHelpText(field.help);
     return isInsideGrid ? '<div>' + inner + '</div>' : '<div class="cf-field">' + inner + '</div>';
