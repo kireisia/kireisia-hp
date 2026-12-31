@@ -27,8 +27,15 @@
     .article-body h2{scroll-margin-top:90px}
   </style>
   <script>
-    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-    window.addEventListener('pageshow', () => { window.scrollTo(0, 0); });
+    // 「戻る」で帰ってきた時は何もしない（前に見ていた位置のまま、すぐ表示する）
+    const navEntry = performance.getEntriesByType('navigation')[0];
+    const isBack = !!navEntry && navEntry.type === 'back_forward';
+    if ('scrollRestoration' in history) history.scrollRestoration = isBack ? 'auto' : 'manual';
+    window.addEventListener('pageshow', (event) => {
+      if (event.persisted || isBack) return;
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      if ('scrollRestoration' in history) history.scrollRestoration = 'auto';
+    });
   </script>
   <title>引っ越し・退去の前にやっておきたい掃除と、空室クリーニングの上手な使い方｜キレイシア</title>
   <meta name="description" content="引っ越しの掃除は「退去前の旧居」と「入居前の新居」でやることが変わります。自分でできる掃除の順番、家具が入る前にやっておきたいこと、空室クリーニングを頼む時の準備と料金の目安（1R・1K 18,000円〜・税込）をまとめました。">

@@ -27,8 +27,15 @@
     .article-body h2{scroll-margin-top:90px}
   </style>
   <script>
-    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-    window.addEventListener('pageshow', () => { window.scrollTo(0, 0); });
+    // 「戻る」で帰ってきた時は何もしない（前に見ていた位置のまま、すぐ表示する）
+    const navEntry = performance.getEntriesByType('navigation')[0];
+    const isBack = !!navEntry && navEntry.type === 'back_forward';
+    if ('scrollRestoration' in history) history.scrollRestoration = isBack ? 'auto' : 'manual';
+    window.addEventListener('pageshow', (event) => {
+      if (event.persisted || isBack) return;
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      if ('scrollRestoration' in history) history.scrollRestoration = 'auto';
+    });
   </script>
   <title>窓の結露でサッシにカビ？掃除の方法と冬にできる予防のコツ｜キレイシア</title>
   <meta name="description" content="窓の結露で生えたサッシやゴムパッキンのカビは、乾いた砂ぼこりを先に取り、カビ取り剤を使う時は換気して短い時間で拭き取るのが基本です。自分でできる掃除の手順、結露を減らす予防のコツ、プロに頼む時の料金（小窓3,500円〜・税込）をまとめました。">

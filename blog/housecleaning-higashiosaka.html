@@ -27,8 +27,15 @@
     .article-body h2{scroll-margin-top:90px}
   </style>
   <script>
-    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-    window.addEventListener('pageshow', () => { window.scrollTo(0, 0); });
+    // 「戻る」で帰ってきた時は何もしない（前に見ていた位置のまま、すぐ表示する）
+    const navEntry = performance.getEntriesByType('navigation')[0];
+    const isBack = !!navEntry && navEntry.type === 'back_forward';
+    if ('scrollRestoration' in history) history.scrollRestoration = isBack ? 'auto' : 'manual';
+    window.addEventListener('pageshow', (event) => {
+      if (event.persisted || isBack) return;
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      if ('scrollRestoration' in history) history.scrollRestoration = 'auto';
+    });
   </script>
   <title>ハウスクリーニング業者の選び方｜料金と対応エリアの確認ポイント｜キレイシア</title>
   <meta name="description" content="東大阪市でハウスクリーニング業者を選ぶポイントを、料金の明確さ・追加料金の有無・対応サービスの幅・地元対応の速さの4つで解説。キレイシアの主要サービス料金（エアコン9,500円〜・水回り6,000円〜）と対応エリアもまとめました。">

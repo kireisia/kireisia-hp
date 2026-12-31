@@ -27,8 +27,15 @@
     .article-body h2{scroll-margin-top:90px}
   </style>
   <script>
-    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-    window.addEventListener('pageshow', () => { window.scrollTo(0, 0); });
+    // 「戻る」で帰ってきた時は何もしない（前に見ていた位置のまま、すぐ表示する）
+    const navEntry = performance.getEntriesByType('navigation')[0];
+    const isBack = !!navEntry && navEntry.type === 'back_forward';
+    if ('scrollRestoration' in history) history.scrollRestoration = isBack ? 'auto' : 'manual';
+    window.addEventListener('pageshow', (event) => {
+      if (event.persisted || isBack) return;
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      if ('scrollRestoration' in history) history.scrollRestoration = 'auto';
+    });
   </script>
   <title>店舗向け｜「空気の王様」抗菌フィルターで空調費と故障を抑える方法｜キレイシア</title>
   <meta name="description" content="大阪の飲食店・店舗向けに「空気の王様」抗菌エアコンフィルター（空気触媒AT254）を解説。貼るだけで浮遊カビ・花粉・PM2.5など7種に対応し、空調費や故障の対策に。取付前後の比較やお見積り、対応エリア（大阪市・東大阪市）までまとめました。">

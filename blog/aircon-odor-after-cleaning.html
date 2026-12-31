@@ -27,8 +27,15 @@
     .article-body h2{scroll-margin-top:90px}
   </style>
   <script>
-    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-    window.addEventListener('pageshow', () => { window.scrollTo(0, 0); });
+    // 「戻る」で帰ってきた時は何もしない（前に見ていた位置のまま、すぐ表示する）
+    const navEntry = performance.getEntriesByType('navigation')[0];
+    const isBack = !!navEntry && navEntry.type === 'back_forward';
+    if ('scrollRestoration' in history) history.scrollRestoration = isBack ? 'auto' : 'manual';
+    window.addEventListener('pageshow', (event) => {
+      if (event.persisted || isBack) return;
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      if ('scrollRestoration' in history) history.scrollRestoration = 'auto';
+    });
   </script>
   <title>エアコンクリーニングをしたのに臭いが取れない原因は？考えられる場所と対処法｜キレイシア</title>
   <meta name="description" content="エアコンクリーニングをしたのにカビ臭さや嫌な臭いが残る時は、水を受けるトレー（ドレンパン）や風を送るファン（送風ファン）の奥、ドレンホース、お部屋のニオイなどが原因のことがあります。考えられる場所と、完全分解が向いているケース・向いていないケース、料金をまとめました。">

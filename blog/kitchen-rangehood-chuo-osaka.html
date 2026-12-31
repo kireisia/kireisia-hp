@@ -27,8 +27,15 @@
     .article-body h2{scroll-margin-top:90px}
   </style>
   <script>
-    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-    window.addEventListener('pageshow', () => { window.scrollTo(0, 0); });
+    // 「戻る」で帰ってきた時は何もしない（前に見ていた位置のまま、すぐ表示する）
+    const navEntry = performance.getEntriesByType('navigation')[0];
+    const isBack = !!navEntry && navEntry.type === 'back_forward';
+    if ('scrollRestoration' in history) history.scrollRestoration = isBack ? 'auto' : 'manual';
+    window.addEventListener('pageshow', (event) => {
+      if (event.persisted || isBack) return;
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      if ('scrollRestoration' in history) history.scrollRestoration = 'auto';
+    });
   </script>
   <title>飲食店向け｜キッチン・レンジフードの油汚れを徹底洗浄｜キレイシア</title>
   <meta name="description" content="大阪市中央区（心斎橋・難波・ミナミ）の飲食店・店舗厨房向けに、キッチン・レンジフード（換気扇）の油汚れをプロが分解洗浄。放置リスク、分解洗浄のメリット、関連料金（換気扇＋キッチン27,000円・税込）、定期清掃や一般家庭のキッチン対応までまとめました。">

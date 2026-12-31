@@ -27,8 +27,15 @@
     .article-body h2{scroll-margin-top:90px}
   </style>
   <script>
-    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-    window.addEventListener('pageshow', () => { window.scrollTo(0, 0); });
+    // 「戻る」で帰ってきた時は何もしない（前に見ていた位置のまま、すぐ表示する）
+    const navEntry = performance.getEntriesByType('navigation')[0];
+    const isBack = !!navEntry && navEntry.type === 'back_forward';
+    if ('scrollRestoration' in history) history.scrollRestoration = isBack ? 'auto' : 'manual';
+    window.addEventListener('pageshow', (event) => {
+      if (event.persisted || isBack) return;
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      if ('scrollRestoration' in history) history.scrollRestoration = 'auto';
+    });
   </script>
   <title>換気扇（レンジフード）掃除の方法は？油汚れを落とす手順とコツ｜キレイシア</title>
   <meta name="description" content="換気扇（レンジフード）の掃除は、電源を切ってから部品を外し、40〜50℃のお湯と重曹などでつけ置きするのが基本です。自分でできる手順、やってはいけないこと、プロに頼む目安と料金（レンジフード14,000円・税込）をまとめました。">

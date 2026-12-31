@@ -27,8 +27,15 @@
     .article-body h2{scroll-margin-top:90px}
   </style>
   <script>
-    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-    window.addEventListener('pageshow', () => { window.scrollTo(0, 0); });
+    // 「戻る」で帰ってきた時は何もしない（前に見ていた位置のまま、すぐ表示する）
+    const navEntry = performance.getEntriesByType('navigation')[0];
+    const isBack = !!navEntry && navEntry.type === 'back_forward';
+    if ('scrollRestoration' in history) history.scrollRestoration = isBack ? 'auto' : 'manual';
+    window.addEventListener('pageshow', (event) => {
+      if (event.persisted || isBack) return;
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      if ('scrollRestoration' in history) history.scrollRestoration = 'auto';
+    });
   </script>
   <title>洗濯機の黒カビ・ニオイの原因は？汚れを防ぐ掃除方法とクリーニングの必要性｜キレイシア</title>
   <meta name="description" content="洗濯物に付く黒いカスやニオイの原因は、洗濯槽の裏側にたまる洗剤の残り・皮脂汚れ・湿気によるカビです。洗濯槽クリーナーや糸くずフィルターなど自宅でできるお手入れと、掃除しても改善しない時のプロの分解洗浄（大阪のキレイシア・¥16,000〜税込）を解説します。">

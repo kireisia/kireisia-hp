@@ -721,8 +721,15 @@ def common_head_styles():
     .article-body h2{{scroll-margin-top:90px}}
   </style>
   <script>
-    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-    window.addEventListener('pageshow', () => {{ window.scrollTo(0, 0); }});
+    // 「戻る」で帰ってきた時は何もしない（前に見ていた位置のまま、すぐ表示する）
+    const navEntry = performance.getEntriesByType('navigation')[0];
+    const isBack = !!navEntry && navEntry.type === 'back_forward';
+    if ('scrollRestoration' in history) history.scrollRestoration = isBack ? 'auto' : 'manual';
+    window.addEventListener('pageshow', (event) => {{
+      if (event.persisted || isBack) return;
+      window.scrollTo({{ top: 0, behavior: 'instant' }});
+      if ('scrollRestoration' in history) history.scrollRestoration = 'auto';
+    }});
   </script>"""
 
 

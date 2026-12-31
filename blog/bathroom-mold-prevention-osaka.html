@@ -27,8 +27,15 @@
     .article-body h2{scroll-margin-top:90px}
   </style>
   <script>
-    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-    window.addEventListener('pageshow', () => { window.scrollTo(0, 0); });
+    // 「戻る」で帰ってきた時は何もしない（前に見ていた位置のまま、すぐ表示する）
+    const navEntry = performance.getEntriesByType('navigation')[0];
+    const isBack = !!navEntry && navEntry.type === 'back_forward';
+    if ('scrollRestoration' in history) history.scrollRestoration = isBack ? 'auto' : 'manual';
+    window.addEventListener('pageshow', (event) => {
+      if (event.persisted || isBack) return;
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      if ('scrollRestoration' in history) history.scrollRestoration = 'auto';
+    });
   </script>
   <title>浴室のカビ・水垢を防ぐ掃除のコツ｜ご家庭でできる予防法｜キレイシア</title>
   <meta name="description" content="大阪市城東区・東成区のご家庭向けに、浴室のカビ・水垢を防ぐ掃除のコツを解説。湿気や石鹸カスといった原因、毎日・週1の予防習慣、それでも落ちない頑固な黒カビ・水垢へのプロ活用や防カビコートまでまとめました。">

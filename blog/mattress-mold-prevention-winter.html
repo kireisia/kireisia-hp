@@ -27,8 +27,15 @@
     .article-body h2{scroll-margin-top:90px}
   </style>
   <script>
-    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-    window.addEventListener('pageshow', () => { window.scrollTo(0, 0); });
+    // 「戻る」で帰ってきた時は何もしない（前に見ていた位置のまま、すぐ表示する）
+    const navEntry = performance.getEntriesByType('navigation')[0];
+    const isBack = !!navEntry && navEntry.type === 'back_forward';
+    if ('scrollRestoration' in history) history.scrollRestoration = isBack ? 'auto' : 'manual';
+    window.addEventListener('pageshow', (event) => {
+      if (event.persisted || isBack) return;
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      if ('scrollRestoration' in history) history.scrollRestoration = 'auto';
+    });
   </script>
   <title>マットレスのカビの原因と対策は？冬に増える理由と予防のコツ｜キレイシア</title>
   <meta name="description" content="マットレスのカビは、寝ている間の汗の湿気が床との間にこもることで生えます。冬は結露も重なり増えやすい時期です。立てかけて乾かす・すのこを使うなどの予防のコツと、プロのクリーニング料金（シングル片面9,000円〜・税込）をまとめました。">

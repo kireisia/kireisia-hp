@@ -27,8 +27,15 @@
     .article-body h2{scroll-margin-top:90px}
   </style>
   <script>
-    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-    window.addEventListener('pageshow', () => { window.scrollTo(0, 0); });
+    // 「戻る」で帰ってきた時は何もしない（前に見ていた位置のまま、すぐ表示する）
+    const navEntry = performance.getEntriesByType('navigation')[0];
+    const isBack = !!navEntry && navEntry.type === 'back_forward';
+    if ('scrollRestoration' in history) history.scrollRestoration = isBack ? 'auto' : 'manual';
+    window.addEventListener('pageshow', (event) => {
+      if (event.persisted || isBack) return;
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      if ('scrollRestoration' in history) history.scrollRestoration = 'auto';
+    });
   </script>
   <title>排水管のつまり・悪臭は高圧洗浄で解決｜原因と対処法｜キレイシア</title>
   <meta name="description" content="排水管のつまり・ゴポゴポ音・悪臭の原因と対処法を解説。市販パイプクリーナーの限界、放置による逆流・水漏れリスク、プロの高圧洗浄と定期メンテナンスまで。大阪市・東大阪市の住宅／店舗に対応するキレイシアが紹介します。">

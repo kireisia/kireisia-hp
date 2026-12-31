@@ -27,8 +27,15 @@
     .article-body h2{scroll-margin-top:90px}
   </style>
   <script>
-    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-    window.addEventListener('pageshow', () => { window.scrollTo(0, 0); });
+    // 「戻る」で帰ってきた時は何もしない（前に見ていた位置のまま、すぐ表示する）
+    const navEntry = performance.getEntriesByType('navigation')[0];
+    const isBack = !!navEntry && navEntry.type === 'back_forward';
+    if ('scrollRestoration' in history) history.scrollRestoration = isBack ? 'auto' : 'manual';
+    window.addEventListener('pageshow', (event) => {
+      if (event.persisted || isBack) return;
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      if ('scrollRestoration' in history) history.scrollRestoration = 'auto';
+    });
   </script>
   <title>大阪市の水回りクリーニング料金相場は？キッチン・浴室・トイレをまとめて解説｜キレイシア</title>
   <meta name="description" content="大阪市の水回りクリーニングの料金相場を、キッチン・浴室・トイレ・洗面台の箇所別とお得なセット料金でわかりやすく解説。料金が変わるポイントや追加料金の有無、対応エリア（大阪市・東大阪市）までまとめました。">

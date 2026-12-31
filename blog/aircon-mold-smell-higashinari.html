@@ -27,8 +27,15 @@
     .article-body h2{scroll-margin-top:90px}
   </style>
   <script>
-    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-    window.addEventListener('pageshow', () => { window.scrollTo(0, 0); });
+    // 「戻る」で帰ってきた時は何もしない（前に見ていた位置のまま、すぐ表示する）
+    const navEntry = performance.getEntriesByType('navigation')[0];
+    const isBack = !!navEntry && navEntry.type === 'back_forward';
+    if ('scrollRestoration' in history) history.scrollRestoration = isBack ? 'auto' : 'manual';
+    window.addEventListener('pageshow', (event) => {
+      if (event.persisted || isBack) return;
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      if ('scrollRestoration' in history) history.scrollRestoration = 'auto';
+    });
   </script>
   <title>エアコンのカビ・ニオイ対策と防カビの方法｜ご家庭向けに解説｜キレイシア</title>
   <meta name="description" content="大阪市東成区のご家庭向けに、エアコンのカビ・ニオイの原因と対策をわかりやすく解説。送風運転やフィルター掃除など自分でできる予防、自力では届かない内部のカビへのプロの分解洗浄＋消臭抗菌コート、料金や掃除の頻度の目安までまとめました。">

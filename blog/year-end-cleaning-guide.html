@@ -27,8 +27,15 @@
     .article-body h2{scroll-margin-top:90px}
   </style>
   <script>
-    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-    window.addEventListener('pageshow', () => { window.scrollTo(0, 0); });
+    // 「戻る」で帰ってきた時は何もしない（前に見ていた位置のまま、すぐ表示する）
+    const navEntry = performance.getEntriesByType('navigation')[0];
+    const isBack = !!navEntry && navEntry.type === 'back_forward';
+    if ('scrollRestoration' in history) history.scrollRestoration = isBack ? 'auto' : 'manual';
+    window.addEventListener('pageshow', (event) => {
+      if (event.persisted || isBack) return;
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      if ('scrollRestoration' in history) history.scrollRestoration = 'auto';
+    });
   </script>
   <title>年末の大掃除、どこを自分でやってどこをプロに頼む？分け方と進め方のコツ｜キレイシア</title>
   <meta name="description" content="年末の大掃除を効率よく終わらせるには「自分でやる所」と「プロに頼む所」を分けるのがコツです。自分でできる場所と進め方、エアコン内部・レンジフード・浴室など分解や専用の道具が必要な場所、キレイシアの料金の目安（エアコン9,500円〜・水回り6,000円〜・税込）をまとめました。">
