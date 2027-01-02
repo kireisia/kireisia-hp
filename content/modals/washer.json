@@ -36,11 +36,11 @@
   "price_subgroup_2a_items": [
     {
       "name": "乾燥機能なし",
-      "price": "¥18,000"
+      "price": "¥19,000"
     },
     {
       "name": "乾燥機能付き",
-      "price": "¥21,000"
+      "price": "¥22,000"
     }
   ],
   "price_subgroup_2b_label": "パナソニック・東芝・三菱・シャープ・他",
@@ -51,7 +51,7 @@
     },
     {
       "name": "乾燥機能付き",
-      "price": "¥18,000"
+      "price": "¥19,000"
     }
   ],
   "price_warning_list": [
